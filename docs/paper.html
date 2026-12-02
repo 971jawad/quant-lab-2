@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Quant Lab 2 · Forward paper account</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="paper.js"></script>
+</head>
+<body><main>
+  <header>
+    <p><a href="./">Quant Lab 2 dashboard</a></p>
+    <h1>Forward paper account</h1>
+    <p id="paper-status" role="status">Loading the account…</p>
+    <p id="execution"></p>
+  </header>
+  <div id="paper-app" hidden>
+    <div class="cards" id="paper-metrics"></div>
+    <section>
+      <h2>Latest recorded targets</h2>
+      <p id="order-stamp"></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Market</th><th>Direction</th><th>Target exposure</th><th>Correct / scored</th></tr></thead>
+        <tbody id="paper-targets"></tbody>
+      </table></div>
+      <p id="oil-quote"></p>
+    </section>
+    <section>
+      <h2>Daily paper ledger</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Date (ET)</th><th>Net P&amp;L</th><th>Return</th><th>Equity</th><th>Drawdown</th><th>Correct / scored</th><th>Missing quotes</th></tr></thead>
+        <tbody id="paper-days"></tbody>
+      </table></div>
+      <p><a href="paper-daily.csv">Download daily equity and P&amp;L</a> · <a href="paper.json">Download full paper account</a></p>
+    </section>
+    <section>
+      <h2>Market-by-market P&amp;L</h2>
+      <p>Open is the simulated fill price when units change. Close is the daily valuation and the end of the directional accuracy window.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Date</th><th>Market</th><th>Action</th><th>Direction</th><th>Open</th><th>Close</th><th>Units changed</th><th>Fees</th><th>Net P&amp;L</th><th>Direction correct</th></tr></thead>
+        <tbody id="paper-markets"></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Completed positions</h2>
+      <p>Entry and exit show the first and last fills. Cycle P&amp;L includes every resize and fee.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Market</th><th>Side</th><th>Entry date</th><th>Entry price</th><th>Exit date</th><th>Exit price</th><th>Days held</th><th>Net P&amp;L</th></tr></thead>
+        <tbody id="paper-cycles"></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Open positions</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Market</th><th>Side</th><th>Entry date</th><th>Last mark</th><th>Mark date</th><th>Net marked P&amp;L</th></tr></thead>
+        <tbody id="paper-open"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main></body>
+</html>

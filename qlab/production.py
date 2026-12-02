@@ -71,23 +71,83 @@ class Simulation:
     risk_events: list
 
 
-def simulate_targets(data, targets, costs=None, risk=False):
+def execution_schedule(index, opening, execution_lag=1):
+    """Map actual market opens to the latest eligible portfolio decision.
+
+    A lag of one uses the preceding portfolio close. Each additional step
+    skips an actual open in that market, even across holidays. Missing and
+    warmup rows have decision index -1. The second array flags the first
+    available open per market in each ISO week.
+    """
+    if (isinstance(execution_lag, (bool, np.bool_))
+            or not isinstance(execution_lag, (int, np.integer)) or execution_lag < 1):
+        raise ValueError("execution_lag must be a positive integer")
+    opening = np.asarray(opening, dtype=float)
+    if opening.ndim != 2 or len(index) != len(opening):
+        raise ValueError("opening must have one row per portfolio date")
+    dates = pd.DatetimeIndex(index)
+    if dates.has_duplicates or not dates.is_monotonic_increasing:
+        raise ValueError("Execution dates must be ordered and unique")
+    calendar = date_index(dates).isocalendar()
+    week_id = (calendar.year.astype(int) * 100 + calendar.week.astype(int)).to_numpy()
+    decision_rows = np.full(opening.shape, -1, dtype=int)
+    first_open = np.zeros(opening.shape, dtype=bool)
+    for j in range(opening.shape[1]):
+        rows = np.flatnonzero(~np.isnan(opening[:, j]))
+        if rows.size:
+            first_open[rows, j] = np.r_[True, week_id[rows[1:]] != week_id[rows[:-1]]]
+        if rows.size >= execution_lag:
+            eligible = rows[execution_lag - 1:]
+            decision_rows[eligible, j] = rows[:len(eligible)] - 1
+    return decision_rows, first_open
+
+
+def _policy_values(value, index, *, boolean):
+    if not isinstance(value, pd.Series):
+        value = pd.Series(value, index=index)
+    elif not value.index.equals(index):
+        value = value.reindex(index)
+    if value.isna().any():
+        raise ValueError("Policy must be defined on every decision date")
+    if boolean:
+        if not value.isin([True, False]).all():
+            raise ValueError("weekly must contain boolean values")
+        return value.to_numpy(dtype=bool)
+    values = value.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values < 0).any():
+        raise ValueError("rebalance_band must be finite and non-negative")
+    return values
+
+
+def simulate_targets(data, targets, costs=None, risk=False, execution_lag=1,
+                     rebalance_band=0., weekly=False):
     """Simulate target notional / prior-close equity with real unit turnover.
 
     A target on date t is first eligible on a later date with a bar. Markets
     without a bar retain their units, not fictitious fills. Halt decisions made
     at a close flatten at subsequent opens, including their gaps and exit costs.
     The 3% daily threshold is an alert; daily OHLC cannot enforce an intraday cap.
+
+    Weekly mode trades on the first observed open per market per ISO week.
+    The optional no-trade band applies only to same-direction resizes and
+    measures an absolute fraction of prior-close equity. A halt overrides
+    both rules. Series policies are dated at the originating decision close.
+    next_targets gives instructions eligible at the next hypothetical open.
+    Actual target fills depend on market availability, the weekly schedule
+    and opening-price drift against the no-trade band.
     """
     columns = list(targets.columns)
     costs = COST if costs is None else costs
     idx = targets.index
     opening = pd.DataFrame({k: data[k].open.reindex(idx) for k in columns})
     closing = pd.DataFrame({k: data[k].close.reindex(idx) for k in columns})
-    desired = targets.shift(1).fillna(0.).to_numpy(dtype=float)
+    desired = targets.fillna(0.).to_numpy(dtype=float)
     if not np.isfinite(desired).all():
         raise ValueError("Non-finite target exposure")
     op, cl = opening.to_numpy(), closing.to_numpy()
+    rows, first_open = execution_schedule(idx, op, execution_lag)
+    bands = _policy_values(rebalance_band, idx, boolean=False)
+    weeks = _policy_values(weekly, idx, boolean=True)
     unit = np.zeros(len(columns))
     prior = np.full(len(columns), np.nan)
     eq = peak = 1.
@@ -101,8 +161,16 @@ def simulate_targets(data, targets, costs=None, risk=False):
             if np.isnan(op[i, j]):
                 continue
             gap = 0. if np.isnan(prior[j]) else unit[j] * (op[i, j] - prior[j])
-            target = 0. if halted_today else desired[i, j]
+            decision = rows[i, j]
+            target = 0. if halted_today or decision < 0 else desired[decision, j]
             new_unit = start * target / op[i, j]
+            if decision >= 0 and not halted_today:
+                if weeks[decision] and not first_open[i, j]:
+                    new_unit = unit[j]
+                elif bands[decision] and target * unit[j] > 0:
+                    held_exposure = unit[j] * op[i, j] / start
+                    if abs(target - held_exposure) < bands[decision]:
+                        new_unit = unit[j]
             change = new_unit - unit[j]
             fee = abs(change) * costs[name]
             pnl[j] = gap + new_unit * (cl[i, j] - op[i, j]) - fee
@@ -110,6 +178,7 @@ def simulate_targets(data, targets, costs=None, risk=False):
                 fills.append({"date": str(dt.date()), "market": name,
                               "price": float(op[i, j]), "units_per_initial_equity": float(change),
                               "target_exposure": float(target), "cost": float(fee),
+                              "units_after": float(new_unit),
                               "kind": "SIMULATED"})
             unit[j], prior[j] = new_unit, cl[i, j]
         eq += pnl.sum()
@@ -134,6 +203,11 @@ def simulate_targets(data, targets, costs=None, risk=False):
                     cooloff = 60
                     events.append({"date": str(dt.date()), "event": "halt: flatten at next available opens"})
     next_targets = targets.iloc[-1].copy() if len(targets) else pd.Series(dtype=float)
+    if execution_lag > 1 and len(targets):
+        for j in range(len(columns)):
+            observed = np.flatnonzero(~np.isnan(op[:, j]))
+            decision = observed[-(execution_lag - 1)] - 1 if len(observed) >= execution_lag - 1 else -1
+            next_targets.iloc[j] = desired[decision, j] if decision >= 0 else 0.
     if cooloff:
         next_targets[:] = 0.
     return Simulation(pd.Series(returns, index=idx, name="ret"),

@@ -1,0 +1,91 @@
+{
+  "policy": "ql2-baseline-forward-v1",
+  "initial_equity": 100000,
+  "metrics": {
+    "total_return_pct": null,
+    "max_dd_pct": null,
+    "sharpe": null,
+    "sortino": null,
+    "calmar": null,
+    "cagr_pct": null,
+    "t_hac20": null,
+    "t_iid": null,
+    "dsr_approx": null,
+    "dsr_4572": null,
+    "daily_profit_factor": null,
+    "beta_es": null,
+    "treynor_es": null,
+    "closed_cycle_profit_factor": null,
+    "days": 0,
+    "start": null,
+    "end": null,
+    "dsr_trials": 1,
+    "net_pnl": 0,
+    "realized_closed_cycles_pnl": 0,
+    "open_marked_pnl": 0.0,
+    "equity": 100000,
+    "direction_correct": 0,
+    "direction_total": 0,
+    "direction_accuracy_pct": null,
+    "win_day_pct": null,
+    "average_profit_day": null,
+    "average_loss_day": null,
+    "worst_day": null,
+    "max_consecutive_losing_days": null,
+    "average_daily_fills": null,
+    "daily_sharpe": null,
+    "daily_sortino": null
+  },
+  "direction_by_market": {
+    "ES": {
+      "correct": 0,
+      "total": 0
+    },
+    "EURUSD": {
+      "correct": 0,
+      "total": 0
+    },
+    "JPXJPY": {
+      "correct": 0,
+      "total": 0
+    },
+    "MNQ": {
+      "correct": 0,
+      "total": 0
+    },
+    "USDJPY": {
+      "correct": 0,
+      "total": 0
+    },
+    "XAUUSD": {
+      "correct": 0,
+      "total": 0
+    }
+  },
+  "latest_order": {
+    "recorded_utc": "2026-12-02T11:35:04.083930+00:00",
+    "eligible_date": "2026-12-03",
+    "model_data_as_of": "2026-12-01",
+    "model_sha256": "7b00ea566c8573f2f695203482edc15186b31e2804c41af7aa61860b1de578ca",
+    "targets": {
+      "XAUUSD": -0.3667996226474489,
+      "MNQ": 0.08099720535366689,
+      "ES": 0.05902828382175772,
+      "EURUSD": -0.09082374450317095,
+      "USDJPY": 0.07762877211983679,
+      "JPXJPY": 0.05394241852518628
+    },
+    "halted": false
+  },
+  "days": [],
+  "closed_cycles": [],
+  "open_inventory": [],
+  "oil_reference": {
+    "symbol": "CL=F",
+    "label": "WTI futures reference (quote only)",
+    "close": 86.68000030517578,
+    "as_of": "2026-12-01"
+  },
+  "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
+  "generated_utc": "2026-12-02T11:35:04.083930+00:00"
+}

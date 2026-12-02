@@ -56,3 +56,59 @@ The scheduled workflow runs at 06:00 UTC Monday–Saturday, after the preceding 
 `run_ensembler.py`, `build_site.py` and `run_verify.py` now invoke the new pipeline/checks. Legacy pick/trade exporters are retired because their reconstructed history was misleading. Other `run_*.py`, `results*`, weights, and older `research/` reports remain **historical research material**, not certified outputs of Quant Lab 2. Their old performance claims do not carry over. The old README is retained in `research/README_original.md`; the full original code remains in Git history.
 
 The code inherited the original project's MIT licence declaration. Market data remains subject to its providers' terms.
+
+## Forward paper account
+
+The [published dashboard](https://971jawad.github.io/quant-lab-2/) links to the
+[paper account](https://971jawad.github.io/quant-lab-2/paper.html). A GitHub Actions
+job attempts an update at 06:00 UTC every day. The workflow records the baseline's
+target, UTC timestamp and input fingerprint. A paper trade becomes eligible at
+the start of the next ET date. Settlement waits one additional day for late
+vendor bars. The account starts with $100,000 of simulated capital and no
+prior inventory. The ledger preserves settled entries across reruns.
+
+Paper marks and fills use raw Yahoo proxy bar prices plus modeled entry and exit
+costs. The backtest uses legacy-spliced prices for continuity. The paper account
+uses fractional proxy units and does not connect to a broker. Directional
+accuracy is measured on active positions from the bar's open to its close.
+Flat, tied-price and missing observations are excluded from that denominator.
+Daily P&L includes overnight gaps, close marks and fees. The dashboard reports
+closed-cycle P&L and marked open-cycle P&L separately. Missing quotes hold the
+last valid mark, with the missing observations visible in the daily ledger.
+
+The open-to-close forecast interval differs from the P&L interval. Earlier
+entry prices, inventory, gaps, resizes and trade costs all affect account P&L.
+The ledger publishes both figures. Oil is displayed using a current CL=F
+reference quote. The legacy WTIUSD CFD ended in 2023 and failed its proposed
+splice at 0.336 correlation against a 0.70 minimum. CL=F does not generate
+paper trades or extend the legacy historical series.
+
+## Strategy evidence
+
+See the [research comparison](https://971jawad.github.io/quant-lab-2/#experiment),
+[per-market scorecard](https://971jawad.github.io/quant-lab-2/strategy-scorecard.csv),
+and [archived results](https://971jawad.github.io/quant-lab-2/legacy-scorecard.csv).
+The scorecard includes return, Sharpe, Sortino, Calmar, autocorrelation-adjusted
+t-statistic, daily and completed-cycle profit factor, and ES beta and Treynor.
+Each market row describes its allocated contribution within the portfolio.
+The archive carries the original metrics where available and may contain
+overlapping tests and legacy execution assumptions. Archived series-specific
+definitions vary. A blank means the necessary input or sample is unavailable.
+
+The exact rule and promotion criteria are in
+[the experiment protocol](research/IMPROVEMENT_PROTOCOL.md). The review before
+execution used the stitched annual selector for the 2017–2021 validation
+gate, since final-candidate selection used development data through June 2022.
+The short reserved replay begins on November 14, 2026. Only the paper ledger
+records decisions before their eligible session. Both the archived evaluation
+and recent replay are retained with their dates and sample sizes.
+
+The historical study also reports a ten-block development CSCV over the six
+candidates, a 199-path randomized direction comparison, double-cost and
+one-session-delay stress tests, and two daily ATR exit policies for each of
+EURUSD and USDJPY. The ATR study uses a 2 ATR initial stop, a daily-close
+3 ATR trail, with and without a 3R target. Gap exits use the observed open
+and ambiguous OHLC bars resolve stop first. Actual intraday path, contract
+ticks, executable spreads, futures rolls, and point-in-time COT release
+timestamps remain research dependencies. The experiment leaves the baseline
+paper policy fixed. See `docs/experiment.json` for all results and limitations.

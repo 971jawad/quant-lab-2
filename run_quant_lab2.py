@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from qlab.metrics import full_metrics
+from qlab.trade_stats import summarize_activity
 from qlab.evidence import block_uncertainty
 from qlab.production import (COST, MARKETS, PERIODS_PER_YEAR, allocation_weights,
                              completed_bars, cot_targets, date_index, freshness,
@@ -133,11 +134,15 @@ def build(root=ROOT, now=None, record_snapshot=False):
                           "next_open_exposure": exposure,
                           "side": "LONG" if exposure > 1e-8 else "SHORT" if exposure < -1e-8 else "FLAT",
                           "last_close": float(data[name].close.iloc[-1]),
-                          "status": "HALTED" if sim.halted else "READY" if fresh else "STALE / NO NEW TARGET"})
+                          "status": ("RETIRED LEGACY FEED" if name == "WTIUSD" and not fresh else
+                                     "HALTED" if sim.halted else "READY" if fresh else "STALE / NO NEW TARGET")})
     issues = []
     stale = [name for name in MARKETS if not status[name]["fresh"]]
-    if stale:
-        issues.append("Stale price feeds: " + ", ".join(stale) + ". New targets are suppressed; an existing position still needs a real market exit.")
+    if "WTIUSD" in stale:
+        issues.append("Historical WTIUSD is retained for baseline research. CL=F is a separate reference quote on the paper account page.")
+    active_stale = [name for name in stale if name != "WTIUSD"]
+    if active_stale:
+        issues.append("Stale price feeds: " + ", ".join(active_stale) + ". New targets are suppressed; an existing position still needs a real market exit.")
     if cot_age > 25:
         issues.append(f"COT input is {cot_age} days old. Expired observations generate no position.")
     issues.extend([
@@ -154,7 +159,7 @@ def build(root=ROOT, now=None, record_snapshot=False):
         {"name": "Market contributions reconcile to portfolio returns", "passed": bool(np.allclose(sim.contributions.sum(axis=1), sim.returns, atol=1e-12))},
         {"name": "Target gross exposure never exceeds 2x", "passed": bool((target.abs().sum(axis=1) <= 2 + 1e-12).all())},
         {"name": "Stale feeds have no new published exposure", "passed": all(p["next_open_exposure"] == 0 for p in positions if not p["fresh"])},
-        {"name": "All price feeds fresh", "passed": not stale, "operational": True},
+        {"name": "All supported price feeds fresh", "passed": not active_stale, "operational": True},
         {"name": "COT source fresh", "passed": cot_age <= 25, "operational": True},
     ]
     fingerprint = hashlib.sha256()
@@ -170,10 +175,11 @@ def build(root=ROOT, now=None, record_snapshot=False):
         "project": "Quant Lab 2", "schema_version": 2,
         "generated_utc": now.isoformat(), "data_as_of": str(index[-1].date()),
         "input_and_engine_sha256": fingerprint.hexdigest(),
-        "mode": "RESEARCH SIMULATION", "operational": "HALTED" if sim.halted else "DEGRADED" if stale or cot_age > 25 else "READY",
+        "mode": "RESEARCH SIMULATION", "operational": "HALTED" if sim.halted else "DEGRADED" if active_stale or cot_age > 25 else "READY",
         "execution": "Decision at completed ET-day close; simulated fill at next available bar open. Not necessarily midnight and not a broker quote.",
         "periods_per_year": PERIODS_PER_YEAR,
         "metrics": metrics, "positions": positions,
+        "activity": summarize_activity(sim.fills, returns),
         "evidence": evidence,
         "benchmark": {"description": "Fixed 313-session momentum, both directions, seven markets, equal allocations, same cost model, volatility overlay, halt rules and 2x target cap; no parameter selection.", "full_metrics": benchmark_metrics},
         "allocations": {name: float(weights[name].iloc[-1]) for name in weights},
@@ -186,6 +192,8 @@ def build(root=ROOT, now=None, record_snapshot=False):
     out = root / "artifacts"
     out.mkdir(exist_ok=True)
     returns.to_csv(out / "returns.csv")
+    peak = equity.cummax().clip(lower=1.)
+    pd.DataFrame({"return": returns, "equity": equity, "drawdown": equity / peak - 1}).rename_axis("date").to_csv(root / "docs/baseline-daily.csv")
     sim.contributions.loc[start:].to_csv(out / "contributions.csv")
     sim.fills.to_csv(out / "simulated_fills.csv", index=False)
     target.to_csv(out / "target_history.csv")

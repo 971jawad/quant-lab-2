@@ -75,9 +75,9 @@ def yahoo_daily_fallback(symbol):
     return d
 
 
-def yahoo_et_daily(symbol):
+def yahoo_et_daily(symbol, period="730d"):
     """Yahoo hourly -> ET-day OHLC, matching the HistData bar convention."""
-    d = yf.download(symbol, period="730d", interval="1h",
+    d = yf.download(symbol, period=period, interval="1h",
                     auto_adjust=False, progress=False)
     if d is None or len(d) == 0:
         return None
@@ -123,6 +123,10 @@ def main():
     LIVE.mkdir(parents=True, exist_ok=True)
     report = []
     for inst, sym in YMAP.items():
+        if inst == "WTIUSD":
+            report.append({"market": inst, "status": "retired",
+                           "reason": "Legacy CFD cannot be joined to CL=F. Fresh futures reference is published separately."})
+            continue
         try:
             hist = hist_daily(inst)
         except Exception as e:
@@ -223,8 +227,9 @@ def main():
                    indent=2, default=str))
     temp.replace(report_path)
     ok = sum(1 for r in report if r["status"] in ("extended", "current"))
-    print(f"\n{ok}/{len(YMAP)} markets healthy -> research/live_feed.json")
-    return 0 if ok == len(YMAP) else 1
+    active_count = len(YMAP) - 1
+    print(f"\n{ok}/{active_count} supported markets healthy -> research/live_feed.json")
+    return 0 if ok == active_count else 1
 
 
 if __name__ == "__main__":

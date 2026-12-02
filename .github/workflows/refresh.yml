@@ -1,7 +1,7 @@
 name: Refresh Quant Lab 2 research
 on:
   schedule:
-    - cron: '0 6 * * 1-6'  # after the entire previous ET calendar day has closed
+    - cron: '0 6 * * *'  # after the entire previous ET calendar day has closed
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,11 +32,12 @@ jobs:
         run: |
           python run_quant_lab2.py --record-snapshot
           python verify_quant_lab2.py
+          python run_paper.py
       - name: Commit current research report
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add docs/data.json data/live data/external/cot_weekly.csv research/live_feed.json research/cot_feed.json research/forward_snapshots
+          git add docs/data.json docs/paper.json docs/paper-daily.csv docs/baseline-daily.csv research/paper_account.json data/live data/external/cot_weekly.csv research/live_feed.json research/cot_feed.json research/forward_snapshots
           if ! git diff --staged --quiet; then
             git commit -m 'chore: refresh Quant Lab 2 research report'
             git push origin "HEAD:$GITHUB_REF_NAME"

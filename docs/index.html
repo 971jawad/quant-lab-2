@@ -1,35 +1,110 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Quant Lab 2 · Research audit</title>
-<style>
-:root{--bg:#0c151d;--panel:#13232e;--line:#29414f;--ink:#e7f0f5;--muted:#a1b6c3;--teal:#62d6b3;--amber:#ffd282;--red:#ff9b9b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:40px 24px}h1{font-size:44px;letter-spacing:-2px;margin:8px 0}h2{font-size:23px;letter-spacing:-.5px;margin:0 0 15px}p{max-width:900px}.eyebrow{color:var(--teal);text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:700}.muted,.note{color:var(--muted)}.note{font-size:14px}.badge{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--amber)}.intro{margin-bottom:26px}.banner{border-left:3px solid var(--amber);background:#2b281e;padding:18px 20px;margin:24px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}.card,section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}section{margin:20px 0}.card strong{display:block;font-size:32px;font-weight:550;letter-spacing:-1px}.card span{font-size:13px;color:var(--muted)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}th,td{padding:13px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}td.num,th.num{text-align:right}svg{width:100%;height:auto;display:block}ul{padding-left:22px}li{margin:9px 0}.good{color:var(--teal)}.bad{color:var(--amber)}.error{color:var(--red)}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two section{margin:0}a{color:var(--teal)}details summary{cursor:pointer;font-weight:600}footer{color:var(--muted);font-size:12px;margin-top:30px;overflow-wrap:anywhere}code{font-size:12px}#loading{padding:30px 0}[hidden]{display:none!important}@media(max-width:720px){main{padding:24px 16px}h1{font-size:36px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.card,section{padding:16px}.card strong{font-size:27px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Quant Lab 2 · Research audit</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
 </head>
-<body><main>
-<header class="intro"><div class="eyebrow">Systematic research · evidence before confidence</div><h1>Quant Lab 2</h1><p class="muted">A repaired research pipeline for daily momentum and positioning signals. Every return below is simulated. No broker is connected.</p><span class="badge">RESEARCH SIMULATION</span> <span id="status" class="badge">LOADING</span></header>
-<div id="loading" role="status">Loading the audit report…</div>
-<div id="app" hidden>
-<div class="banner"><strong>Does it have an edge?</strong><p id="verdict"></p><p class="note">Positive historical returns are evidence to investigate, not proof of a durable edge. The evaluation period has already been reused; these results are not an untouched holdout or live execution record.</p></div>
-<div class="cards"><div class="card"><span>Full-sample Sharpe</span><strong id="sharpe"></strong></div><div class="card"><span>Annualized return</span><strong id="cagr"></strong></div><div class="card"><span>Maximum drawdown</span><strong id="dd"></strong></div><div class="card"><span>Evaluation Sharpe · reused data</span><strong id="evaluation"></strong></div></div>
-<section><h2>What the corrected simulation earned</h2><p class="note">Equity starts at 1.0. Includes modelled transaction costs, next-open execution, position sizing and next-open risk halts. The nine supported legs differ from the original ten-leg champion.</p><svg id="chart" viewBox="0 0 1040 280" role="img" aria-label="Corrected simulated equity curve"></svg><div class="scroll"><table><thead><tr><th>Window</th><th class="num">Sharpe</th><th class="num">CAGR</th><th class="num">Max drawdown</th><th class="num">Sessions</th></tr></thead><tbody id="metrics"></tbody></table></div></section>
-<div class="two"><section><h2>How uncertain is the result?</h2><div id="evidence"></div><p class="note">Block-bootstrap intervals preserve short runs of observations. They do not correct thousands of trials, repeated evaluation, revised data or missing real-world costs.</p></section><section><h2>Is the pipeline healthy?</h2><ul id="checks"></ul><p class="note" id="dates"></p></section></div>
-<section><h2>Next-open research targets</h2><p class="note" id="execution"></p><p class="note">Exposure is total net notional divided by prior-close simulated equity, after combining legs and applying the book cap. Stale targets are suppressed. This is not a list of broker orders.</p><div class="scroll"><table><thead><tr><th>Market</th><th>State</th><th>Side</th><th class="num">Exposure</th><th class="num">Last close</th><th>Price date</th><th class="num">Age</th></tr></thead><tbody id="positions"></tbody></table></div></section>
-<section><h2>What still prevents a proven trading edge?</h2><ul id="limitations"></ul></section>
-<section><details><summary>Recent simulated fills</summary><p class="note">Derived from historical OHLC and recorded parameter choices. Units use initial simulation equity of 1.0; these are not exchange-reported fills.</p><div class="scroll"><table><thead><tr><th>Session</th><th>Market</th><th class="num">Model price</th><th class="num">Target exposure</th></tr></thead><tbody id="fills"></tbody></table></div></details></section>
-<footer id="foot"></footer>
-</div>
-</main><script>
-'use strict';
-const $=id=>document.getElementById(id);
-const number=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
-const pct=n=>number(n)+'%';
-function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value;tr.append(td)}$(target).append(tr)}
-function item(target,text,good){const li=document.createElement('li');li.textContent=text;if(good!==undefined)li.className=good?'good':'bad';$(target).append(li)}
-function paragraph(target,text){const p=document.createElement('p');p.textContent=text;$(target).append(p)}
-function chart(points){const svg=$('chart'),ns='http://www.w3.org/2000/svg';const vals=[1,...points.map(p=>p.equity)];const low=Math.min(...vals)*.95,high=Math.max(...vals)*1.05;const x=i=>60+i/Math.max(1,points.length-1)*960,y=v=>235-(v-low)/(high-low)*210;for(let i=0;i<4;i++){const v=low+(high-low)*i/3,line=document.createElementNS(ns,'line');for(const[k,val]of Object.entries({x1:60,x2:1020,y1:y(v),y2:y(v),stroke:'#29414f'}))line.setAttribute(k,val);svg.append(line);const label=document.createElementNS(ns,'text');label.setAttribute('x','2');label.setAttribute('y',y(v)+5);label.setAttribute('fill','#a1b6c3');label.setAttribute('font-size','13');label.textContent=number(v);svg.append(label)}const path=document.createElementNS(ns,'path');path.setAttribute('d',points.map((p,i)=>(i?'L':'M')+x(i)+','+y(p.equity)).join(' '));path.setAttribute('stroke','#62d6b3');path.setAttribute('stroke-width','2');path.setAttribute('fill','none');svg.append(path);for(const[i,p]of [[0,points[0]],[points.length-1,points.at(-1)]]){const t=document.createElementNS(ns,'text');t.setAttribute('x',i?1020:60);t.setAttribute('y',270);t.setAttribute('text-anchor',i?'end':'start');t.setAttribute('fill','#a1b6c3');t.setAttribute('font-size',13);t.textContent=p.date;svg.append(t)}}
-async function main(){try{const response=await fetch('data.json',{cache:'no-store'});if(!response.ok)throw new Error('Report request failed: HTTP '+response.status);const d=await response.json();if(d.schema_version!==2)throw new Error('A Quant Lab 2 report is required. Run python run_quant_lab2.py.');$('verdict').textContent=d.verdict;$('status').textContent=d.operational;const m=d.metrics.full;$('sharpe').textContent=number(m.sharpe);$('cagr').textContent=pct(m.cagr_pct);$('dd').textContent=pct(m.max_dd_pct);$('evaluation').textContent=number(d.metrics.reused_evaluation.sharpe);for(const[k,title]of [['development','Development'],['reused_evaluation','Reused evaluation (from July 2022)'],['full','Full simulation']]){const v=d.metrics[k];row('metrics',[title,number(v.sharpe),pct(v.cagr_pct),pct(v.max_dd_pct),v.n_days])}chart(d.curve);for(const[k,title]of [['full','Full sample'],['reused_evaluation','Reused evaluation']]){const e=d.evidence[k];paragraph('evidence',title+' Sharpe: 95% interval '+e.sharpe_ci95.map(v=>number(v)).join(' to ')+'.');paragraph('evidence','Annual mean excess vs fixed momentum: '+pct(e.annual_mean_excess_vs_momentum_pct)+' (95% interval '+e.annual_mean_excess_ci95_pct.map(v=>pct(v)).join(' to ')+').')}for(const c of d.checks)item('checks',(c.passed?'PASS · ':'ATTENTION · ')+c.name,c.passed);$('dates').textContent='Prices through '+d.data_as_of+' · Report generated '+d.generated_utc;const age=(Date.now()-new Date(d.data_as_of+'T00:00:00-05:00'))/86400000;if(age>10){$('status').textContent='STALE REPORT';item('checks','Report prices are over 10 days old. Rebuild before interpreting targets.',false)}$('execution').textContent=d.execution;for(const p of d.positions)row('positions',[p.market,p.status,p.side,number(p.next_open_exposure*100)+'%',number(p.last_close,4),p.as_of,p.age_days+'d']);for(const text of d.limitations)item('limitations',text);for(const f of [...d.fills].reverse())row('fills',[f.date,f.market,number(f.price,5),number(f.target_exposure*100)+'%']);$('foot').textContent='Quant Lab 2 · Simulated research only · Input and engine SHA-256: '+d.input_and_engine_sha256;$('loading').hidden=true;$('app').hidden=false}catch(error){$('status').textContent='REPORT UNAVAILABLE';$('loading').className='error';$('loading').textContent=error.message}}
-main();
-</script></body></html>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Quant Lab 2</h1>
+      <p>Daily market targets and simulated strategy performance</p>
+    </div>
+    <span class="badge" id="status" role="status">Loading…</span>
+  </header>
+  <div id="loading" role="status">Loading the latest report…</div>
+  <div id="app" hidden>
+    <nav aria-label="Report sections">
+      <a href="paper.html">Forward paper account</a>
+      <a href="#picks">Picks &amp; timing</a>
+      <a href="#experiment">Strategy tests</a>
+      <a href="#performance">Baseline history</a>
+      <a href="#sources">Data &amp; sources</a>
+    </nav>
+
+    <section id="picks">
+      <div class="section-head">
+        <h2>Next-open research picks</h2>
+        <span class="date" id="pick-date"></span>
+      </div>
+      <p id="pick-note"></p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Market</th><th scope="col">Side</th><th scope="col" class="num">Net exposure</th><th scope="col" class="num">Last close</th><th scope="col">Price date (ET)</th><th scope="col">Feed status</th></tr></thead>
+        <tbody id="positions"></tbody>
+      </table></div>
+      <p class="note">Net exposure is model notional as a percentage of simulated equity. A short of 10% means the model targets a short position worth 10% of the account. No broker orders are sent.</p>
+      <div class="rule"></div>
+      <h3>When does it trade?</h3>
+      <p>Signals use a completed New York calendar day, from midnight to midnight. A bar contains only the hours its market traded. The scheduled job starts at 06:00 UTC every day, or 1 a.m. EST / 2 a.m. EDT. Nasdaq positioning also uses a weekly COT release.</p>
+      <p class="note" id="execution">The model can keep the same direction across many sessions. A daily fill may only resize an existing position. A report published after the next session has opened cannot receive that earlier open price.</p>
+      <div class="activity" id="activity" hidden></div>
+    </section>
+
+    <section id="experiment">
+      <div class="section-head">
+        <h2>Strategy tests</h2>
+        <span class="date" id="study-date"></span>
+      </div>
+      <p id="study-summary" aria-live="polite">Loading the experiment…</p>
+      <div id="study-details" hidden>
+        <div class="study-controls"><label for="study-window">Test window</label>
+          <select id="study-window">
+            <option value="reserved">Reserved dates</option>
+            <option value="reused_oos">Reused historical evaluation</option>
+            <option value="validation">Walk-forward validation</option>
+          </select>
+        </div>
+        <p class="note" id="window-note"></p>
+        <p id="study-direction"></p>
+        <p class="note" id="study-pbo"></p>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Sessions</th><th scope="col" class="num">Net return</th><th scope="col" class="num">Max drawdown</th><th scope="col" class="num">Sharpe</th><th scope="col" class="num">Sortino</th><th scope="col" class="num">Calmar</th><th scope="col" class="num">CAGR</th><th scope="col" class="num">Cycle PF</th><th>Daily PF</th><th>Approx. DSR¹</th><th>HAC t</th><th>ES beta</th><th>Treynor</th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table></div>
+        <p class="note">Cycle profit factor divides gains on completed winning positions by losses on completed losing positions, after modelled costs. A dash means the measure is unavailable or the sample is too short. ¹ Approximate DSR uses 4,572 trials as a sensitivity check. Treynor uses ES beta and a zero cash rate.</p>
+        <a href="experiment.json">Download complete experiment (JSON)</a> · <a href="strategy-scorecard.csv">Strategy and market scorecard</a> · <a href="legacy-scorecard.csv">Archived study inventory</a>
+      </div>
+    </section>
+
+    <section id="performance">
+      <div class="section-head"><h2>Baseline performance</h2><span class="date">Simulated</span></div>
+      <p id="verdict"></p>
+      <div class="cards">
+        <div><span>Full-sample Sharpe</span><strong id="sharpe"></strong></div>
+        <div><span>Annualized return</span><strong id="cagr"></strong></div>
+        <div><span>Maximum drawdown</span><strong id="dd"></strong></div>
+        <div><span>Reused evaluation Sharpe</span><strong id="evaluation"></strong></div>
+      </div>
+      <p><a href="baseline-daily.csv">Download daily historical equity, return and drawdown</a></p>
+      <svg id="chart" viewBox="0 0 1040 280" role="img" aria-label="Simulated baseline equity, starting at one"></svg>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Window</th><th scope="col" class="num">Sharpe</th><th scope="col" class="num">CAGR</th><th scope="col" class="num">Max drawdown</th><th scope="col" class="num">Sessions</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table></div>
+    </section>
+
+    <div class="two">
+      <section><h2>Uncertainty in the baseline</h2><div id="evidence"></div><p class="note">Block-bootstrap intervals preserve short runs of observations. The original study used thousands of trials and repeatedly inspected the evaluation data.</p></section>
+      <section id="sources"><h2>Feed and accounting checks</h2><ul id="checks"></ul><p class="note" id="dates"></p></section>
+    </div>
+    <section><h2>Research limitations</h2><ul id="limitations"></ul></section>
+    <section><details><summary>Recent historical simulated fills</summary><p class="note">These prices come from the open of a historical OHLC bar. The model and its costs determine fill sizes.</p>
+      <div class="scroll"><table><thead><tr><th scope="col">Session</th><th scope="col">Market</th><th scope="col" class="num">Model price</th><th scope="col" class="num">Target exposure</th></tr></thead><tbody id="fills"></tbody></table></div>
+    </details></section>
+    <footer>
+      <div class="links">
+        <a href="data.json">Current baseline report (JSON)</a>
+        <a href="https://github.com/971jawad/quant-lab-2/blob/main/research/IMPROVEMENT_PROTOCOL.md">Test protocol</a>
+        <a href="https://github.com/971jawad/quant-lab-2/blob/main/AUDIT.md">Initial audit</a>
+        <a href="https://github.com/971jawad/quant-lab">Original Quant Lab repository</a>
+      </div>
+      <p id="foot"></p>
+    </footer>
+  </div>
+</main>
+</body></html>

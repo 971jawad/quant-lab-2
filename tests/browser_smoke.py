@@ -1,9 +1,13 @@
-"""Repeatable desktop/mobile/error-path check. Run as a script, after a build."""
+"""Check the dashboard's normal, stale, missing-study and error states."""
+
+import argparse
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
 import shutil
+import tempfile
 import threading
 
 from playwright.sync_api import sync_playwright
@@ -11,41 +15,132 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=ROOT / "docs"))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        with sync_playwright() as p:
-            executable = os.environ.get("CHROMIUM_BIN") or shutil.which("chromium")
-            browser = p.chromium.launch(headless=True, executable_path=executable)
-            page = browser.new_page(viewport={"width": 1440, "height": 1100})
-            errors = []
-            page.on("pageerror", lambda error: errors.append(str(error)))
-            page.goto(f"http://127.0.0.1:{server.server_port}")
-            page.locator("#app").wait_for(state="visible")
-            assert page.title() == "Quant Lab 2 · Research audit"
-            assert page.locator("#positions tr").count() == 7
-            assert page.locator("#metrics tr").count() == 3
-            assert page.locator("#chart path").count() == 1
-            assert not errors, errors
-            out = ROOT / "artifacts"
-            out.mkdir(exist_ok=True)
-            page.screenshot(path=out / "dashboard-desktop.png", full_page=True)
-            page.set_viewport_size({"width": 390, "height": 844})
-            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-            page.screenshot(path=out / "dashboard-mobile.png", full_page=True)
-            page.route("**/data.json", lambda route: route.fulfill(status=500, body="error"))
-            page.reload()
-            page.wait_for_function("document.getElementById('status').textContent === 'REPORT UNAVAILABLE'")
-            assert page.locator("#loading").is_visible()
-            assert not errors, errors
-            browser.close()
-            print("PASS: desktop/mobile report, chart, JavaScript, overflow and HTTP error state")
-    finally:
-        server.shutdown()
-        server.server_close()
+def fixture_report():
+    now = datetime.now(timezone.utc)
+    date = (now - timedelta(days=1)).date().isoformat()
+    metric = dict(sharpe=0.5, cagr_pct=2.8, max_dd_pct=-4.0, n_days=344)
+    positions = [
+        dict(market=k, status="READY", fresh=True, side="LONG", next_open_exposure=.1,
+             last_close=100.25, as_of=date)
+        for k in ["MNQ", "ES", "XAUUSD", "EURUSD", "USDJPY", "JPXJPY", "WTIUSD"]
+    ]
+    positions[-1].update(status="STALE", fresh=False, side="SHORT", as_of="2016-01-01")
+    return {
+        "schema_version": 2, "operational": "DEGRADED", "data_as_of": date,
+        "generated_utc": now.isoformat(), "positions": positions, "verdict": "Fixture baseline.",
+        "checks": [], "metrics": {k:metric for k in ("development", "reused_evaluation", "full")},
+        "curve": [{"date":"2014-01-01","equity":1}, {"date":date,"equity":1.13}],
+        "activity":{"closed_cycles":57, "fills_per_year":98., "cycles_per_year":20., "median_hold_calendar_days":16.},
+        "limitations": [], "fills": [], "input_and_engine_sha256": "demo"
+    }
+
+
+def fixture_experiment():
+    old = dict(sharpe=0.8, calmar=.45, sortino=1.1, cagr_pct=4., total_return_pct=8.,
+               max_dd_pct=-8., closed_cycle_profit_factor=1.24, days=435)
+    recent = {**old, "days":9, "total_return_pct":.8}
+    return {"as_of":"2020-05-01", "selected":"weekly", "promoted":False,
+            "windows":{"reserved":{"start":"2020-04-20","end":"2020-05-01"}},
+            "comparisons":{"validation":{"selector":old,"selected":old,"baseline":old,"benchmark":old},
+                           "reserved":{"selected":recent,"baseline":recent,"benchmark":recent}}}
+
+
+def check_fixtures(browser, url):
+    page = browser.new_page(viewport={"width":1100,"height":780})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    report = fixture_report()
+    page.route("**/data.json", lambda r:r.fulfill(json=report))
+    page.route("**/experiment.json", lambda r:r.fulfill(json=fixture_experiment()))
+    page.goto(url)
+    page.locator("#study-details").wait_for(state="visible")
+    assert page.locator("#positions tr").first.locator("td").nth(1).text_content() == "LONG"
+    assert page.locator("#positions tr").last.locator("td").nth(1).text_content() == "—"
+    assert page.locator("#positions tr").last.locator("td").nth(2).text_content() == "—"
+    assert page.locator("#activity strong").first.text_content() == "16.0 days"
+    assert page.locator("#study-window").input_value() == "reserved"
+    assert page.locator("#comparison tr").count() == 3
+    assert page.locator("#comparison tr").first.locator("td").nth(4).text_content() == "—"
+    page.select_option("#study-window", "validation")
+    assert page.locator("#comparison tr").count() == 4
+    assert "Walk-forward selector" in page.locator("#comparison").text_content()
+
+    report["generated_utc"] = "2013-01-01T06:00:00Z"
+    page.reload()
+    page.wait_for_function("document.getElementById('status').textContent === 'STALE REPORT'")
+    for row in page.locator("#positions tr").all():
+        assert row.locator("td").nth(1).text_content() == "—"
+        assert row.locator("td").nth(2).text_content() == "—"
+
+    page.unroute("**/experiment.json")
+    page.route("**/experiment.json", lambda r:r.fulfill(status=404,body="Missing"))
+    page.reload()
+    page.wait_for_function("document.getElementById('study-summary').textContent.includes('unavailable')")
+    assert page.locator("#app").is_visible()
+    assert page.locator("#study-details").is_hidden()
+
+    page.unroute("**/data.json")
+    page.route("**/data.json", lambda r:r.fulfill(status=500,body="Missing"))
+    page.reload()
+    page.wait_for_function("document.getElementById('status').textContent === 'REPORT UNAVAILABLE'")
+    assert page.locator("#loading").is_visible()
+    assert not errors, errors
+    page.close()
+
+
+def main(fixtures_only=False):
+    # Fixture-only mode cannot read any market results. The test server receives
+    # only the three frontend source files, and Playwright supplies synthetic JSON.
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = ROOT / "docs"
+        if fixtures_only:
+            for name in ("index.html", "dashboard.css", "dashboard.js"):
+                shutil.copyfile(directory / name, Path(tmp) / name)
+            directory = Path(tmp)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=directory))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with sync_playwright() as p:
+                executable = os.environ.get("CHROMIUM_BIN") or shutil.which("chromium")
+                browser = p.chromium.launch(headless=True, executable_path=executable)
+                url = f"http://127.0.0.1:{server.server_port}"
+                check_fixtures(browser, url)
+                if not fixtures_only:
+                    page = browser.new_page(viewport={"width":1440,"height":1100})
+                    errors = []
+                    page.on("pageerror", lambda e: errors.append(str(e)))
+                    page.goto(url)
+                    page.locator("#app").wait_for(state="visible")
+                    assert page.title() == "Quant Lab 2 · Research audit"
+                    assert page.locator("#positions tr").count() == 7
+                    assert page.locator("#metrics tr").count() == 3
+                    assert page.locator("#chart path").count() == 1
+                    if (directory / "experiment.json").exists():
+                        page.locator("#study-details").wait_for(state="visible")
+                        assert page.locator("#comparison tr").count() >= 2
+                    out = ROOT / "artifacts"
+                    out.mkdir(exist_ok=True)
+                    page.screenshot(path=out / "dashboard-desktop.png", full_page=True)
+                    page.set_viewport_size({"width":390,"height":844})
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                    page.screenshot(path=out / "dashboard-mobile.png", full_page=True)
+                    if (directory / "paper.json").exists():
+                        page.goto(url + "/paper.html")
+                        page.locator("#paper-app").wait_for(state="visible")
+                        assert page.locator("#paper-metrics strong").count() >= 12
+                        assert page.locator("#paper-targets tr").count() == 6
+                        assert page.locator("#oil-quote").text_content()
+                        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                    assert not errors, errors
+                browser.close()
+                print("PASS: dashboard rendering, stale suppression, comparison windows and HTTP error states")
+        finally:
+            server.shutdown()
+            server.server_close()
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures-only", action="store_true")
+    main(parser.parse_args().fixtures_only)
