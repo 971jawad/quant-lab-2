@@ -112,3 +112,21 @@ and ambiguous OHLC bars resolve stop first. Actual intraday path, contract
 ticks, executable spreads, futures rolls, and point-in-time COT release
 timestamps remain research dependencies. The experiment leaves the baseline
 paper policy fixed. See `docs/experiment.json` for all results and limitations.
+
+## Intraday paper trading
+
+The [intraday page](https://971jawad.github.io/quant-lab-2/live.html) connects
+to the public Yahoo Finance price stream from the browser. It shows provider
+timestamps and quote ages. EUR/USD and USD/JPY can drive simulated entries,
+resizes, reversals, and exits for eligible recorded targets. The tab must be
+visible and armed, and the source quote must be at most 30 seconds old and
+at or after the time this browser received the target and was armed. A
+market whose quote is absent, delayed, or outside the regular session cannot
+generate a fill. The remaining symbols are references only.
+
+The intraday account starts at $100,000 and saves its paper tape locally in
+the browser. It uses modeled costs and fractional proxy units. The shared
+account and directional scoring continue on the daily workflow. Closing the
+tab pauses intraday trading. Unattended real-time paper execution requires a
+persistent runner, a server-side ledger, and a feed with real-time coverage
+and permission for all intended instruments.

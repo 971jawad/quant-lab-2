@@ -1,6 +1,8 @@
 """Check the dashboard's normal, stale, missing-study and error states."""
 
 import argparse
+import base64
+import json
 from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +13,7 @@ import tempfile
 import threading
 
 from playwright.sync_api import sync_playwright
+from yfinance.pricing_pb2 import PricingData
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -88,6 +91,53 @@ def check_fixtures(browser, url):
     page.close()
 
 
+
+def check_intraday(browser, url):
+    page = browser.new_page(viewport={"width":390, "height":844})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    now = datetime(2026, 12, 3, 13, tzinfo=timezone.utc)
+    page.clock.install(time=now)
+    order = {"eligible_date":"2026-12-03", "recorded_utc":"2026-12-02T11:35:00Z",
+             "targets":{"EURUSD":.10,"USDJPY":.05,"ES":.05}, "halted":False}
+    upcoming = {**order, "eligible_date":"2026-12-04", "recorded_utc":"2026-12-03T11:00:00Z", "targets":{"EURUSD":-.10}}
+    page.route("**/paper.json", lambda route: route.fulfill(
+        json={"latest_order":upcoming, "recent_orders":[order, upcoming]}))
+    streams = []
+    page.route_web_socket("wss://streamer.finance.yahoo.com/**", lambda stream: streams.append(stream))
+    page.goto(url + "/live.html")
+    page.get_by_text("is eligible. A browser paper fill", exact=False).wait_for()
+    assert len(streams) == 1
+
+    def quote(symbol, price, age_ms=0):
+        time = page.evaluate("Date.now()") - age_ms
+        data = PricingData(id=symbol, price=price, time=time, market_hours=1)
+        streams[0].send(json.dumps({"message":base64.b64encode(data.SerializeToString()).decode()}))
+        page.clock.run_for(350)
+
+    quote("EURUSD=X", 1.10)
+    assert "1.10000" in page.locator("#stream-quotes").inner_text()
+    assert page.locator("#stream-fill-count").inner_text() == "0"
+    page.get_by_role("button", name="Start browser paper").click()
+    quote("ES=F", 5500.)
+    assert "Reference only" in page.get_by_role("row", name="ES ES=F", exact=False).inner_text()
+    quote("JPY=X", 150., 32_000)
+    assert "Stale or delayed" in page.locator("#stream-quotes").inner_text()
+    assert page.locator("#stream-fill-count").inner_text() == "0"
+    quote("EURUSD=X", 1.10)
+    page.wait_for_function("document.getElementById('stream-fill-count').textContent === '1'", timeout=5000)
+    assert "Open" in page.locator("#stream-fills").inner_text()
+    quote("EURUSD=X", 1.11)
+    assert page.locator("#stream-fill-count").inner_text() == "1"
+    assert "$89.27" in page.locator("#stream-pnl").inner_text()
+    page.reload()
+    page.get_by_role("button", name="Start browser paper").wait_for()
+    assert page.locator("#stream-fill-count").inner_text() == "1"
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert not errors, errors
+    page.close()
+
+
 def main(fixtures_only=False):
     # Fixture-only mode cannot read any market results. The test server receives
     # only the three frontend source files, and Playwright supplies synthetic JSON.
@@ -106,6 +156,8 @@ def main(fixtures_only=False):
                 browser = p.chromium.launch(headless=True, executable_path=executable)
                 url = f"http://127.0.0.1:{server.server_port}"
                 check_fixtures(browser, url)
+                if not fixtures_only:
+                    check_intraday(browser, url)
                 if not fixtures_only:
                     page = browser.new_page(viewport={"width":1440,"height":1100})
                     errors = []

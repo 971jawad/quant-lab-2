@@ -59,3 +59,7 @@ footer { font-size:13px; margin:28px 0 8px; overflow-wrap:anywhere; }
   .activity,.cards { grid-template-columns:repeat(2,1fr); }
   .section-head { align-items:baseline; gap:4px 14px; }
 }
+
+button { background:#142a36; color:var(--ink); border:1px solid #527082; border-radius:5px; padding:8px 14px; font:inherit; cursor:pointer; }
+button:hover:enabled { border-color:var(--teal); }
+button:disabled { opacity:.5; cursor:default; }

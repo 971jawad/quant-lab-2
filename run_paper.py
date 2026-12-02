@@ -189,6 +189,7 @@ def summarize(state, quotes):
     return {"policy": state["policy"], "initial_equity": state["initial_equity"],
             "metrics": metrics, "direction_by_market": by_market,
             "latest_order": state["orders"][-1] if state["orders"] else None,
+            "recent_orders": state["orders"][-8:],
             "days": days, "closed_cycles": cycles, "open_inventory": opened, "oil_reference": oil,
             "execution": "Paper fills use raw Yahoo proxy opens after a saved signal’s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills."}
 

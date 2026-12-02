@@ -13,6 +13,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements-lock.txt
       - run: python -m pytest -q
+      - run: node --test tests/test_live_paper.mjs
       - run: python run_quant_lab2.py
       - run: python verify_quant_lab2.py
       - run: python -m playwright install --with-deps chromium

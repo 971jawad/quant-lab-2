@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant Lab 2 · Intraday paper trading</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="live-tape.mjs"></script>
+</head>
+<body><main>
+  <nav aria-label="Quant Lab 2">
+    <a href="./">Dashboard</a>
+    <a href="paper.html">Shared daily paper ledger</a>
+  </nav>
+  <header>
+    <div>
+      <h1>Intraday paper trading</h1>
+      <p>Streaming market quotes and a separate $100,000 simulated account in this browser.</p>
+    </div>
+    <span class="badge" id="stream-status" role="status">Connecting</span>
+  </header>
+  <section>
+    <div class="section-head">
+      <h2>Paper account</h2>
+      <button id="stream-toggle" type="button" disabled>Start browser paper</button>
+    </div>
+    <p class="note" id="stream-mode">Fills are paused. Keep this tab visible to simulate fills when you start.</p>
+    <p id="stream-plan" class="note"></p>
+    <div class="cards">
+      <div><span>Marked equity</span><strong id="stream-equity"></strong></div>
+      <div><span>Net P&amp;L</span><strong id="stream-pnl"></strong></div>
+      <div><span>Realized P&amp;L</span><strong id="stream-realized"></strong></div>
+      <div><span>Simulated fills</span><strong id="stream-fill-count"></strong></div>
+    </div>
+    <p class="note" id="stream-coverage"></p>
+    <p class="note">Eligible daily FX targets fill at the first fresh quote seen in this visible tab after activation, with modeled fees. A timestamp can be at most 30 seconds old. Positions and fills stay in this browser. The shared ledger uses its own daily settlement.</p>
+  </section>
+  <section>
+    <h2>Market quotes</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Market</th><th>Yahoo symbol</th><th>Price</th><th>Source time</th><th>Quote age</th><th>Status</th><th>Browser target</th></tr></thead>
+      <tbody id="stream-quotes"></tbody>
+    </table></div>
+    <p class="note">EUR/USD and USD/JPY are eligible for paper fills. Gold, index and oil proxies are references only and may be delayed or unavailable on this stream. A fresh quote is a provider price, with no guarantee of broker execution.</p>
+  </section>
+  <section>
+    <h2>Open positions</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Market</th><th>Side</th><th>Proxy units</th><th>Cost basis</th><th>Fresh mark</th><th>Open P&amp;L</th></tr></thead>
+      <tbody id="stream-positions"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Fill tape</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Quote time</th><th>Received time</th><th>Market</th><th>Action</th><th>Side</th><th>Price</th><th>Proxy units</th><th>Fee</th><th>Realized P&amp;L</th></tr></thead>
+      <tbody id="stream-fills"></tbody>
+    </table></div>
+    <p class="note">Latest 40 fills. The browser account resumes with saved positions. Fills pause if this tab closes or goes into the background.</p>
+  </section>
+</main></body>
+</html>
