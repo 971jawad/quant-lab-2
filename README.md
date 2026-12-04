@@ -167,3 +167,15 @@ Reproduce independently with a detached worktree at the pinned input commit.
 git worktree add --detach /tmp/quant-lab-robustness-input f6a5efe
 python run_robustness_study.py --input /tmp/quant-lab-robustness-input
 ```
+
+## Hybrid compounding study
+
+The [hybrid comparison](https://971jawad.github.io/quant-lab-2/hybrid.html)
+rebases five simulated portfolios to $100,000 on identical dates. It shows
+calendar and session CAGR, drawdown, stress execution, and market exclusion
+checks. See the [declared protocol](research/HYBRID_COMPOUNDING_PROTOCOL.md).
+
+```bash
+git worktree add --detach /tmp/quant-lab-hybrid-input f6a5efe
+python run_hybrid_compounding.py --input /tmp/quant-lab-hybrid-input
+```

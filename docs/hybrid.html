@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quant Lab 2 · Hybrid compounding</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="hybrid.mjs"></script>
+</head>
+<body><main>
+  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="robustness.html">Portfolio robustness</a><a href="paper.html">Paper account</a></nav>
+  <header><div><h1>Hybrid compounding</h1><p>Can a fixed hybrid earn half Kelly’s return with the blend brake’s drawdown?</p></div></header>
+  <p id="hybrid-status" role="status">Loading results…</p>
+  <div id="hybrid-report" hidden>
+    <section>
+      <h2>Same dates, same starting value</h2>
+      <div class="study-controls">
+        <label for="hybrid-window">Period</label>
+        <select id="hybrid-window">
+          <option value="reused">Historical OOS · July 2022–November 13, 2026</option>
+          <option value="development">Development · January 2019–June 2022</option>
+          <option value="recent">Recent replay · November 14–December 3, 2026</option>
+        </select>
+        <label><input id="hybrid-stress" type="checkbox"> Double fees and an extra market-open delay</label>
+      </div>
+      <p id="hybrid-verdict"></p>
+      <div id="hybrid-curve">
+        <h3>Compounded equity at standard costs</h3>
+        <canvas id="equity" role="img" aria-label="Compounded equity for five portfolios. Final values appear in the scorecard." style="width:100%; height:clamp(225px,35vw,360px)"></canvas>
+        <p id="legend" class="links"></p>
+      </div>
+      <div class="scroll"><table id="hybrid-metrics"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Equity rebases to $100,000 per window with inventory carried from the simulation. Calendar CAGR uses elapsed days. Session CAGR matches earlier studies. Replays under 30 sessions omit annualized ratios. Treynor uses ES beta and zero cash. The DSR column uses 4,572 trials as a sensitivity check.</p>
+    </section>
+    <section>
+      <h2>Market dependence</h2>
+      <div class="study-controls"><label for="excluded-markets">Omit from all dates</label><select id="excluded-markets"></select></div>
+      <p class="note">Historical OOS at standard costs. Each omitted market leaves a cash slot. The model recalculates portfolio sizing. These checks cannot recover markets absent from the original history.</p>
+      <div class="scroll"><table><thead><tr><th>Policy</th><th>Ending value</th><th>Calendar CAGR</th><th>Max drawdown</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th></tr></thead><tbody id="hybrid-universe"></tbody></table></div>
+    </section>
+    <section>
+      <h2>Evidence and limits</h2>
+      <ul id="hybrid-evidence"></ul>
+      <p class="note">Every historical window was available to previous studies. The comparisons use a retrospectively selected six-market dataset and modeled proxy fills. No independent prospective returns are included. The cost-aware coin-flip control randomizes direction by episode. Its rank does not adjust for earlier strategy selection.</p>
+    </section>
+    <footer class="links"><a href="hybrid-scorecard.csv">Download all metrics</a><a href="hybrid-universe-sensitivity.csv">Download market sensitivity</a><a href="hybrid-study.json">Full result JSON</a><a href="https://github.com/971jawad/quant-lab-2/blob/main/research/HYBRID_COMPOUNDING_PROTOCOL.md">Declared protocol</a></footer>
+  </div>
+</main></body>
+</html>
