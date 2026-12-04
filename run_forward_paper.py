@@ -18,8 +18,6 @@ def capture_orders(accounts, frames, data, chosen, now):
     decision = frames[INCUMBENT].index[-1]
     if decision >= day:
         raise ValueError("Forward paper orders require completed model bars")
-    if decision >= day:
-        raise ValueError("Paper orders require completed market dates only")
     ages = {market: (day - bars.index[-1]).days for market, bars in data.items()}
     available = [market for market, age in ages.items() if 0 <= age <= 4]
     data_hash = hashlib.sha256(pd.util.hash_pandas_object(
