@@ -1,0 +1,25 @@
+# Portfolio robustness study
+
+Declared on December 4, 2026 before running these variants. Pin input to Git commit `f6a5efe` with completed prices through December 3, 2026. All the historical windows were available to earlier research. Historical OOS here means that the policy choice uses earlier observations only. Prospective evidence requires later observations and an independently timestamped frozen policy.
+
+## Fixed candidates
+
+The six markets, investor guard, long-only 75/25 sleeve, position caps, modeled costs and risk halt are inherited from the blend study. References are the investor rule, investor at fixed 1.25×, long-only 75/25, investor plus half Kelly, and the signed 75/25 blend plus half Kelly. New variants use only observed data.
+
+| Variant | Fixed rule |
+|---|---|
+| Volatility brake | Investor at 1.25× times the square root of the 126/21-session shadow investor volatility ratio, clipped to 0.60–1.00 |
+| Equity concentration cap | Investor at 1.25× with a 35% combined ES, MNQ and Nikkei target cap, leaving unused capital in cash |
+| Shrunken Kelly | Investor scaled by one-eighth of max(trailing mean minus one standard error, 0) / variance over 756 sessions, with an 8% annual volatility floor, multiplier between 0.50 and 1.50 |
+| Drawdown brake | Investor at 1.25×, tapering linearly from full size at 2% shadow investor drawdown to half size at 8%, based on a trailing 252-session peak |
+| Regime overlay | Long-only 75/25 trader blend when ES 21-session volatility is at most 1.25× its 126-session volatility, otherwise the investor guard, with shared volatility sizing applied after switching |
+| Blend volatility brake | Long-only 75/25 blend at 1.25× with the same portfolio volatility brake computed on its own shadow returns |
+
+The three performance-based sizing rules use net shadow returns settled through the preceding session. During indicator warm-up, brake multipliers are one and shrunken Kelly uses the base multiplier of one. Regime membership uses data through the preceding portfolio session and falls back to the investor guard if unavailable. Apply the common 35% single-market, 60% equity-group and 120% gross target caps to all variants. Equity concentration changes the group cap to 35%. Holdings can drift between fills. No weekly fill convention change. Use the same 3%-of-equity resize band and second eligible market open. Stress all variants with doubled fees and one additional market-open delay. Stress holds the previously defined targets fixed to measure the execution effect.
+
+## Selection and evidence
+
+- Score development from January 2019 through June 2022. Choose among the six new variants with positive CAGR, at least 100 nonzero returns, max drawdown no worse than 12%, and meaningful ES Treynor. Rank CAGR, drawdown, Sharpe, Sortino, Calmar and Treynor equally, using average ranks. Break ties by higher Sharpe then fixed declaration order. Fall back to the investor guard if none qualify.
+- Keep the chosen variant fixed for July 2022–November 13, 2026. Separately run a continuous walk-forward portfolio that selects on expanding historical data at the initial July 2022 boundary and each January afterward through 2026, with no holdings reset. Selection evaluates simulated prior returns of the fixed variants. The 17-session November 14–December 3 replay is reported separately. Short windows show net return and drawdown. Do not infer annualized statistics from fewer than 30 sessions.
+- Report CAGR, cumulative return, volatility, max drawdown, Sharpe, Sortino, Calmar, HAC t-statistic, daily and closed-cycle profit factor, closed trade win rate, directional hit rate for actually held positions, matched always-long hit rate, coverage, ES beta, Treynor and approximate DSR. Treynor uses zero cash and an ES benchmark. Blank values indicate insufficient sample or unreliable beta. Approximate DSR uses six new candidates plus a 4,572-trial sensitivity. Show development PBO across the six variants as a diagnostic. Coin-flip comparison uses 99 seeded episode sign randomizations per policy, with the same execution, fees, band and halt, in all three windows. It changes short constraints, is conditional on target history, and does not adjust for candidate selection.
+- For each candidate vs the investor and investor half Kelly, compare the full metric panel on both development and fixed historical OOS. At least one gain and no loss is required for descriptive dominance. Ties are allowed at the scorecard precision. Include CAGR, drawdown, Sharpe, Sortino, Calmar, Treynor, DSR at 4,572, daily and cycle profit factor, HAC t, directional accuracy, and coin-flip rank. Directional coverage and beta are reported as context and are not objectives. An undefined metric prevents a dominance claim. Do not promote a policy on descriptive dominance alone. Use a paired 20-session block interval for excess annual mean to show uncertainty for both main comparisons. Also report prior-ES-trend and volatility regime contributions and additive market return contributions on the reused OOS window. Financing, live spread, and market impact remain unmodeled.
