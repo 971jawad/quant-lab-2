@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from run_forward_challengers import CANDIDATES, INCUMBENT, annual_selector, paired_paths
-from run_forward_paper import capture_orders
+from run_forward_challengers import CANDIDATES, INCUMBENT, NAMES, annual_selector, paired_paths
+from run_forward_paper import ADDED, capture_orders, load_state
 from run_paper import initial_state, settle
 
 
@@ -44,3 +44,19 @@ def test_forward_orders_cannot_fill_past_opens_and_preserve_first_signal():
     assert account["days"][0]["date"] == "2026-12-06"
     assert account["days"][0]["markets"][0]["open"] == 100.
     assert account["days"][0]["markets"][0]["units"] == 250.
+import json
+
+
+
+def test_lineup_expansion_preserves_existing_orders_and_starts_new_accounts_flat(tmp_path):
+    path = tmp_path / "forward_paper.json"
+    original = {name: initial_state() for name in NAMES}
+    original[INCUMBENT]["orders"].append({"recorded_utc": "2026-12-04T06:00:00Z"})
+    path.write_text(json.dumps({"protocol_sha256": "original", "accounts": original}))
+    state = load_state(path, "original", "expanded")
+    assert {name: state["accounts"][name] for name in NAMES} == original
+    assert all(not state["accounts"][name]["orders"] and not state["accounts"][name]["days"] for name in ADDED)
+    path.write_text(json.dumps(state))
+    assert load_state(path, "original", "expanded") == state
+    with pytest.raises(ValueError, match="frozen protocols"):
+        load_state(path, "original", "changed")

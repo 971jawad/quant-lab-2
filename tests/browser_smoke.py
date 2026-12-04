@@ -12,7 +12,7 @@ import shutil
 import tempfile
 import threading
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from yfinance.pricing_pb2 import PricingData
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,10 +104,16 @@ def check_intraday(browser, url):
     page.route("**/paper.json", lambda route: route.fulfill(
         json={"latest_order":upcoming, "recent_orders":[order, upcoming],
               "reference_closes":{"XAUUSD":{"symbol":"GC=F", "close":3700.12, "as_of":"2026-12-02"}}}))
+    page.route("**/forward-orders.json", lambda route: route.fulfill(json={
+        "names": {"one": "First contender", "two": "Second contender"},
+        "policies": {"one": [{**order, "targets": {"EURUSD": .15}}],
+                     "two": [{**order, "targets": {"EURUSD": -.05}}]},
+    }))
     streams = []
     page.route_web_socket("wss://streamer.finance.yahoo.com/**", lambda stream: streams.append(stream))
     page.goto(url + "/live.html")
     page.get_by_text("is eligible. See the paper status", exact=False).wait_for()
+    page.get_by_text("3 FX paper accounts available.", exact=True).wait_for()
     assert len(streams) == 1
 
     def quote(symbol, price, age_ms=0):
@@ -133,13 +139,26 @@ def check_intraday(browser, url):
     assert "Open" in page.locator("#stream-fills").inner_text()
     quote("EURUSD=X", 1.11)
     assert page.locator("#stream-fill-count").inner_text() == "1"
-    assert "$89.27" in page.locator("#stream-pnl").inner_text()
+    expect(page.locator("#stream-pnl")).to_have_text("$89.27")
     assert "Target applied" in page.get_by_role("row", name="EURUSD EURUSD=X", exact=False).inner_text()
+    page.select_option("#stream-policy", "one")
+    page.clock.run_for(350)
+    expect(page.locator("#stream-positions")).to_contain_text("Long")
+    expect(page.locator("#stream-pnl")).to_have_text("$133.91")
+    page.select_option("#stream-policy", "two")
+    page.clock.run_for(350)
+    expect(page.locator("#stream-positions")).to_contain_text("Short")
+    expect(page.locator("#stream-pnl")).to_have_text("-$46.27")
+    page.select_option("#stream-policy", "baseline")
+    page.clock.run_for(350)
     quote("JPY=X", 150.)
     page.wait_for_function("document.getElementById('stream-fill-count').textContent === '2'", timeout=5000)
     page.reload()
     page.get_by_role("button", name="Pause paper fills").wait_for()
     assert page.locator("#stream-fill-count").inner_text() == "2"
+    page.get_by_text("3 FX paper accounts available.", exact=True).wait_for()
+    page.select_option("#stream-policy", "one")
+    page.wait_for_function("document.getElementById('stream-fill-count').textContent === '1'")
     page.get_by_role("button", name="Pause paper fills").click()
     page.reload()
     page.get_by_role("button", name="Start paper fills").wait_for()
@@ -160,6 +179,20 @@ def check_team_study(browser, url):
     page.locator("#team-stress").check()
     assert "twice the modeled costs" in page.locator("#team-window-note").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.close()
+
+
+def check_forward_lineup(browser, url, expected_accounts):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url + "/forward.html#paper-accounts")
+    page.locator("#paper").wait_for(state="visible")
+    expect(page.locator("#paper-summary tbody tr")).to_have_count(expected_accounts)
+    page.select_option("#paper-policy", "team_agreement")
+    expect(page.locator("#order")).to_contain_text("Trader, investor and ML agreement")
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert not errors, errors
     page.close()
 
 
@@ -185,6 +218,9 @@ def main(fixtures_only=False):
                     check_intraday(browser, url)
                     if (directory / "team-ml.json").exists():
                         check_team_study(browser, url)
+                    if (directory / "forward-orders.json").exists():
+                        lineup = json.loads((directory / "forward-orders.json").read_text())["policies"]
+                        check_forward_lineup(browser, url, len(lineup))
                 if not fixtures_only:
                     page = browser.new_page(viewport={"width":1440,"height":1100})
                     errors = []

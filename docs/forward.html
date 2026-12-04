@@ -8,8 +8,8 @@
   <script type="module" src="forward.mjs"></script>
 </head>
 <body><main>
-  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="hybrid.html">Hybrid compounding</a><a href="paper.html">Baseline paper account</a></nav>
-  <header><div><h1>Walk-forward and paper trading</h1><p>Five fixed rules and one annual selector on a common market universe.</p></div></header>
+  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="#paper-accounts">Paper comparison</a><a href="live.html">Streaming FX</a><a href="hybrid.html">Hybrid compounding</a><a href="paper.html">Baseline paper account</a></nav>
+  <header><div><h1>Walk-forward and paper trading</h1><p>Compare historical results and track the leading strategies on new market sessions.</p></div></header>
   <p id="study-status" role="status">Loading the study…</p>
   <div id="study" hidden>
     <section>
@@ -40,7 +40,7 @@
     </section>
     <footer class="links"><a href="forward-scorecard.csv">Full scorecard (CSV)</a><a href="forward-study.json">Study results (JSON)</a><a href="https://github.com/971jawad/quant-lab-2/blob/main/research/FORWARD_CHALLENGER_PROTOCOL.md">Frozen protocol</a></footer>
   </div>
-  <section>
+  <section id="paper-accounts">
     <h2>Prospective paper accounts</h2>
     <p id="paper-status" role="status">Loading paper accounts…</p>
     <div id="paper" hidden>
@@ -48,10 +48,14 @@
       <div class="study-controls"><label for="paper-policy">Account</label><select id="paper-policy"></select></div>
       <p id="order"></p>
       <div class="scroll"><table id="order-targets"><thead></thead><tbody></tbody></table></div>
+      <h3>Open positions</h3>
+      <div class="scroll"><table id="paper-positions"><thead></thead><tbody></tbody></table></div>
       <h3>Recent settled market activity</h3>
       <div class="scroll"><table id="activity"><thead></thead><tbody></tbody></table></div>
-      <p class="note">Each account starts with $100,000. Recorded targets are eligible two New York calendar dates later and settle from completed raw proxy bars. This daily simulation models fees and uses open-to-close direction for held positions. A missing bar freezes that market’s position at its last mark.</p>
-      <a href="forward-paper.json">Paper ledger (JSON)</a>
+      <h3>Recently closed positions</h3>
+      <div class="scroll"><table id="paper-closed"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Each account starts with $100,000. Compare the same settled dates when accounts start on different days. Recorded targets are eligible two New York calendar dates later and settle from completed raw proxy bars. This daily simulation models fees and uses open-to-close direction for held positions. A missing bar freezes that market’s position at its last mark.</p>
+      <div class="links"><a href="forward-paper.json">Paper ledger (JSON)</a><a href="https://github.com/971jawad/quant-lab-2/blob/main/research/FORWARD_PAPER_LINEUP.md">Expanded paper lineup</a></div>
     </div>
   </section>
 </main></body>

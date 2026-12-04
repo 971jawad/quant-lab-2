@@ -4,7 +4,7 @@ const number = (value) => value == null ? "—" : value.toFixed(2);
 const pct = (value) => value == null ? "—" : `${number(value)}%`;
 const probability = (value) => value == null ? "—" : pct(100 * value);
 const money = (value) => value == null ? "—" : usd.format(value);
-const price = (value) => value.toLocaleString("en-US", { maximumFractionDigits: 5 });
+const price = (value) => value == null ? "—" : value.toLocaleString("en-US", { maximumFractionDigits: 5 });
 
 function table(id, headings, rows, empty = "No records yet.") {
   const target = element(id);
@@ -77,14 +77,17 @@ function renderStudy(study) {
   element("study").hidden = false;
 }
 
-function renderPaper({ generated_utc, policies, raw_quote_markets }, names) {
+function renderPaper({ generated_utc, policies, raw_quote_markets, names }, historicalNames) {
+  const entries = Object.keys(policies).map(id => [id, names?.[id] ?? historicalNames[id] ?? id]);
+  const labels = Object.fromEntries(entries);
   const select = element("paper-policy");
-  for (const [id, name] of Object.entries(names)) select.add(new Option(name, id));
-  table("paper-summary", ["Account", "Settled dates", "Marked equity", "Net P&L", "Closed-cycle P&L",
+  for (const [id, name] of entries) select.add(new Option(name, id));
+  table("paper-summary", ["Account", "First order", "Settled dates", "Open positions", "Marked equity", "Net P&L", "Closed-cycle P&L",
     "Latest daily P&L", "Direction", "Drawdown"],
-    Object.entries(names).map(([id, name]) => {
-      const { metrics: m, days } = policies[id];
-      return [name, m.days, money(m.equity), money(m.net_pnl), money(m.realized_closed_cycles_pnl),
+    entries.map(([id, name]) => {
+      const { metrics: m, days, open_inventory, first_order_utc } = policies[id];
+      return [name, first_order_utc ? new Date(first_order_utc).toLocaleDateString() : "—", m.days,
+        open_inventory.length, money(m.equity), money(m.net_pnl), money(m.realized_closed_cycles_pnl),
         money(days.at(-1)?.net_pnl), m.direction_total ? `${m.direction_correct}/${m.direction_total}` : "—",
         pct(m.max_dd_pct)];
     }));
@@ -94,12 +97,20 @@ function renderPaper({ generated_utc, policies, raw_quote_markets }, names) {
     element("order").textContent = order ? [
       `Recorded ${new Date(order.recorded_utc).toLocaleString()} using data through ${order.model_data_as_of} ET.`,
       `Eligible from ${order.eligible_date} ET.`,
-      `Rule used is ${names[order.candidate_policy]}.`,
+      `Rule used is ${labels[order.candidate_policy]}.`,
       order.missing_or_stale_targets.length ? `Stale or missing targets for ${order.missing_or_stale_targets.join(", ")}.` : "",
       account.cooloff_sessions_left ? `Risk pause through ${account.cooloff_sessions_left} more settled dates.` : "",
     ].filter(Boolean).join(" ") : "Waiting for the first recorded target.";
     table("order-targets", ["Market", "Target exposure"],
       Object.entries(order?.targets ?? {}).map(([market, exposure]) => [market, pct(100 * exposure)]));
+    table("paper-positions", ["Market", "Side", "Entry date (ET)", "Initial entry", "Proxy units", "Last mark", "Mark date (ET)", "Open P&L"],
+      account.open_inventory.map(position => {
+        const entry = account.days.find(day => day.date === position.entry_date)?.markets
+          .find(market => market.market === position.market);
+        return [position.market, position.units > 0 ? "Long" : "Short", position.entry_date, price(entry?.open),
+          number(Math.abs(position.units)), price(position.last_close), position.mark_date, money(position.net_marked_pnl)];
+      }),
+      "No open positions.");
     const rows = account.days.slice(-7).reverse().flatMap((day) => day.markets.map((market) => [
       day.date, market.market, market.action, market.direction, price(market.open), price(market.close),
       money(market.fees), money(market.net_pnl),
@@ -107,6 +118,10 @@ function renderPaper({ generated_utc, policies, raw_quote_markets }, names) {
     ]));
     table("activity", ["ET date", "Market", "Action", "Held side", "Proxy open", "Close",
       "Fees", "Net P&L", "Direction"], rows, "Waiting for eligible market sessions to settle.");
+    table("paper-closed", ["Market", "Side", "Entry date (ET)", "Initial entry", "Exit date (ET)", "Final exit", "Fees", "Net P&L"],
+      account.closed_cycles.slice(-12).reverse().map(cycle => [cycle.market, cycle.side, cycle.entry_date,
+        price(cycle.entry_price), cycle.exit_date, price(cycle.exit_price), money(cycle.cost), money(cycle.net_pnl)]),
+      "No closed positions.");
   }
   select.addEventListener("change", showActivity);
   showActivity();
@@ -115,13 +130,14 @@ function renderPaper({ generated_utc, policies, raw_quote_markets }, names) {
   element("paper").hidden = false;
 }
 
-load("forward-study.json").then((study) => {
-  renderStudy(study);
-  return load("forward-paper.json").then((data) => renderPaper(data, study.names)).catch((error) => {
-    element("paper-status").textContent = error.message === "HTTP 404" ?
-      "Waiting for the first scheduled paper report." : "Paper ledger unavailable. Reload to retry.";
-  });
-}).catch(() => {
+const study = load("forward-study.json");
+study.then(renderStudy).catch(() => {
   element("study-status").textContent = "Historical results unavailable. Reload to retry.";
-  element("paper-status").textContent = "Paper account labels unavailable.";
+});
+load("forward-paper.json").then(async (data) => {
+  const names = data.names ?? (await study.catch(() => ({}))).names ?? {};
+  renderPaper(data, names);
+}).catch((error) => {
+  element("paper-status").textContent = error.message === "HTTP 404" ?
+    "Waiting for the first scheduled paper report." : "Paper ledger unavailable. Reload to retry.";
 });

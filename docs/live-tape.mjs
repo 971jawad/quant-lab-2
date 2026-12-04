@@ -9,17 +9,17 @@ const ids = Object.fromEntries(Object.entries(markets).map(([market, config]) =>
 const accountKey = 'quant-lab-2-browser-paper-v1';
 const startPreferenceKey = accountKey + '-enabled';
 const initialEquity = 100_000;
-let account = newAccount(initialEquity);
-let orders = [];
+const baseline = 'baseline';
+const plans = new Map();
+const accounts = new Map();
+const labels = new Map([[baseline, 'Shared baseline · FX sleeve']]);
+const keyFor = policy => policy === baseline ? accountKey : accountKey + '-policy-' + policy;
 let referenceCloses = {};
-let targetAvailable = false;
-const observedOrders = new Map();
 let running = false;
 let socket;
 let heartbeat;
 let retry;
 let lastFeed = 'Connecting';
-let planStatus = 'Loading recorded targets';
 let redrawPending = false;
 let armedAt;
 let storageReady = false;
@@ -30,23 +30,23 @@ function cells(body, values) {
   for (const value of values) row.insertCell().textContent = value;
 }
 
-function activeOrder(time) {
-  return orders.findLast(order => orderIsEligible(order, time));
+function activeOrder(plan, time) {
+  return plan?.available ? plan.orders.findLast(order => orderIsEligible(order, time)) : undefined;
 }
 
-function fillStatus(market, order, tick, now) {
+function fillStatus(market, order, tick, now, account, plan) {
   if (markets[market].delayed) return 'Quote only';
   if (saveFailed || !storageReady) return 'Browser storage unavailable';
   if (!running) return 'Paused · press Start';
   if (document.visibilityState !== 'visible') return 'Waiting for visible tab';
-  if (!targetAvailable) return 'Waiting for target report';
+  if (!plan?.available) return 'Waiting for target report';
   if (!order) return 'Waiting for eligible target';
   const requested = order.halted ? 0 : order.targets?.[market];
   if (!Number.isFinite(requested)) return 'No target for this market';
   if (account.applied[market] === order.recorded_utc) return 'Target applied · no repeat fill';
   if (socket?.readyState !== WebSocket.OPEN) return 'Waiting for feed connection';
   if (quoteStatus(market, tick, now) !== 'Fresh') return 'Waiting for a fresh session quote';
-  if (tick.time < Math.max(armedAt, observedOrders.get(order.recorded_utc))) {
+  if (tick.time < Math.max(armedAt, plan.observed.get(order.recorded_utc))) {
     return 'Waiting for next tick after Start';
   }
   if (requested !== 0 && account.orders[order.recorded_utc] === undefined &&
@@ -69,7 +69,10 @@ function paintMode() {
 
 function paint() {
   const now = Date.now();
-  const order = activeOrder(now);
+  const policy = id('stream-policy').value;
+  const account = accounts.get(policy) ?? newAccount(initialEquity);
+  const plan = plans.get(policy);
+  const order = activeOrder(plan, now);
   id('stream-status').textContent = lastFeed;
   const feed = id('stream-quotes');
   feed.replaceChildren();
@@ -88,11 +91,11 @@ function paint() {
       tick ? stamp(tick.time) : fallback ? fallback.as_of + ' ET close' : '—',
       tick ? Math.max(0, Math.floor((now - tick.time) / 1000)) + ' s' : '—',
       state, reference ? 'Reference only' : Number.isFinite(requested) ?
-        (requested * 100).toFixed(2) + '%' : '—', fillStatus(market, order, tick, now)]);
+        (requested * 100).toFixed(2) + '%' : '—', fillStatus(market, order, tick, now, account, plan)]);
   }
 
-  const upcoming = orders.at(-1);
-  if (!targetAvailable || !upcoming) id('stream-plan').textContent = planStatus;
+  const upcoming = plan?.orders.at(-1);
+  if (!plan?.available || !upcoming) id('stream-plan').textContent = plan?.status ?? 'Loading recorded targets.';
   else if (order) id('stream-plan').textContent = 'Target recorded ' + stamp(order.recorded_utc) +
     ' is eligible. See the paper status beside each market for what happens next.';
   else if (orderAgeDays(upcoming, now) > 3) id('stream-plan').textContent =
@@ -101,6 +104,16 @@ function paint() {
     ' is eligible from ' + upcoming.eligible_date + ' ET for four calendar dates.';
   const marks = Object.fromEntries(Object.entries(quotes).filter(([market, tick]) =>
     quoteStatus(market, tick, now) === 'Fresh' && socket?.readyState === WebSocket.OPEN));
+  const overview = id('stream-accounts');
+  overview.replaceChildren();
+  for (const [name, label] of labels) {
+    const ledger = accounts.get(name) ?? newAccount(initialEquity);
+    const hasMarks = Object.keys(ledger.positions).every(market => market in marks);
+    const eligible = activeOrder(plans.get(name), now);
+    cells(overview, [label, eligible ? 'Eligible' : plans.get(name)?.orders.at(-1)?.eligible_date ?? 'Waiting',
+      Object.keys(ledger.positions).length, ledger.fills.length,
+      hasMarks ? money.format(accountEquity(ledger, marks) - initialEquity) : '—']);
+  }
   const holdings = Object.keys(account.positions);
   const markCount = holdings.filter(market => market in marks).length;
   const equity = accountEquity(account, marks);
@@ -144,8 +157,7 @@ function redraw() {
 
 function loadAccount() {
   try {
-    const saved = localStorage.getItem(accountKey);
-    if (saved) account = JSON.parse(saved);
+    restoreAccount(baseline);
     storageReady = Boolean(navigator.locks);
     running = storageReady && localStorage.getItem(startPreferenceKey) === 'yes';
     armedAt = Date.now();
@@ -154,33 +166,65 @@ function loadAccount() {
   }
 }
 
+function restoreAccount(policy) {
+  accounts.set(policy, readAccount(policy));
+}
+
+function readAccount(policy) {
+  const saved = localStorage.getItem(keyFor(policy));
+  return saved ? JSON.parse(saved) : newAccount(initialEquity);
+}
+
+function setOrders(policy, incoming, seenAt) {
+  const orders = incoming.filter(order => Number.isFinite(Date.parse(order.recorded_utc)))
+    .sort((a, b) => Date.parse(a.recorded_utc) - Date.parse(b.recorded_utc));
+  const previous = plans.get(policy)?.observed;
+  const observed = new Map(orders.map(order => [order.recorded_utc, previous?.get(order.recorded_utc) ?? seenAt]));
+  plans.set(policy, {orders, observed, available: true, status: 'Waiting for a recorded target.'});
+}
+
+async function fetchReport(path) {
+  const response = await fetch(path, {cache: 'no-store', signal: AbortSignal.timeout(15_000)});
+  if (!response.ok) throw new Error('Missing target report');
+  return response.json();
+}
+
+function pauseReport(policy) {
+  const previous = plans.get(policy);
+  plans.set(policy, {orders: previous?.orders ?? [], observed: new Map(), available: false,
+    status: 'Target refresh unavailable. Orders are paused until it recovers.'});
+}
+
 async function refreshOrder() {
-  try {
-    const response = await fetch('paper.json', {cache: 'no-store'});
-    if (!response.ok) throw new Error('Missing target report');
-    const report = await response.json();
+  const refreshBaseline = fetchReport('paper.json').then(report => {
     referenceCloses = report.reference_closes ?? {};
     if (report.oil_reference && !referenceCloses.WTI_REFERENCE) {
       referenceCloses.WTI_REFERENCE = report.oil_reference;
     }
     const incoming = report.recent_orders ?? (report.latest_order ? [report.latest_order] : []);
-    orders = incoming.filter(order => Number.isFinite(Date.parse(order.recorded_utc)))
-      .sort((a, b) => Date.parse(a.recorded_utc) - Date.parse(b.recorded_utc));
+    setOrders(baseline, incoming, Date.now());
+  }).catch(() => pauseReport(baseline));
+  const refreshLineup = fetchReport('forward-orders.json').then(report => {
     const seenAt = Date.now();
-    const retained = new Set(orders.map(order => order.recorded_utc));
-    for (const key of observedOrders.keys()) {
-      if (!retained.has(key)) observedOrders.delete(key);
+    for (const policy of labels.keys()) {
+      if (policy !== baseline && !Object.hasOwn(report.policies, policy)) pauseReport(policy);
     }
-    for (const order of orders) {
-      if (!observedOrders.has(order.recorded_utc)) observedOrders.set(order.recorded_utc, seenAt);
+    for (const [policy, orders] of Object.entries(report.policies)) {
+      if (!/^[a-z0-9_]+$/.test(policy) || policy === baseline) continue;
+      if (!labels.has(policy)) {
+        const label = report.names[policy] ?? policy;
+        if (storageReady) restoreAccount(policy);
+        labels.set(policy, label);
+        id('stream-policy').add(new Option(label, policy));
+      }
+      setOrders(policy, orders, seenAt);
     }
-    targetAvailable = true;
-    planStatus = 'Waiting for a recorded target.';
-  } catch {
-    planStatus = 'Target refresh unavailable. Orders are paused until it recovers.';
-    targetAvailable = false;
-    observedOrders.clear();
-  }
+    id('stream-lineup-status').textContent = labels.size + ' FX paper accounts available.';
+  }).catch(() => {
+    for (const policy of labels.keys()) if (policy !== baseline) pauseReport(policy);
+    id('stream-lineup-status').textContent = 'Challenger targets unavailable. Their fills are paused.';
+  });
+  await Promise.all([refreshBaseline, refreshLineup]);
   redraw();
 }
 
@@ -201,23 +245,25 @@ async function handleMessage(message) {
   if (running && quoteStatus(market, tick, now) === 'Fresh') {
     try {
       await navigator.locks.request(accountKey, () => {
-        if (!running || !targetAvailable || document.visibilityState !== 'visible' ||
+        if (!running || document.visibilityState !== 'visible' ||
             localStorage.getItem(startPreferenceKey) !== 'yes') return;
-        const order = activeOrder(tick.time);
-        if (!order) return;
-        const observedAt = observedOrders.get(order.recorded_utc);
-        const saved = localStorage.getItem(accountKey);
-        const updated = saved ? JSON.parse(saved) : structuredClone(account);
-        const marked = Object.keys(updated.positions).every(name =>
-          quoteStatus(name, quotes[name], Date.now()) === 'Fresh');
-        // A new order cannot size from incomplete equity marks. An explicit
-        // flatten is allowed when a valid quote exists for the position itself.
-        if (!marked && !order?.halted && order?.targets?.[market] !== 0 &&
-            updated.orders[order.recorded_utc] === undefined) return;
-        const applied = updated.applied[market];
-        applyQuote(updated, market, tick, Date.now(), order, Math.max(armedAt, observedAt), quotes);
-        if (updated.applied[market] !== applied) localStorage.setItem(accountKey, JSON.stringify(updated));
-        account = updated;
+        const fillNow = Date.now();
+        for (const [policy, plan] of plans) {
+          const order = activeOrder(plan, tick.time);
+          if (!order) continue;
+          const time = Math.max(armedAt, plan.observed.get(order.recorded_utc));
+          if (tick.time < time || (!order.halted && !Number.isFinite(order.targets?.[market]))) continue;
+          const account = readAccount(policy);
+          const marked = Object.keys(account.positions).every(name =>
+            quoteStatus(name, quotes[name], fillNow) === 'Fresh');
+          // A valid quote can flatten a position even if another market is stale.
+          if (!marked && !order.halted && order.targets?.[market] !== 0 &&
+              account.orders[order.recorded_utc] === undefined) continue;
+          const applied = account.applied[market];
+          applyQuote(account, market, tick, fillNow, order, time, quotes);
+          if (account.applied[market] !== applied) localStorage.setItem(keyFor(policy), JSON.stringify(account));
+          accounts.set(policy, account);
+        }
       });
     } catch {
       running = false;
@@ -268,19 +314,25 @@ id('stream-toggle').addEventListener('click', () => {
   }
   redraw();
 });
+id('stream-policy').addEventListener('change', redraw);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') armedAt = Date.now();
   redraw();
 });
 window.addEventListener('storage', event => {
-  if (event.key === accountKey && event.newValue) {
-    account = JSON.parse(event.newValue);
-    redraw();
-  } else if (event.key === startPreferenceKey || event.key === null) {
+  if (event.key === startPreferenceKey || event.key === null) {
     running = storageReady && event.newValue === 'yes';
     armedAt = Date.now();
-    redraw();
   }
+  try {
+    for (const policy of labels.keys()) {
+      if (event.key === keyFor(policy) || event.key === null) restoreAccount(policy);
+    }
+  } catch {
+    running = false;
+    saveFailed = true;
+  }
+  redraw();
 });
 loadAccount();
 paint();

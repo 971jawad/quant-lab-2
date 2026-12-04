@@ -43,7 +43,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add docs/data.json docs/paper.json docs/paper-daily.csv docs/baseline-daily.csv research/paper_account.json data/live data/external/cot_weekly.csv research/live_feed.json research/cot_feed.json research/forward_snapshots
           if [ "${{ steps.challengers.outcome }}" = 'success' ]; then
-            git add docs/forward-paper.json research/forward_paper.json
+            git add docs/forward-paper.json docs/forward-orders.json research/forward_paper.json
           fi
           if ! git diff --staged --quiet; then
             git commit -m 'chore: refresh Quant Lab 2 research report'

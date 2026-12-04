@@ -11,20 +11,29 @@
   <nav aria-label="Quant Lab 2">
     <a href="./">Dashboard</a>
     <a href="paper.html">Shared daily paper ledger</a>
+    <a href="forward.html#paper-accounts">All-market paper comparison</a>
   </nav>
   <header>
     <div>
       <h1>Intraday paper trading</h1>
-      <p>Streaming market quotes and a separate $100,000 simulated account in this browser.</p>
+      <p>Compare strategies’ FX positions and P&amp;L as fresh quotes arrive.</p>
     </div>
     <span class="badge" id="stream-status" role="status">Connecting</span>
   </header>
   <section>
     <div class="section-head">
-      <h2>Paper account</h2>
+      <h2>Streaming paper accounts</h2>
       <button id="stream-toggle" type="button" disabled>Start paper fills</button>
     </div>
     <p id="stream-mode" role="status">Fills are paused. Press Start paper fills to begin.</p>
+    <p id="stream-lineup-status" role="status">Loading challenger targets…</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Account</th><th>Eligible target</th><th>Open positions</th><th>Simulated fills</th><th>Net P&amp;L</th></tr></thead>
+      <tbody id="stream-accounts"></tbody>
+    </table></div>
+    <div class="study-controls"><label for="stream-policy">View account</label>
+      <select id="stream-policy"><option value="baseline">Shared baseline · FX sleeve</option></select>
+    </div>
     <p id="stream-plan" class="note"></p>
     <div class="cards">
       <div><span>Marked equity</span><strong id="stream-equity"></strong></div>
@@ -33,7 +42,7 @@
       <div><span>Simulated fills</span><strong id="stream-fill-count"></strong></div>
     </div>
     <p class="note" id="stream-coverage"></p>
-    <p class="note">Eligible daily FX targets fill at the first fresh quote seen in this visible tab after activation, with modeled fees. A timestamp can be at most 30 seconds old. Positions and fills stay in this browser. The shared ledger uses its own daily settlement.</p>
+    <p class="note">Start enables all accounts. Each begins with $100,000 of simulated capital. Eligible daily FX targets fill on fresh quotes received after activation, with modeled fees. A timestamp can be at most 30 seconds old. The selected account controls the positions and fills shown below. The shared ledger trades all six markets using daily bars and its own risk controls.</p>
   </section>
   <section>
     <h2>Market quotes</h2>
