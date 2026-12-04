@@ -29,3 +29,10 @@ The objective is incremental net performance over fixed momentum and the publish
 - Evaluate July 2022–November 13, 2026 as reused historical evidence. Show November 14–December 3 separately as a small recent replay. Both samples were available before this experiment. A genuinely untouched test begins after this protocol and code are published. Do not promote a model to the paper book from these results.
 - Scale each candidate to an 8% trailing portfolio target, then cap per market, equity group, and gross exposure at 35%, 60%, and 120%. Apply the same three-point resize band and priced turnover, two-available-open lag and book halt to new candidates and matched-universe 313-session momentum. Compare also with the published baseline at the same lag, costs, and band. Stress with double costs and a third-available-open lag.
 - Report matched-date CAGR, Sharpe, Sortino, Calmar, maximum drawdown, trade-cycle PF, HAC t, Treynor if meaningful, DSR sensitivity to 13 and 4,572 trials, directional accuracy and coverage, matched always-long accuracy, and a paired 20-session block interval against fixed momentum. PBO describes these 13 alternatives on development, with a rank-by-Sharpe CSCV estimate. It does not account for every historical research choice.
+
+The development-selected policy is also compared with 99 fixed-seed portfolios
+that randomly assign a long or short direction to each original non-flat
+market episode. They retain decision dates and magnitudes and run through the
+same lag, costs, resize band, and halt. The comparison uses a one-sided
+empirical rank on net cumulative return. It is conditional on the selected
+policy and does not correct for all policy selection.
