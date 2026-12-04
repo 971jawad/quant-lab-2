@@ -1,11 +1,11 @@
 {
-  "checked_utc": "2026-12-04T06:39:42.030728+00:00",
+  "checked_utc": "2026-12-04T20:44:35.047218+00:00",
   "min_corr_guard": 0.7,
   "markets": [
     {
       "market": "XAUUSD",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 130,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-03",
@@ -16,8 +16,8 @@
     },
     {
       "market": "MNQ",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 130,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-03",
@@ -28,8 +28,8 @@
     },
     {
       "market": "ES",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 130,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-03",
@@ -40,8 +40,8 @@
     },
     {
       "market": "EURUSD",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 134,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-03",
@@ -52,8 +52,8 @@
     },
     {
       "market": "USDJPY",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 83,
       "hist_end": "2026-08-28",
       "live_end": "2026-12-03",
@@ -69,8 +69,8 @@
     },
     {
       "market": "JPXJPY",
-      "status": "extended",
-      "added": 2,
+      "status": "current",
+      "added": 0,
       "extension_bars": 78,
       "hist_end": "2026-08-28",
       "live_end": "2026-12-03",
