@@ -133,3 +133,20 @@ account and directional scoring continue on the daily workflow. Closing the
 tab pauses intraday trading. Unattended real-time paper execution requires a
 persistent runner, a server-side ledger, and a feed with real-time coverage
 and permission for all intended instruments.
+
+## Trader, investor and machine-learning study
+
+The [team study](https://971jawad.github.io/quant-lab-2/team-ml.html) compares
+13 price-based tactical, longer-horizon, supervised learning and combined
+policies. See the [frozen protocol](research/TEAM_ML_PROTOCOL.md) for timing,
+label purging, costs and evidence limits. Reproduce using a detached worktree
+at the input commit listed in `docs/team-ml-selection.json`:
+
+```bash
+git worktree add --detach /tmp/quant-lab-team-input f6a5efe
+python run_team_ml.py --root /tmp/quant-lab-team-input
+```
+
+The runner rebuilds baseline artifacts inside the input checkout, then writes
+the team scorecard and results under `docs/`. The shared paper rule stays
+fixed during this research.

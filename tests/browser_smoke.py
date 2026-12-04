@@ -148,6 +148,21 @@ def check_intraday(browser, url):
     page.close()
 
 
+def check_team_study(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.goto(url + "/team-ml.html")
+    page.locator("#team-result").wait_for(state="visible")
+    assert page.locator("#team-rows tr").count() == 15
+    assert "Diversified price guard" in page.locator("#team-summary").inner_text()
+    page.select_option("#team-window", "recent")
+    assert "17 sessions" in page.locator("#team-window-note").inner_text()
+    assert page.locator("#team-rows tr").first.locator("td").nth(5).inner_text() == "—"
+    page.locator("#team-stress").check()
+    assert "twice the modeled costs" in page.locator("#team-window-note").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.close()
+
+
 def main(fixtures_only=False):
     # Fixture-only mode cannot read any market results. The test server receives
     # only the three frontend source files, and Playwright supplies synthetic JSON.
@@ -168,6 +183,8 @@ def main(fixtures_only=False):
                 check_fixtures(browser, url)
                 if not fixtures_only:
                     check_intraday(browser, url)
+                    if (directory / "team-ml.json").exists():
+                        check_team_study(browser, url)
                 if not fixtures_only:
                     page = browser.new_page(viewport={"width":1440,"height":1100})
                     errors = []

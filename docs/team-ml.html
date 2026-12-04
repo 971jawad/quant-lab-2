@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant Lab 2 · Trader, investor and ML study</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="team-ml.mjs"></script>
+</head>
+<body><main>
+  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="paper.html">Paper account</a></nav>
+  <header><div><h1>Trader, investor and ML study</h1><p>Standalone rules and combined portfolios evaluated after modeled costs.</p></div></header>
+  <div id="team-status" role="status">Loading results…</div>
+  <div id="team-result" hidden>
+    <section>
+      <h2>Portfolio comparison</h2>
+      <p id="team-summary"></p>
+      <div class="study-controls">
+        <label for="team-window">Period</label>
+        <select id="team-window">
+          <option value="reused">July 2022–November 13, 2026 · reused evaluation</option>
+          <option value="recent">November 14–December 3 · short replay</option>
+          <option value="development">2017–June 2022 · development selection</option>
+        </select>
+        <label><input id="team-stress" type="checkbox"> Double costs and one extra open of delay</label>
+      </div>
+      <p id="team-window-note" class="note"></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Policy</th><th>Family</th><th>Return</th><th>CAGR</th><th>Drawdown</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Cycle PF</th><th>HAC t</th><th>Approx. DSR</th><th>Direction right</th><th>Always-long</th><th>Coverage</th></tr></thead>
+        <tbody id="team-rows"></tbody>
+      </table></div>
+      <p class="note">DSR uses 4,572 trials as a sensitivity check. Direction scores only active positions with a price move. Always-long uses exactly those same observations. The short replay has too few sessions for annualized statistics. The scorecard includes daily profit factor, ES beta and Treynor.</p>
+    </section>
+    <section>
+      <h2>Selection and uncertainty</h2>
+      <p id="team-pbo"></p>
+      <p id="team-interval"></p>
+      <p id="team-null"></p>
+      <p class="note">Periods were available before this study. The candidates have no forward paper record. The shared paper account continues with the published baseline.</p>
+    </section>
+    <footer class="links">
+      <a href="team-ml-scorecard.csv">Download scorecard</a>
+      <a href="team-ml.json">Full report JSON</a>
+      <a href="https://github.com/971jawad/quant-lab-2/blob/main/research/TEAM_ML_PROTOCOL.md">Research protocol</a>
+    </footer>
+  </div>
+</main></body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "candidate": "diversified_guard",
+  "selection_sharpe": {
+    "breakout": 0.280574,
+    "slow": 0.900721,
+    "equity_guard": 0.637267,
+    "diversified_guard": 0.917265,
+    "logistic_1": 0.296887,
+    "logistic_5": 0.050727,
+    "team_rules": 0.439676,
+    "team_all": 0.458512,
+    "team_agreement": 0.628815
+  },
+  "selected_from_2017_through": "2022-06-30",
+  "protocol_sha256": "ca571304ec1819ee804cadbb569789e9b22a1c74bde7016d1dea33cb22810e6e",
+  "input_commit": "f6a5efe36fd3d923a6d7535b0a6e4f065f8c2b95",
+  "input_sha256": "46d061932c30f4ee442c284f9caec4094e957ed27a54f188ac9ec4a4182ab3fc"
+}
