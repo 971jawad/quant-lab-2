@@ -1,0 +1,15 @@
+{
+  "selected": "long_only_75_25",
+  "development_annual_mean": {
+    "blend_75_25": 0.050968137225980835,
+    "blend_50_50": 0.03474487852805792,
+    "blend_25_75": 0.02200453720101293,
+    "long_only_75_25": 0.06292513625368838,
+    "gated_75_25": 0.05192567379331821,
+    "investor_half_kelly": 0.04438101373784017,
+    "blend_half_kelly": 0.04646943723629897
+  },
+  "input_commit": "f6a5efe",
+  "protocol_sha256": "fba6c447f88fcc3f5d1245d6c2dbaeba6cb0a9d1f9989d0da02c2be28c9427ec",
+  "input_sha256": "46d061932c30f4ee442c284f9caec4094e957ed27a54f188ac9ec4a4182ab3fc"
+}
