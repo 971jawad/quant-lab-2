@@ -150,3 +150,20 @@ python run_team_ml.py --root /tmp/quant-lab-team-input
 The runner rebuilds baseline artifacts inside the input checkout, then writes
 the team scorecard and results under `docs/`. The shared paper rule stays
 fixed during this research.
+
+## Portfolio robustness study
+
+The [robustness scorecard](https://971jawad.github.io/quant-lab-2/robustness.html)
+compares six fixed alternatives with five prior policies. It shows the
+development period, a fixed-choice historical OOS period, a short replay,
+and an annual walk-forward selector. Each policy has an execution stress,
+a cost-aware randomized direction control, and market and regime diagnostics.
+The input was already available to prior research. See the
+[declared protocol](research/ROBUSTNESS_PROTOCOL.md) for exact rules.
+
+Reproduce independently with a detached worktree at the pinned input commit.
+
+```bash
+git worktree add --detach /tmp/quant-lab-robustness-input f6a5efe
+python run_robustness_study.py --input /tmp/quant-lab-robustness-input
+```

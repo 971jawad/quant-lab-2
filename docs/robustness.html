@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quant Lab 2 · Portfolio robustness</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="robustness.mjs"></script>
+</head>
+<body><main>
+  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="blend.html">Trader and investor blends</a><a href="kelly.html">Kelly study</a></nav>
+  <header><div><h1>Portfolio robustness</h1><p>Six fixed tests of exposure, sizing and market conditions.</p></div></header>
+  <p id="status" role="status">Loading the study…</p>
+  <div id="report" hidden>
+    <section>
+      <h2>Full scorecard</h2>
+      <p id="selection"></p>
+      <p id="dominance"></p>
+      <div class="study-controls">
+        <label for="window">Period</label>
+        <select id="window">
+          <option value="reused">Historical OOS · July 2022–November 13, 2026</option>
+          <option value="development">Development · January 2019–June 2022</option>
+          <option value="recent">Recent replay · November 14–December 3, 2026</option>
+        </select>
+        <label><input type="checkbox" id="stress"> Double fees and an extra market-open delay</label>
+      </div>
+      <div class="scroll"><table id="metrics"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Returns, drawdown, exposures and costs use simulated portfolio accounting. Sharpe and Sortino use a zero cash rate. Treynor uses ES beta. DSR uses 4,572 prior attempts as a sensitivity check. Cycle PF includes completed position cycles within the period. Short replays omit annualized ratios.</p>
+    </section>
+    <section>
+      <h2>Walk-forward choices and uncertainty</h2>
+      <p id="paired"></p><p id="coin"></p><p id="pbo"></p>
+      <p class="note">All dates had been available to prior research. OOS choices use earlier data only. The coin-flip comparison preserves target sizes and uses the same costs, execution rules and risk halt. It randomizes direction by episode and does not adjust for selection.</p>
+      <div class="scroll"><table><thead><tr><th>Decision boundary</th><th>Last training return</th><th>Selected policy</th></tr></thead><tbody id="folds"></tbody></table></div>
+    </section>
+    <section>
+      <h2>Market and regime diagnostics</h2>
+      <div class="study-controls"><label for="diagnostic">Policy</label><select id="diagnostic"></select></div>
+      <p class="note">The figures use normal execution and the historical OOS window. Market contributions are additive sums of daily portfolio return contributions. Regimes use the prior ES trend and volatility. These are descriptive slices.</p>
+      <div class="two">
+        <div class="scroll"><table><thead><tr><th>Market</th><th>Return contribution</th></tr></thead><tbody id="markets"></tbody></table></div>
+        <div class="scroll"><table><thead><tr><th>ES regime</th><th>Sessions</th><th>Mean daily return</th></tr></thead><tbody id="regimes"></tbody></table></div>
+      </div>
+    </section>
+    <footer class="links"><a href="robustness-scorecard.csv">Download scorecard</a><a href="robustness-study.json">Download all results</a><a href="https://github.com/971jawad/quant-lab-2/blob/main/research/ROBUSTNESS_PROTOCOL.md">Declared protocol</a></footer>
+  </div>
+</main></body>
+</html>

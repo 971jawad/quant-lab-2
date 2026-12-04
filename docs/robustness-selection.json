@@ -1,0 +1,62 @@
+{
+  "selected": "equity_cap",
+  "selection": {
+    "equity_cap": {
+      "cagr_pct": 6.860829,
+      "max_dd_pct": -7.218436,
+      "sharpe": 1.142221,
+      "sortino": 1.595826,
+      "calmar": 0.950459,
+      "treynor_es": 0.50656,
+      "mean_rank": 2.0
+    },
+    "volatility_brake": {
+      "cagr_pct": 7.685889,
+      "max_dd_pct": -7.78251,
+      "sharpe": 1.082787,
+      "sortino": 1.498311,
+      "calmar": 0.987585,
+      "treynor_es": 0.455937,
+      "mean_rank": 2.0
+    },
+    "blend_brake": {
+      "cagr_pct": 7.384317,
+      "max_dd_pct": -7.519616,
+      "sharpe": 1.071594,
+      "sortino": 1.473636,
+      "calmar": 0.982007,
+      "treynor_es": 0.452473,
+      "mean_rank": 2.6666666666666665
+    },
+    "drawdown_brake": {
+      "cagr_pct": 7.28745,
+      "max_dd_pct": -8.255986,
+      "sharpe": 1.026949,
+      "sortino": 1.4051,
+      "calmar": 0.882687,
+      "treynor_es": 0.429366,
+      "mean_rank": 4.166666666666667
+    },
+    "shrunken_kelly": {
+      "cagr_pct": 3.342247,
+      "max_dd_pct": -4.0235,
+      "sharpe": 0.876867,
+      "sortino": 1.187861,
+      "calmar": 0.830682,
+      "treynor_es": 0.378928,
+      "mean_rank": 5.0
+    },
+    "regime_overlay": {
+      "cagr_pct": 6.364035,
+      "max_dd_pct": -7.826884,
+      "sharpe": 1.010754,
+      "sortino": 1.383275,
+      "calmar": 0.813099,
+      "treynor_es": 0.422575,
+      "mean_rank": 5.166666666666667
+    }
+  },
+  "input_commit": "f6a5efe36fd3d923a6d7535b0a6e4f065f8c2b95",
+  "protocol_sha256": "6b72cb373df0910574563c5b401c4c1965cd213a19d5a8e35185fc08368f0980",
+  "as_of": "2026-12-03"
+}
