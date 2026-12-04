@@ -1,0 +1,12 @@
+{
+  "selected": "fixed_1_25",
+  "selection_annual_mean": {
+    "quarter_kelly": 0.046966775951265805,
+    "half_kelly": 0.04438101373784017,
+    "full_kelly": 0.04853618907565729,
+    "fixed_1_25": 0.08004960731467937
+  },
+  "input_commit": "f6a5efe",
+  "input_sha256": "46d061932c30f4ee442c284f9caec4094e957ed27a54f188ac9ec4a4182ab3fc",
+  "protocol_sha256": "6dca9cde905809a2a9c8b2223aa7ec2863cfb15748966562279ba32881d22804"
+}
