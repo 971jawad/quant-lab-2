@@ -62,7 +62,7 @@ def quote_prices():
         return {name: frame for name, frame in pool.map(fetch, PAPER_SYMBOLS.items()) if frame is not None}
 
 
-def settle(state, quotes, now):
+def settle(state, quotes, now, *, rebalance_band=0., circuit_breaker=False):
     if not state["orders"]:
         return
     today = session_day(now)
@@ -77,6 +77,8 @@ def settle(state, quotes, now):
     equity = state["days"][-1]["equity"] if state["days"] else state["initial_equity"]
     peak = max(state["initial_equity"], *(d["equity"] for d in state["days"])) if state["days"] else equity
     inventory = state["inventory"]
+    risk_peak = state.get("risk_peak", peak)
+    cooloff = state.get("cooloff", 0)
     for date in dates:
         if not prior_day < date <= cutoff:
             continue
@@ -99,9 +101,11 @@ def settle(state, quotes, now):
             old = inventory.get(market, {"units": 0., "last_close": price})
             units_before = old["units"]
             requested = order["targets"].get(market)
-            desired = 0. if order["halted"] or not valid_order or requested is None else float(requested)
+            desired = 0. if order["halted"] or cooloff or not valid_order or requested is None else float(requested)
             # A stale or halted symbol is flattened at its next observable bar.
             units = before * desired / price
+            if units * units_before > 0 and abs(desired - units_before * price / before) < rebalance_band:
+                units = units_before
             delta = units - units_before
             fees = abs(delta) * COST[market]
             gap = units_before * (price - old["last_close"])
@@ -126,6 +130,15 @@ def settle(state, quotes, now):
         pnl = sum(x["net_pnl"] for x in session_rows)
         equity += pnl
         peak = max(peak, equity)
+        if circuit_breaker:
+            risk_peak = max(risk_peak, equity)
+            if cooloff:
+                cooloff -= 1
+                if not cooloff:
+                    risk_peak = equity
+            elif equity / risk_peak - 1. <= -.12:
+                cooloff = 60
+            state.update(risk_peak=risk_peak, cooloff=cooloff)
         state["days"].append({"date": str(date.date()), "order_utc": order["recorded_utc"],
                               "start_equity": before, "equity": equity, "net_pnl": pnl,
                               "return": pnl / before, "drawdown": equity / peak - 1.,

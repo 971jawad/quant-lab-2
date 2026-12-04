@@ -33,17 +33,24 @@ jobs:
           python run_quant_lab2.py --record-snapshot
           python verify_quant_lab2.py
           python run_paper.py
+      - name: Record and settle forward challenger paper accounts
+        id: challengers
+        continue-on-error: true
+        run: python run_forward_paper.py
       - name: Commit current research report
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add docs/data.json docs/paper.json docs/paper-daily.csv docs/baseline-daily.csv research/paper_account.json data/live data/external/cot_weekly.csv research/live_feed.json research/cot_feed.json research/forward_snapshots
+          if [ "${{ steps.challengers.outcome }}" = 'success' ]; then
+            git add docs/forward-paper.json research/forward_paper.json
+          fi
           if ! git diff --staged --quiet; then
             git commit -m 'chore: refresh Quant Lab 2 research report'
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
       - name: Surface source failures
-        if: steps.prices.outcome == 'failure' || steps.cot.outcome == 'failure'
+        if: steps.prices.outcome == 'failure' || steps.cot.outcome == 'failure' || steps.challengers.outcome == 'failure'
         run: |
           echo 'At least one source failed validation. The dashboard records degraded status; inspect its feed details.'
           exit 1

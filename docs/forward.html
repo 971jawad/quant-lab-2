@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quant Lab 2 · Walk-forward and paper trading</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="forward.mjs"></script>
+</head>
+<body><main>
+  <nav aria-label="Quant Lab 2"><a href="./">Dashboard</a><a href="hybrid.html">Hybrid compounding</a><a href="paper.html">Baseline paper account</a></nav>
+  <header><div><h1>Walk-forward and paper trading</h1><p>Five fixed rules and one annual selector on a common market universe.</p></div></header>
+  <p id="study-status" role="status">Loading the study…</p>
+  <div id="study" hidden>
+    <section>
+      <h2>Historical comparison</h2>
+      <div class="study-controls">
+        <label for="period">Period</label>
+        <select id="period">
+          <option value="evaluation">Walk-forward · July 2022–December 3, 2026</option>
+          <option value="development">Development · January 2019–June 2022</option>
+          <option value="recent">Short replay · November 14–December 3, 2026</option>
+        </select>
+        <label><input id="stress" type="checkbox"> Double costs and one extra market-open delay</label>
+      </div>
+      <div class="scroll"><table id="scorecard"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Calendar CAGR uses elapsed time. Treynor uses ES beta and zero cash return. DSR shows the six-policy estimate and a 4,572-trial sensitivity. Coin-flip rank uses 99 randomized target paths on the full evaluation window. All histories were available to prior studies.</p>
+    </section>
+    <section>
+      <h2>Monte Carlo on paired market dates</h2>
+      <div class="study-controls"><label for="block">Block length</label><select id="block"><option value="10">10 sessions</option><option value="30">30 sessions</option></select></div>
+      <div class="scroll"><table id="monte-carlo"><thead></thead><tbody></tbody></table></div>
+      <p class="note">The 5,000 paths sample blocks from the full evaluation period. Higher drawdown here means greater loss from peak. Paired equity differences compare each policy to half Kelly with the volatility brake. Percentages describe the resampled histories.</p>
+    </section>
+    <section>
+      <h2>Annual decisions and market dependence</h2>
+      <div class="scroll"><table id="folds"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Excluding ES and MNQ checks dependence on those two index proxies. The dataset begins from six previously selected markets. A historical list of eligible, discontinued and delisted instruments is unavailable.</p>
+      <div class="scroll"><table id="universe"><thead></thead><tbody></tbody></table></div>
+    </section>
+    <footer class="links"><a href="forward-scorecard.csv">Full scorecard (CSV)</a><a href="forward-study.json">Study results (JSON)</a><a href="https://github.com/971jawad/quant-lab-2/blob/main/research/FORWARD_CHALLENGER_PROTOCOL.md">Frozen protocol</a></footer>
+  </div>
+  <section>
+    <h2>Prospective paper accounts</h2>
+    <p id="paper-status" role="status">Loading paper accounts…</p>
+    <div id="paper" hidden>
+      <div class="scroll"><table id="paper-summary"><thead></thead><tbody></tbody></table></div>
+      <div class="study-controls"><label for="paper-policy">Account</label><select id="paper-policy"></select></div>
+      <p id="order"></p>
+      <div class="scroll"><table id="order-targets"><thead></thead><tbody></tbody></table></div>
+      <h3>Recent settled market activity</h3>
+      <div class="scroll"><table id="activity"><thead></thead><tbody></tbody></table></div>
+      <p class="note">Each account starts with $100,000. Recorded targets are eligible two New York calendar dates later and settle from completed raw proxy bars. This daily simulation models fees and uses open-to-close direction for held positions. A missing bar freezes that market’s position at its last mark.</p>
+      <a href="forward-paper.json">Paper ledger (JSON)</a>
+    </div>
+  </section>
+</main></body>
+</html>
