@@ -18,6 +18,7 @@ POLICY = "ql2-baseline-forward-v1"
 OIL = "WTI_REFERENCE"
 PAPER_SYMBOLS = {k: v for k, v in YMAP.items() if k != "WTIUSD"}
 PAPER_SYMBOLS[OIL] = YMAP["WTIUSD"]
+REFERENCE_MARKETS = ("XAUUSD", "MNQ", "ES", "JPXJPY", OIL)
 
 
 def session_day(utc):
@@ -132,7 +133,24 @@ def settle(state, quotes, now):
         state["last_settled"] = str(date.date())
 
 
-def summarize(state, quotes):
+def reference_closes(quotes, previous=None):
+    """Keep the last known dated close when a reference source is unavailable."""
+    closes = {
+        market: row for market, row in (previous or {}).items()
+        if market in REFERENCE_MARKETS and row.get("symbol") == PAPER_SYMBOLS[market]
+    }
+    for market in REFERENCE_MARKETS:
+        frame = quotes.get(market)
+        if frame is None or frame.empty:
+            continue
+        date = str(frame.index[-1].date())
+        if market not in closes or date >= closes[market]["as_of"]:
+            closes[market] = {"symbol": PAPER_SYMBOLS[market], "close": float(frame.close.iloc[-1]),
+                              "as_of": date}
+    return closes
+
+
+def summarize(state, quotes, previous_references=None):
     days = state["days"]
     fills = pd.DataFrame([
         {"date": d["date"], "market": m["market"], "price": m["open"],
@@ -182,15 +200,14 @@ def summarize(state, quotes):
     for market in sorted(PAPER_SYMBOLS.keys() - {OIL}):
         rows = [m for _, m in observed if m["market"] == market]
         by_market[market] = {"correct": sum(m["direction_correct"] for m in rows), "total": len(rows)}
-    reference = quotes.get(OIL)
-    oil = None if reference is None or reference.empty else {
-        "symbol": PAPER_SYMBOLS[OIL], "label": "WTI futures reference (quote only)",
-        "close": float(reference.close.iloc[-1]), "as_of": str(reference.index[-1].date())}
+    references = reference_closes(quotes, previous_references)
+    oil = {**references[OIL], "label": "WTI futures reference (quote only)"} if OIL in references else None
     return {"policy": state["policy"], "initial_equity": state["initial_equity"],
             "metrics": metrics, "direction_by_market": by_market,
             "latest_order": state["orders"][-1] if state["orders"] else None,
             "recent_orders": state["orders"][-8:],
             "days": days, "closed_cycles": cycles, "open_inventory": opened, "oil_reference": oil,
+            "reference_closes": references,
             "execution": "Paper fills use raw Yahoo proxy opens after a saved signal’s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills."}
 
 
@@ -208,12 +225,14 @@ def main():
     if session_day(report["generated_utc"]) != session_day(now):
         raise ValueError("Build a current research report before recording orders")
     quotes = quote_prices()
-    prior_oil_path = root / "docs/paper.json"
+    prior_report_path = root / "docs/paper.json"
+    prior_report = json.loads(prior_report_path.read_text()) if prior_report_path.exists() else {}
+    previous_references = prior_report.get("reference_closes", {})
+    if OIL not in previous_references and prior_report.get("oil_reference"):
+        previous_references[OIL] = prior_report["oil_reference"]
     capture_order(state, report, now)
     settle(state, quotes, now)
-    result = summarize(state, quotes)
-    if result["oil_reference"] is None and prior_oil_path.exists():
-        result["oil_reference"] = json.loads(prior_oil_path.read_text()).get("oil_reference")
+    result = summarize(state, quotes, previous_references)
     result["generated_utc"] = now.isoformat()
     write_json(state_file, state)
     write_json(root / "docs/paper.json", result)

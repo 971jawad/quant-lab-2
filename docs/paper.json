@@ -114,10 +114,37 @@
   "open_inventory": [],
   "oil_reference": {
     "symbol": "CL=F",
-    "label": "WTI futures reference (quote only)",
-    "close": 83.73999786376953,
-    "as_of": "2026-12-03"
+    "close": 83.6500015258789,
+    "as_of": "2026-12-03",
+    "label": "WTI futures reference (quote only)"
+  },
+  "reference_closes": {
+    "WTI_REFERENCE": {
+      "symbol": "CL=F",
+      "close": 83.6500015258789,
+      "as_of": "2026-12-03"
+    },
+    "XAUUSD": {
+      "symbol": "GC=F",
+      "close": 3713.89990234375,
+      "as_of": "2026-12-03"
+    },
+    "MNQ": {
+      "symbol": "NQ=F",
+      "close": 27115.25,
+      "as_of": "2026-12-03"
+    },
+    "ES": {
+      "symbol": "ES=F",
+      "close": 7341.75,
+      "as_of": "2026-12-03"
+    },
+    "JPXJPY": {
+      "symbol": "^N225",
+      "close": 60268.41015625,
+      "as_of": "2026-12-03"
+    }
   },
   "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
-  "generated_utc": "2026-12-04T06:39:50.635062+00:00"
+  "generated_utc": "2026-12-04T08:16:41.906113+00:00"
 }

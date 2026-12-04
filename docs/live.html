@@ -22,9 +22,9 @@
   <section>
     <div class="section-head">
       <h2>Paper account</h2>
-      <button id="stream-toggle" type="button" disabled>Start browser paper</button>
+      <button id="stream-toggle" type="button" disabled>Start paper fills</button>
     </div>
-    <p class="note" id="stream-mode">Fills are paused. Keep this tab visible to simulate fills when you start.</p>
+    <p id="stream-mode" role="status">Fills are paused. Press Start paper fills to begin.</p>
     <p id="stream-plan" class="note"></p>
     <div class="cards">
       <div><span>Marked equity</span><strong id="stream-equity"></strong></div>
@@ -38,10 +38,10 @@
   <section>
     <h2>Market quotes</h2>
     <div class="scroll"><table>
-      <thead><tr><th>Market</th><th>Yahoo symbol</th><th>Price</th><th>Source time</th><th>Quote age</th><th>Status</th><th>Browser target</th></tr></thead>
+      <thead><tr><th>Market</th><th>Yahoo symbol</th><th>Price</th><th>Source time or date</th><th>Quote age</th><th>Feed status</th><th>Browser target</th><th>Paper status</th></tr></thead>
       <tbody id="stream-quotes"></tbody>
     </table></div>
-    <p class="note">EUR/USD and USD/JPY are eligible for paper fills. Gold, index and oil proxies are references only and may be delayed or unavailable on this stream. A fresh quote is a provider price, with no guarantee of broker execution.</p>
+    <p class="note">EUR/USD and USD/JPY can trigger paper fills. Gold, index and oil proxies show a dated last close when the stream has no tick. Only fresh FX quotes can trigger a fill.</p>
   </section>
   <section>
     <h2>Open positions</h2>
@@ -56,7 +56,7 @@
       <thead><tr><th>Quote time</th><th>Received time</th><th>Market</th><th>Action</th><th>Side</th><th>Price</th><th>Proxy units</th><th>Fee</th><th>Realized P&amp;L</th></tr></thead>
       <tbody id="stream-fills"></tbody>
     </table></div>
-    <p class="note">Latest 40 fills. The browser account resumes with saved positions. Fills pause if this tab closes or goes into the background.</p>
+    <p class="note">Latest 40 fills. This browser remembers your Start or Pause setting and your positions. Fills wait while the tab is closed or hidden and resume on a fresh tick when you return if Start is enabled.</p>
   </section>
 </main></body>
 </html>

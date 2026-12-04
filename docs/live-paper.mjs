@@ -16,10 +16,13 @@ function etDate(time) {
   return NEW_YORK.format(time);
 }
 
+export function orderAgeDays(order, time) {
+  if (!order || !/^\d{4}-\d{2}-\d{2}$/.test(order.eligible_date)) return NaN;
+  return (Date.parse(etDate(time)) - Date.parse(order.eligible_date)) / 86400000;
+}
+
 export function orderIsEligible(order, time) {
-  if (!order || !/^\d{4}-\d{2}-\d{2}$/.test(order.eligible_date)) return false;
-  const today = etDate(time);
-  const age = (Date.parse(today) - Date.parse(order.eligible_date)) / 86400000;
+  const age = orderAgeDays(order, time);
   return age >= 0 && age <= 3 && time > Date.parse(order.recorded_utc);
 }
 

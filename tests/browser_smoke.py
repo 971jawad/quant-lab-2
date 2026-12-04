@@ -102,11 +102,12 @@ def check_intraday(browser, url):
              "targets":{"EURUSD":.10,"USDJPY":.05,"ES":.05}, "halted":False}
     upcoming = {**order, "eligible_date":"2026-12-04", "recorded_utc":"2026-12-03T11:00:00Z", "targets":{"EURUSD":-.10}}
     page.route("**/paper.json", lambda route: route.fulfill(
-        json={"latest_order":upcoming, "recent_orders":[order, upcoming]}))
+        json={"latest_order":upcoming, "recent_orders":[order, upcoming],
+              "reference_closes":{"XAUUSD":{"symbol":"GC=F", "close":3700.12, "as_of":"2026-12-02"}}}))
     streams = []
     page.route_web_socket("wss://streamer.finance.yahoo.com/**", lambda stream: streams.append(stream))
     page.goto(url + "/live.html")
-    page.get_by_text("is eligible. A browser paper fill", exact=False).wait_for()
+    page.get_by_text("is eligible. See the paper status", exact=False).wait_for()
     assert len(streams) == 1
 
     def quote(symbol, price, age_ms=0):
@@ -117,8 +118,11 @@ def check_intraday(browser, url):
 
     quote("EURUSD=X", 1.10)
     assert "1.10000" in page.locator("#stream-quotes").inner_text()
+    assert "Paused · press Start" in page.get_by_role("row", name="EURUSD EURUSD=X", exact=False).inner_text()
+    gold = page.get_by_role("row", name="XAUUSD GC=F", exact=False).inner_text()
+    assert "3700.12" in gold and "Last close · no streaming ticks" in gold
     assert page.locator("#stream-fill-count").inner_text() == "0"
-    page.get_by_role("button", name="Start browser paper").click()
+    page.get_by_role("button", name="Start paper fills").click()
     quote("ES=F", 5500.)
     assert "Reference only" in page.get_by_role("row", name="ES ES=F", exact=False).inner_text()
     quote("JPY=X", 150., 32_000)
@@ -130,9 +134,15 @@ def check_intraday(browser, url):
     quote("EURUSD=X", 1.11)
     assert page.locator("#stream-fill-count").inner_text() == "1"
     assert "$89.27" in page.locator("#stream-pnl").inner_text()
+    assert "Target applied" in page.get_by_role("row", name="EURUSD EURUSD=X", exact=False).inner_text()
+    quote("JPY=X", 150.)
+    page.wait_for_function("document.getElementById('stream-fill-count').textContent === '2'", timeout=5000)
     page.reload()
-    page.get_by_role("button", name="Start browser paper").wait_for()
-    assert page.locator("#stream-fill-count").inner_text() == "1"
+    page.get_by_role("button", name="Pause paper fills").wait_for()
+    assert page.locator("#stream-fill-count").inner_text() == "2"
+    page.get_by_role("button", name="Pause paper fills").click()
+    page.reload()
+    page.get_by_role("button", name="Start paper fills").wait_for()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors, errors
     page.close()

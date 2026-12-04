@@ -124,8 +124,11 @@ at or after the time this browser received the target and was armed. A
 market whose quote is absent, delayed, or outside the regular session cannot
 generate a fill. The remaining symbols are references only.
 
-The intraday account starts at $100,000 and saves its paper tape locally in
-the browser. It uses modeled costs and fractional proxy units. The shared
+The intraday account starts at $100,000 and saves its paper tape and Start or
+Pause preference locally in the browser. The per-market paper status explains
+what a quote or target needs before it can fill. Reference markets show the
+last available dated close if the stream has not sent a quote. The account
+uses modeled costs and fractional proxy units. The shared
 account and directional scoring continue on the daily workflow. Closing the
 tab pauses intraday trading. Unattended real-time paper execution requires a
 persistent runner, a server-side ledger, and a feed with real-time coverage

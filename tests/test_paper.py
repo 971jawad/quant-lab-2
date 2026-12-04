@@ -1,12 +1,20 @@
 import pandas as pd
 import pytest
 
-from run_paper import capture_order, initial_state, settle, summarize
+from run_paper import capture_order, initial_state, reference_closes, settle, summarize
 
 
 def bars(opens, closes):
     return pd.DataFrame({"open": opens, "close": closes},
                         index=pd.date_range("2026-01-05", periods=len(opens)))
+
+
+def test_reference_closes_survive_outages_without_rolling_back_or_including_fx():
+    quotes = {"XAUUSD": bars([110, 111], [111, 112]), "EURUSD": bars([1.1], [1.11])}
+    closes = reference_closes(quotes)
+    assert closes == {"XAUUSD": {"symbol":"GC=F", "close":112., "as_of":"2026-01-06"}}
+    assert reference_closes({"XAUUSD": bars([109], [110])}, closes) == closes
+    assert reference_closes({}, closes) == closes
 
 
 def test_forward_orders_cannot_fill_before_recorded_day_ends():
