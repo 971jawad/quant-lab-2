@@ -1,7 +1,8 @@
 name: Refresh Quant Lab 2 research
 on:
   schedule:
-    - cron: '0 6 * * *'  # after the entire previous ET calendar day has closed
+    - cron: '17 6 * * *'  # after the previous New York calendar date has closed
+    - cron: '43 13 * * *'  # backup for late feeds or a missed run; first daily orders stay fixed
   workflow_dispatch:
 permissions:
   contents: write

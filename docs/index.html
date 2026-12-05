@@ -43,7 +43,7 @@
       <p class="note">Net exposure is model notional as a percentage of simulated equity. A short of 10% means the model targets a short position worth 10% of the account. No broker orders are sent.</p>
       <div class="rule"></div>
       <h3>When does it trade?</h3>
-      <p>Signals use a completed New York calendar day, from midnight to midnight. A bar contains only the hours its market traded. The scheduled job starts at 06:00 UTC every day, or 1 a.m. EST / 2 a.m. EDT. Nasdaq positioning also uses a weekly COT release.</p>
+      <p>Signals use a completed New York calendar day, from midnight to midnight. A bar contains only the hours its market traded. The automated refresh is scheduled at 06:17 and 13:43 UTC. It keeps the first recorded target for each account and date. Nasdaq positioning also uses a weekly COT release.</p>
       <p class="note" id="execution">The model can keep the same direction across many sessions. A daily fill may only resize an existing position. A report published after the next session has opened cannot receive that earlier open price.</p>
       <div class="activity" id="activity" hidden></div>
     </section>

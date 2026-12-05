@@ -41,7 +41,7 @@ Each refresh preserves existing completed observations. A refused source returns
 
 The COT refresher updates the table the model actually consumes, using the consolidated Nasdaq contract code. Survey dates still lack verified historical release timestamps. The model's default Tuesday + 6 day availability assumption is explicitly provisional.
 
-The scheduled workflow runs at 06:00 UTC Monday–Saturday, after the preceding ET calendar day has finished. It tests before building and surfaces source failures even when it saves a degraded dashboard. It does not deploy a website or place orders. Forward snapshots record when targets were observed; they are never called executions.
+The refresh is scheduled at 06:17 UTC every day, after the preceding ET calendar day has finished. A second scheduled run at 13:43 UTC covers missed runs and late feeds. The workflow tests before building, saves the ledgers and dashboard data, and surfaces source failures. A separate GitHub Actions workflow publishes the dashboard to Pages.
 
 ## Design and evidence
 
@@ -60,12 +60,16 @@ The code inherited the original project's MIT licence declaration. Market data r
 ## Forward paper account
 
 The [published dashboard](https://971jawad.github.io/quant-lab-2/) links to the
-[paper account](https://971jawad.github.io/quant-lab-2/paper.html). A GitHub Actions
-job attempts an update at 06:00 UTC every day. The workflow records the baseline's
-target, UTC timestamp and input fingerprint. A paper trade becomes eligible at
+[paper account](https://971jawad.github.io/quant-lab-2/paper.html) and the
+[14-strategy paper comparison](https://971jawad.github.io/quant-lab-2/forward.html#paper-accounts).
+The shared paper accounts run on GitHub without a browser session. The workflow records
+each account's first target, UTC timestamp and input fingerprint for each New York date.
+A baseline trade becomes eligible at
 the start of the next ET date. Settlement waits one additional day for late
 vendor bars. The account starts with $100,000 of simulated capital and no
-prior inventory. The ledger preserves settled entries across reruns.
+prior inventory. The [comparison accounts](research/FORWARD_PAPER_LINEUP.md) become
+eligible two ET dates after recording. The ledgers preserve recorded targets and
+settled entries across reruns.
 
 Paper marks and fills use raw Yahoo proxy bar prices plus modeled entry and exit
 costs. The backtest uses legacy-spliced prices for continuity. The paper account
