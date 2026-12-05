@@ -1,11 +1,11 @@
 {
-  "checked_utc": "2026-12-05T10:42:16.652631+00:00",
+  "checked_utc": "2026-12-05T21:28:53.011330+00:00",
   "min_corr_guard": 0.7,
   "markets": [
     {
       "market": "XAUUSD",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 131,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-04",
@@ -16,8 +16,8 @@
     },
     {
       "market": "MNQ",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 131,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-04",
@@ -28,8 +28,8 @@
     },
     {
       "market": "ES",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 131,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-04",
@@ -40,8 +40,8 @@
     },
     {
       "market": "EURUSD",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 135,
       "hist_end": "2026-06-26",
       "live_end": "2026-12-04",
@@ -52,14 +52,14 @@
     },
     {
       "market": "USDJPY",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 84,
       "hist_end": "2026-08-28",
       "live_end": "2026-12-04",
       "corr": 0.982,
       "level_diff_pct": 0.01,
-      "level_adjustment": 1.0,
+      "level_adjustment": 1.00001,
       "overlap_source": "hourly->ET-day"
     },
     {
@@ -69,13 +69,13 @@
     },
     {
       "market": "JPXJPY",
-      "status": "extended",
-      "added": 1,
+      "status": "current",
+      "added": 0,
       "extension_bars": 79,
       "hist_end": "2026-08-28",
       "live_end": "2026-12-04",
-      "corr": 0.799,
-      "level_diff_pct": 0.093,
+      "corr": 0.798,
+      "level_diff_pct": 0.094,
       "level_adjustment": 0.9998,
       "overlap_source": "hourly->ET-day"
     }
