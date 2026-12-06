@@ -1,7 +1,7 @@
 {
   "project": "Quant Lab 2",
   "schema_version": 2,
-  "generated_utc": "2026-12-05T21:28:54.505783+00:00",
+  "generated_utc": "2026-12-06T15:40:51.089849+00:00",
   "data_as_of": "2026-12-04",
   "input_and_engine_sha256": "8e6f1c16d913426c9da4deb1e53ddc0b8abac9699c36e07ca653df8db57811b1",
   "mode": "RESEARCH SIMULATION",
@@ -68,7 +68,7 @@
     {
       "market": "XAUUSD",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 160,
       "direction": -1.0,
@@ -80,7 +80,7 @@
     {
       "market": "MNQ",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 160,
       "direction": 0.0,
@@ -92,7 +92,7 @@
     {
       "market": "ES",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 240,
       "direction": 1.0,
@@ -104,7 +104,7 @@
     {
       "market": "EURUSD",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 240,
       "direction": -1.0,
@@ -116,7 +116,7 @@
     {
       "market": "USDJPY",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 80,
       "direction": 1.0,
@@ -128,7 +128,7 @@
     {
       "market": "WTIUSD",
       "as_of": "2023-12-01",
-      "age_days": 1100,
+      "age_days": 1101,
       "fresh": false,
       "lookback": 240,
       "direction": -1.0,
@@ -140,7 +140,7 @@
     {
       "market": "JPXJPY",
       "as_of": "2026-12-04",
-      "age_days": 1,
+      "age_days": 2,
       "fresh": true,
       "lookback": 240,
       "direction": 1.0,
