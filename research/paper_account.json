@@ -61,6 +61,21 @@
         "JPXJPY": 0.040267191873533545
       },
       "halted": false
+    },
+    {
+      "recorded_utc": "2026-12-07T19:36:08.333028+00:00",
+      "eligible_date": "2026-12-08",
+      "model_data_as_of": "2026-12-06",
+      "model_sha256": "ca9ddc37a4d7bfe7ad8716a30f2beb5a18e517826b6ffdba4cc6af3b66ed1d83",
+      "targets": {
+        "XAUUSD": -0.3282231903815916,
+        "MNQ": 0.07259507505553998,
+        "ES": 0.05067022435596665,
+        "EURUSD": -0.14957159738279768,
+        "USDJPY": 0.08305843473719703,
+        "JPXJPY": 0.04154677696554886
+      },
+      "halted": false
     }
   ],
   "days": [
