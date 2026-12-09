@@ -572,7 +572,7 @@
     },
     "MNQ": {
       "symbol": "NQ=F",
-      "close": 26660.25,
+      "close": 26660.0,
       "as_of": "2026-12-07"
     },
     "ES": {
@@ -587,5 +587,5 @@
     }
   },
   "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
-  "generated_utc": "2026-12-08T18:28:45.200843+00:00"
+  "generated_utc": "2026-12-09T00:19:14.105035+00:00"
 }
