@@ -694,7 +694,7 @@
     },
     "ES": {
       "symbol": "ES=F",
-      "close": 7215.25,
+      "close": 7215.0,
       "as_of": "2026-12-08"
     },
     "JPXJPY": {
@@ -704,5 +704,5 @@
     }
   },
   "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
-  "generated_utc": "2026-12-09T21:00:23.988594+00:00"
+  "generated_utc": "2026-12-10T04:33:49.602839+00:00"
 }
