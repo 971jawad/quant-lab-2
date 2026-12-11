@@ -891,29 +891,29 @@
   ],
   "oil_reference": {
     "symbol": "CL=F",
-    "close": 80.11000061035156,
+    "close": 79.80999755859375,
     "as_of": "2026-12-10",
     "label": "WTI futures reference (quote only)"
   },
   "reference_closes": {
     "WTI_REFERENCE": {
       "symbol": "CL=F",
-      "close": 80.11000061035156,
+      "close": 79.80999755859375,
       "as_of": "2026-12-10"
     },
     "XAUUSD": {
       "symbol": "GC=F",
-      "close": 3671.10009765625,
+      "close": 3672.5,
       "as_of": "2026-12-10"
     },
     "MNQ": {
       "symbol": "NQ=F",
-      "close": 25783.25,
+      "close": 25822.5,
       "as_of": "2026-12-10"
     },
     "ES": {
       "symbol": "ES=F",
-      "close": 7019.5,
+      "close": 7028.75,
       "as_of": "2026-12-10"
     },
     "JPXJPY": {
@@ -923,5 +923,5 @@
     }
   },
   "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
-  "generated_utc": "2026-12-11T06:48:32.255708+00:00"
+  "generated_utc": "2026-12-11T23:32:59.024262+00:00"
 }
