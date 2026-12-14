@@ -1,0 +1,50 @@
+name: Gold M15 prospective paper
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gold-m15-paper.yml'
+  schedule:
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: gold-m15-paper-frozen
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned market data adapter
+        run: npm install --prefix gold_m15 --no-save --package-lock=false dukascopy-node@1.52.0
+      - name: Check syntax
+        run: node --check gold_m15/paper.mjs
+      - name: Observe and paper execute
+        id: observe
+        continue-on-error: true
+        run: node gold_m15/paper.mjs
+      - name: Persist ledger even on source failure
+        if: always()
+        run: |
+          test -f docs/gold-m15/state.json
+          git config user.name 'gold-paper-observer[bot]'
+          git config user.email 'gold-paper-observer@users.noreply.github.com'
+          git add docs/gold-m15/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record prospective gold M15 observation'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 3
+            done
+            exit 1
+          fi
+      - name: Surface degraded observation
+        if: steps.observe.outcome == 'failure'
+        run: exit 1
