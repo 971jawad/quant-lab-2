@@ -1,0 +1,69 @@
+name: Gold M15 recovery watchdog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gold-m15-watchdog.yml']
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_run:
+    workflows: ['Gold M15 prospective paper']
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: gold-m15-watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - name: Check durable heartbeat and recover observer if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Read only the ledger and workflow metadata. No trading rules or positions are modified.
+          gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/docs/gold-m15/state.json?ref=main" > /tmp/gold-ledger.json
+          gh api --method GET "repos/$REPO/actions/workflows/gold-m15-paper.yml/runs?branch=main&per_page=50" > /tmp/gold-runs.json
+          python3 - <<'PY' | tee /tmp/gold-watchdog.txt
+          import json, os, datetime as dt
+          now=dt.datetime.now(dt.timezone.utc)
+          parse=lambda x:dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+          s=json.load(open('/tmp/gold-ledger.json'))
+          runs=json.load(open('/tmp/gold-runs.json'))['workflow_runs']
+          age=(now-parse(s['updated'])).total_seconds()
+          assert s['version']=='gold-m15-prospective-v1'
+          assert s['codeHash']=='c62bb6ef1860e714fe63fd9a05c408e583f34d2cd560194e01cb2d0f3574e2ed'
+          print(f"Ledger heartbeat: {age:.0f}s old; status={s['status']}")
+          for name,a in s['accounts'].items():
+              print(f"{name}: equity={a['marks'][-1]['equity'] if a['marks'] else a['equity']:.2f}; closed={len(a['trades'])}; open={bool(a['position'])}")
+          active=[r for r in runs if r['status']!='completed']
+          if active:
+              print('Existing observer runs:',[(r['id'],r['status']) for r in active])
+              if age>2700 and any(r['status']=='in_progress' and (now-parse(r['run_started_at'] or r['created_at'])).total_seconds()>2700 for r in active):
+                  print('WARNING: active observer heartbeat overdue; do not launch a competing executor. Existing job has a bounded timeout.')
+              print('ACTION=NONE')
+          else:
+              latest=max((parse(r['created_at']) for r in runs),default=now-dt.timedelta(days=1))
+              # Avoid rapid relaunch loops after an immediate setup failure.
+              if (now-latest).total_seconds()<900:
+                  print('Restart cooldown: next scheduled watchdog may retry.')
+                  print('ACTION=NONE')
+              elif age>900 or os.environ['EVENT']=='workflow_run':
+                  print('No active observer; stale heartbeat or completed-job handoff.')
+                  print('ACTION=DISPATCH')
+              else:
+                  print('Recent heartbeat, no immediate restart necessary.')
+                  print('ACTION=NONE')
+          PY
+          cat /tmp/gold-watchdog.txt >> "$GITHUB_STEP_SUMMARY"
+          if grep -qx 'ACTION=DISPATCH' /tmp/gold-watchdog.txt; then
+            gh workflow run gold-m15-paper.yml --repo "$REPO" --ref main
+            echo 'Requested observer restart via workflow_dispatch.' >> "$GITHUB_STEP_SUMMARY"
+          fi
