@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/gold-m15-paper.yml'
       - 'gold_m15/observer-wake.txt'
+      - 'gold_m15/paper.mjs'
+      - 'gold_m15/reconcile.mjs'
   workflow_run:
     workflows: ['Refresh Quant Lab 2 research']
     types: [completed]
@@ -31,7 +33,7 @@ jobs:
       - name: Install pinned market data adapter
         run: npm install --prefix gold_m15 --no-save --package-lock=false dukascopy-node@1.52.0
       - name: Check syntax and frozen engine
-        run: node --check gold_m15/paper.mjs
+        run: node --check gold_m15/paper.mjs && node --test gold_m15/reconcile.test.mjs
       - name: Observe every five minutes for three hours
         shell: bash
         run: |
