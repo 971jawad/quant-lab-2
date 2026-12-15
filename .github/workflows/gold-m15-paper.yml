@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/gold-m15-paper.yml'
+      - 'gold_m15/observer-wake.txt'
   workflow_run:
     workflows: ['Refresh Quant Lab 2 research']
     types: [completed]
@@ -41,7 +42,12 @@ jobs:
           successful=0
           last_rc=0
           while [ "$(date +%s)" -lt "$deadline" ]; do
-            git pull --ff-only origin main
+            synced=0
+            for attempt in 1 2 3; do
+              if git pull --ff-only origin main; then synced=1; break; fi
+              sleep 3
+            done
+            test "$synced" -eq 1
             echo "Observation $(date -u +%FT%TZ)"
             rc=0
             timeout --kill-after=10s 140s node gold_m15/paper.mjs || rc=$?
@@ -70,6 +76,11 @@ jobs:
             # This preserves the frozen engine's 180-second entry limit.
             now=$(date +%s)
             next=$(( ((now - 20) / 300 + 1) * 300 + 20 ))
+            # Retry unavailable finalized data or quotes within the existing entry window.
+            if [ "$rc" -ne 0 ] && [ $(( now % 900 )) -lt 120 ]; then
+              retry=$(( (now / 60 + 1) * 60 + 5 ))
+              if [ "$retry" -lt "$next" ] && [ $(( retry % 900 )) -lt 150 ]; then next=$retry; fi
+            fi
             if [ "$next" -ge "$deadline" ]; then break; fi
             sleep "$(( next - now ))"
           done
