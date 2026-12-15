@@ -1,10 +1,15 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {finalizedRows,reconcileBars} from './reconcile.mjs';
 import {getHistoricalRates,getRealTimeRates} from 'dukascopy-node';
 const root='docs/gold-m15',file=root+'/state.json',DT=900000,DAY=86400000;
 const now=()=>Date.now(),iso=t=>new Date(t).toISOString(),day=t=>iso(t).slice(0,10),hr=t=>new Date(t).getUTCHours()+new Date(t).getUTCMinutes()/60;
 const ids=['xauusd','xagusd','eurusd'], names=['DIV6-PM','DIV8-CONFIRM','DIV9-ADAPTIVE'];
-const hash=crypto.createHash('sha256').update(fs.readFileSync(new URL(import.meta.url))).digest('hex');
+const source=fs.readFileSync(new URL(import.meta.url),'utf8'), reference=fs.readFileSync(new URL('./frozen-paper-v1.mjs',import.meta.url),'utf8');
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex'),hash='c62bb6ef1860e714fe63fd9a05c408e583f34d2cd560194e01cb2d0f3574e2ed',implementationHash=sha(source);
+if(sha(reference)!==hash)throw Error('Frozen reference hash mismatch');
+const block=(s,a,b)=>{let i=s.indexOf('\n'+a)+1,j=b?s.indexOf('\n'+b,i)+1:s.length;if(i<=0||j<=i)throw Error('Frozen block missing');return s.slice(i,j);};
+for(const [a,b] of [['const base=','function initial()'],['function validate(a)','try{\n let started='],['try{\n let started=',' // Initial warmup'],[' const maps=ids.slice(1)',null]])if(block(source,a,b)!==block(reference,a,b))throw Error('Frozen strategy or execution block changed');
 const base=[[0,1,4,1.5,1],[0,1,16,1.5,0],[0,1,32,2,0],[1,1,4,1.5,1],[1,1,16,1.5,0],[1,4,16,1.5,0],[2,1,32,1.5,0],[2,4,16,1.5,1]];
 const sleeves=[1,-1].flatMap(dir=>base.map(([fam,l,h,z,v])=>({dir,fam,l,h,z,v})));
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
@@ -38,7 +43,7 @@ function initial(){return {version:'gold-m15-prospective-v1',codeHash:hash,start
 fs.mkdirSync(root,{recursive:true});
 let state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):initial();
 if(state.codeHash!==hash)throw Error('Frozen engine hash changed; new experiment required');
-function save(){fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');}
+function save(){state.implementationHash=implementationHash;fs.writeFileSync(file+'.tmp',JSON.stringify(state,null,2)+'\n');fs.renameSync(file+'.tmp',file);}
 function obs(status,details={}){state.status=status;state.updated=iso(now());state.observations.push({at:state.updated,status,...details});save();}
 function validate(a){return Array.isArray(a)&&a.length>=5&&a.slice(0,5).every(Number.isFinite)&&a[0]%DT===0&&a.slice(1,5).every(x=>x>0)&&a[2]>=Math.max(a[1],a[3],a[4])&&a[3]<=Math.min(a[1],a[2],a[4]);}
 try{
@@ -53,14 +58,20 @@ try{
  save();
  if(boundary<=state.lastBoundary){obs('MONITORING',{quoteAt:iso(qt),bid,ask});process.exit(0);}
  // Initial warmup is for model history only, never paper fills.
+ const staged={},revisions=[];
  for(let id of ids){
   let old=state.bars[id]??[],from=old.length?Math.max(old.at(-1)[0]-DAY,started-4*DAY):started-50*DAY;
-  let hist=await getHistoricalRates({instrument:id,timeframe:'m15',format:'array',priceType:'bid',dates:{from:new Date(from),to:new Date(Math.floor(started/DAY)*DAY)},retryCount:2,useCache:true}).catch(e=>{if(from<Math.floor(started/DAY)*DAY)throw e;return [];});
-  let rt=await getRealTimeRates({instrument:id,timeframe:'m15',format:'array',priceType:'bid',dates:{from:new Date(Math.floor(started/DAY)*DAY)}});
-  let map=new Map(old.map(a=>[a[0],a]));
-  for(let a of [...hist,...rt]){if(!validate(a)||a[0]+DT>boundary)continue;let prev=map.get(a[0]);if(prev&&prev.slice(1,5).some((v,j)=>Math.abs(v-a[j+1])>1e-8))throw Error('Revised finalized candle '+id+' '+iso(a[0]));map.set(a[0],a);}
-  state.bars[id]=[...map.values()].filter(a=>a[0]>=started-55*DAY).sort((a,b)=>a[0]-b[0]);
+  const load=async()=>{
+   const midnight=Math.floor(started/DAY)*DAY;
+   const hist=from<midnight?await getHistoricalRates({instrument:id,timeframe:'m15',format:'array',priceType:'bid',dates:{from:new Date(from),to:new Date(midnight)},retryCount:2,useCache:false}):[];
+   const rt=await getRealTimeRates({instrument:id,timeframe:'m15',format:'array',priceType:'bid',dates:{from:new Date(midnight)}});
+   return finalizedRows(hist,rt,boundary,started,validate);
+  };
+  const result=await reconcileBars({id,old,incoming:await load(),confirm:load,started});
+  staged[id]=result.bars;revisions.push(...result.audit);
  }
+ state.bars=staged;
+ for(const revision of revisions)state.observations.push({at:iso(now()),status:'CANDLE_REVISION_ACCEPTED',...revision});
  const maps=ids.slice(1).map(id=>new Map(state.bars[id].map(a=>[a[0],a]))),X=state.bars.xauusd.filter(a=>maps.every(m=>m.has(a[0]))).map(a=>[a,...maps.map(m=>m.get(a[0]))]);
  if(X.length<385||X.at(-1)[0][0]!==boundary-DT){obs('DATA_GAP',{matched:X.length,lastMatched:X.length?iso(X.at(-1)[0][0]):null});process.exit(2);}
  // Reject any missed boundary; no backdated trades. Historical virtual trades only rank sleeves.
