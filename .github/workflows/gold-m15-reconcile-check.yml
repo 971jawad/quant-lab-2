@@ -1,0 +1,37 @@
+name: Gold M15 reconciliation regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'gold_m15/paper.mjs'
+      - 'gold_m15/reconcile.mjs'
+      - 'gold_m15/reconcile.test.mjs'
+      - 'gold_m15/frozen-paper-v1.mjs'
+      - '.github/workflows/gold-m15-reconcile-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check gold_m15/paper.mjs && node --test gold_m15/reconcile.test.mjs
+      - name: Verify frozen rules, exits and entries against original source
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const ref=fs.readFileSync('gold_m15/frozen-paper-v1.mjs','utf8'),src=fs.readFileSync('gold_m15/paper.mjs','utf8');
+          assert.equal(crypto.createHash('sha256').update(ref).digest('hex'),'c62bb6ef1860e714fe63fd9a05c408e583f34d2cd560194e01cb2d0f3574e2ed');
+          const block=(s,a,b)=>{let i=s.indexOf('\n'+a)+1,j=b?s.indexOf('\n'+b,i)+1:s.length;assert(i>0&&j>i);return s.slice(i,j);};
+          for(const [a,b] of [['const base=','function initial()'],['function validate(a)','try{\n let started='],['try{\n let started=',' // Initial warmup'],[' const maps=ids.slice(1)',null]])assert.equal(block(src,a,b),block(ref,a,b));
+          console.log('Frozen strategy, market quote handling, exits and entries unchanged.');
+          JS
