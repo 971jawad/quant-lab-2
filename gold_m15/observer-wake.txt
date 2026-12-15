@@ -1,0 +1,1 @@
+Gold M15 external watchdog restart trigger. No strategy or ledger changes.
