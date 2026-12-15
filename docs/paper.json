@@ -70,36 +70,21 @@
     }
   },
   "latest_order": {
-    "recorded_utc": "2026-12-13T05:23:09.483800+00:00",
-    "eligible_date": "2026-12-14",
-    "model_data_as_of": "2026-12-11",
-    "model_sha256": "118bd337a620fa9665311e3f821083dda56255c45a117ba6284d01ac85eaa48e",
+    "recorded_utc": "2026-12-15T01:46:04.511679+00:00",
+    "eligible_date": "2026-12-15",
+    "model_data_as_of": "2026-12-13",
+    "model_sha256": "dd1c469e3e906c501a5161a2b24857f62a85484ec1626cea95241de9f176970a",
     "targets": {
-      "XAUUSD": -0.31196536220604965,
-      "MNQ": 0.07068832588779536,
-      "ES": 0.037217495104144925,
-      "EURUSD": -0.1943641190023893,
-      "USDJPY": 0.09127127690440998,
-      "JPXJPY": 0.0
+      "XAUUSD": -0.3640257251622159,
+      "MNQ": 0.08219904089888995,
+      "ES": 0.043344674268237786,
+      "EURUSD": -0.2362745515047054,
+      "USDJPY": 0.10672984771140533,
+      "JPXJPY": 0.044444931371429804
     },
     "halted": false
   },
   "recent_orders": [
-    {
-      "recorded_utc": "2026-12-06T15:41:00.243504+00:00",
-      "eligible_date": "2026-12-07",
-      "model_data_as_of": "2026-12-04",
-      "model_sha256": "8e6f1c16d913426c9da4deb1e53ddc0b8abac9699c36e07ca653df8db57811b1",
-      "targets": {
-        "XAUUSD": -0.31866803717613695,
-        "MNQ": 0.07054500569706643,
-        "ES": 0.049093027315275935,
-        "EURUSD": -0.14520262337049802,
-        "USDJPY": 0.07946528200421822,
-        "JPXJPY": 0.040267191873533545
-      },
-      "halted": false
-    },
     {
       "recorded_utc": "2026-12-07T19:36:08.333028+00:00",
       "eligible_date": "2026-12-08",
@@ -202,6 +187,21 @@
         "EURUSD": -0.1943641190023893,
         "USDJPY": 0.09127127690440998,
         "JPXJPY": 0.0
+      },
+      "halted": false
+    },
+    {
+      "recorded_utc": "2026-12-15T01:46:04.511679+00:00",
+      "eligible_date": "2026-12-15",
+      "model_data_as_of": "2026-12-13",
+      "model_sha256": "dd1c469e3e906c501a5161a2b24857f62a85484ec1626cea95241de9f176970a",
+      "targets": {
+        "XAUUSD": -0.3640257251622159,
+        "MNQ": 0.08219904089888995,
+        "ES": 0.043344674268237786,
+        "EURUSD": -0.2362745515047054,
+        "USDJPY": 0.10672984771140533,
+        "JPXJPY": 0.044444931371429804
       },
       "halted": false
     }
@@ -1095,37 +1095,37 @@
   ],
   "oil_reference": {
     "symbol": "CL=F",
-    "close": 77.19999694824219,
-    "as_of": "2026-12-11",
+    "close": 77.95999908447266,
+    "as_of": "2026-12-13",
     "label": "WTI futures reference (quote only)"
   },
   "reference_closes": {
     "WTI_REFERENCE": {
       "symbol": "CL=F",
-      "close": 77.19999694824219,
-      "as_of": "2026-12-11"
+      "close": 77.95999908447266,
+      "as_of": "2026-12-13"
     },
     "XAUUSD": {
       "symbol": "GC=F",
-      "close": 3743.699951171875,
-      "as_of": "2026-12-11"
+      "close": 3721.699951171875,
+      "as_of": "2026-12-13"
     },
     "MNQ": {
       "symbol": "NQ=F",
-      "close": 26322.5,
-      "as_of": "2026-12-11"
+      "close": 26416.0,
+      "as_of": "2026-12-13"
     },
     "ES": {
       "symbol": "ES=F",
-      "close": 7068.75,
-      "as_of": "2026-12-11"
+      "close": 7109.0,
+      "as_of": "2026-12-13"
     },
     "JPXJPY": {
       "symbol": "^N225",
-      "close": 57595.53125,
-      "as_of": "2026-12-11"
+      "close": 58629.26953125,
+      "as_of": "2026-12-13"
     }
   },
   "execution": "Paper fills use raw Yahoo proxy opens after a saved signal\u2019s ET date. Results settle after one extra day for late bars. Each day scores active positions from open to close. Flat moves are unscored. Costs are modeled. Index and continuous futures proxy prices differ from broker fills.",
-  "generated_utc": "2026-12-14T04:35:37.298556+00:00"
+  "generated_utc": "2026-12-15T01:46:04.511679+00:00"
 }
