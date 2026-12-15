@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/gold-m15-paper.yml'
+  workflow_run:
+    workflows: ['Refresh Quant Lab 2 research']
+    types: [completed]
   schedule:
     - cron: '17 * * * *'
     - cron: '47 * * * *'
