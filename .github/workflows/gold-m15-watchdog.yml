@@ -43,6 +43,11 @@ jobs:
           print(f"Ledger heartbeat: {age:.0f}s old; status={s['status']}")
           for name,a in s['accounts'].items():
               print(f"{name}: equity={a['marks'][-1]['equity'] if a['marks'] else a['equity']:.2f}; closed={len(a['trades'])}; open={bool(a['position'])}")
+          degraded=s['status'] in ('ERROR','DATA_GAP','STALE_QUOTE')
+          if degraded:
+              print('WARNING: current heartbeat is degraded, not proof of valid signal inputs.')
+              print('Last observation:',s['observations'][-1])
+          print('Accepted candle revisions:',sum(o.get('status')=='CANDLE_REVISION_ACCEPTED' for o in s['observations']))
           active=[r for r in runs if r['status']!='completed']
           if active:
               print('Existing observer runs:',[(r['id'],r['status']) for r in active])
@@ -55,8 +60,8 @@ jobs:
               if (now-latest).total_seconds()<900:
                   print('Restart cooldown: next scheduled watchdog may retry.')
                   print('ACTION=NONE')
-              elif age>900 or os.environ['EVENT']=='workflow_run':
-                  print('No active observer; stale heartbeat or completed-job handoff.')
+              elif degraded or age>900 or os.environ['EVENT']=='workflow_run':
+                  print('No active observer; degraded state, stale heartbeat or completed-job handoff.')
                   print('ACTION=DISPATCH')
               else:
                   print('Recent heartbeat, no immediate restart necessary.')
