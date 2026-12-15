@@ -86340,10 +86340,15 @@
       "at": "2026-12-15T22:15:21.630Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-15T22:16:06.014Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1797372000000,
   "status": "STALE_QUOTE",
-  "updated": "2026-12-15T22:15:21.630Z",
+  "updated": "2026-12-15T22:16:06.014Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
