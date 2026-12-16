@@ -1,0 +1,92 @@
+{
+  "generated_utc": "2026-12-16T02:21:04.155941+00:00",
+  "data_as_of": "2026-12-14",
+  "input_and_engine_sha256": "2f9f543a9b19387dbb5aa839b1e801030e57ed65e652cf078067cbe9507fd47c",
+  "positions": [
+    {
+      "market": "XAUUSD",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 160,
+      "direction": -1.0,
+      "next_open_exposure": -0.3666913535136669,
+      "side": "SHORT",
+      "last_close": 3749.645234497322,
+      "status": "READY"
+    },
+    {
+      "market": "MNQ",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 160,
+      "direction": 0.0,
+      "next_open_exposure": 0.08278286035429709,
+      "side": "LONG",
+      "last_close": 26306.89778926805,
+      "status": "READY"
+    },
+    {
+      "market": "ES",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": 1.0,
+      "next_open_exposure": 0.04364834288848186,
+      "side": "LONG",
+      "last_close": 7074.938973427187,
+      "status": "READY"
+    },
+    {
+      "market": "EURUSD",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": -1.0,
+      "next_open_exposure": -0.24115066340328073,
+      "side": "SHORT",
+      "last_close": 1.0735409931357942,
+      "status": "READY"
+    },
+    {
+      "market": "USDJPY",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 80,
+      "direction": 1.0,
+      "next_open_exposure": 0.10695311033127707,
+      "side": "LONG",
+      "last_close": 161.80800113414503,
+      "status": "READY"
+    },
+    {
+      "market": "WTIUSD",
+      "as_of": "2023-12-01",
+      "age_days": 1110,
+      "fresh": false,
+      "lookback": 240,
+      "direction": -1.0,
+      "next_open_exposure": 0.0,
+      "side": "FLAT",
+      "last_close": 74.362,
+      "status": "RETIRED LEGACY FEED"
+    },
+    {
+      "market": "JPXJPY",
+      "as_of": "2026-12-14",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": 1.0,
+      "next_open_exposure": 0.04470737761067934,
+      "side": "LONG",
+      "last_close": 58064.08820066483,
+      "status": "READY"
+    }
+  ],
+  "operational": "READY"
+}
