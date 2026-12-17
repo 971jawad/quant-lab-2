@@ -110389,10 +110389,15 @@
       "boundary": "2026-12-17T22:00:00.000Z",
       "matched": 3569,
       "candidates": 0
+    },
+    {
+      "at": "2026-12-17T22:05:20.892Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1797544800000,
-  "status": "MISSED_ENTRY_WINDOW",
-  "updated": "2026-12-17T22:00:21.765Z",
+  "status": "STALE_QUOTE",
+  "updated": "2026-12-17T22:05:20.892Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
