@@ -4,8 +4,11 @@ on:
     branches: [main]
     paths: ['docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+  # Observer pushes with GITHUB_TOKEN do not trigger push workflows.
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   workflow_run:
-    workflows: ['Refresh Quant Lab 2 research']
+    workflows: ['Refresh Quant Lab 2 research', 'Gold M15 prospective paper']
     types: [completed]
 permissions:
   contents: read
