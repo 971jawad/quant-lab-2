@@ -29,4 +29,11 @@ for p in sorted(Path('expansion').glob('*.csv')):
         uid=hashlib.sha256((str(p)+row).encode()).hexdigest()
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))
 db.commit()
-print('Total records including V6',db.execute('select count(*) from evidence').fetchone()[0])
+
+for p in sorted(Path('reaction').glob('*.csv')):
+    tf='tick' if 'tick' in p.name else 'M1/M5'
+    for row in pd.read_csv(p).to_json(orient='records',lines=True,double_precision=15).splitlines():
+        uid=hashlib.sha256((str(p)+row).encode()).hexdigest()
+        db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))
+db.commit()
+print('Total evidence rows',db.execute('select count(*) from evidence').fetchone()[0])
