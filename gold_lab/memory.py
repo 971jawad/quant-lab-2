@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 db=sqlite3.connect('memory.sqlite')
 db.execute('CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY,market TEXT, tf TEXT, source TEXT, record TEXT)')
-for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]+list(Path('dual').glob('*.csv'))+list(Path('evidence').glob('*.csv'))+[Path('shadow.json')]:
+for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]+list(Path('risk').glob('*.csv'))+list(Path('dual').glob('*.csv'))+list(Path('evidence').glob('*.csv'))+[Path('shadow.json')]:
     if not p.exists(): continue
     records=[p.read_text()] if p.suffix=='.json' else pd.read_csv(p).to_json(orient='records',lines=True,double_precision=15).splitlines()
     for row in records:
