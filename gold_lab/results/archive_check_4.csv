@@ -1,0 +1,2 @@
+entry_time,exit_time,side,entry,initial_stop,final_stop,exit,reason,net
+2026-01-12 02:15:00,2026-01-12 21:30:00,1.0,4553.62,4530.8517999999995,4584.6936,4616.89,time,0.01308888225192

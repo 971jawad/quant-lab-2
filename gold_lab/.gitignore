@@ -1,0 +1,5 @@
+results/*
+!results/summary.csv
+!results/selective.csv
+!results/register.csv
+!results/*_check_*.csv
