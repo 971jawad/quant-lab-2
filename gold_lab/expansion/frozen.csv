@@ -1,0 +1,5 @@
+model,winner,equal,Kelly0.0625,Kelly0.125,Kelly0.25
+525:v5:now:time,False,0.0,0.0,0.0,0.0
+525:nomacro:now:time,False,0.0,0.0,0.0,0.0
+525:move:confirm1:3R,True,0.5,0.5,0.5,0.5
+630:move:pullback5:BE,True,0.5,0.23855374059861148,0.47710748119722296,0.5
