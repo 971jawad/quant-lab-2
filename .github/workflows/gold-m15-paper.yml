@@ -62,6 +62,11 @@ jobs:
             fi
             test -f docs/gold-m15/state.json
             git add docs/gold-m15/state.json
+            if python3 gold_lab/shadow.py; then
+              git add gold_lab/shadow.json
+            else
+              echo "::warning::Gold shadow account skipped"
+            fi
             if ! git diff --cached --quiet; then
               git commit -m 'Record prospective gold M15 observation'
               pushed=0

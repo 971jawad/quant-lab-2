@@ -3,3 +3,4 @@ results/*
 !results/selective.csv
 !results/register.csv
 !results/*_check_*.csv
+memory.sqlite
