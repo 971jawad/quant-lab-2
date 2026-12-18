@@ -10,7 +10,7 @@ for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]
         uid=hashlib.sha256((str(p)+row).encode()).hexdigest()
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD','M15',str(p),row))
 db.commit()
-print(db.execute('select count(*) from evidence').fetchone())
+
 db.execute("UPDATE evidence SET tf=coalesce(json_extract(record,'$.tf'),'unknown') WHERE source='dual/prior.csv'")
 db.execute("UPDATE evidence SET tf='metadata',market='mixed' WHERE source='dual/inventory.csv'")
 db.commit()
@@ -22,3 +22,11 @@ db.commit()
 db.execute("UPDATE evidence SET tf='M1/session' WHERE source LIKE 'specialists/%'")
 db.execute("UPDATE evidence SET tf='tick' WHERE source='specialists/quotes.csv'")
 db.commit()
+# V6 normalized source rows; retain negative and inactive variants.
+for p in sorted(Path('expansion').glob('*.csv')):
+    tf='tick' if p.name in ('ticks.csv','quote_summary.csv') else 'M1/session'
+    for row in pd.read_csv(p).to_json(orient='records',lines=True,double_precision=15).splitlines():
+        uid=hashlib.sha256((str(p)+row).encode()).hexdigest()
+        db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))
+db.commit()
+print('Total records including V6',db.execute('select count(*) from evidence').fetchone()[0])
