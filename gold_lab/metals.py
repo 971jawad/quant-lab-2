@@ -7,7 +7,7 @@ root=Path(sys.argv[1])
 out=Path('metals')
 out.mkdir(exist_ok=True)
 def load(s):
-    files=sorted(root.glob('OANDA_'+s+'*.parquet'))
+    files=sorted(p for p in root.glob('OANDA_'+s+'*.parquet') if '2026-' not in p.name)
     assert len(files)==96
     a=pd.concat([pd.read_parquet(f,columns=['time','open','high','low','close']) for f in files])
     a.index=pd.to_datetime(a.pop('time'),unit='s',utc=True)
