@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 db=sqlite3.connect('memory.sqlite')
 db.execute('CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY,market TEXT, tf TEXT, source TEXT, record TEXT)')
-for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]+list(Path('evidence').glob('*.csv'))+[Path('shadow.json')]:
+for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]+list(Path('dual').glob('*.csv'))+list(Path('evidence').glob('*.csv'))+[Path('shadow.json')]:
     if not p.exists(): continue
     records=[p.read_text()] if p.suffix=='.json' else pd.read_csv(p).to_json(orient='records',lines=True,double_precision=15).splitlines()
     for row in records:
@@ -11,3 +11,6 @@ for p in [Path('results/'+s+'.csv') for s in ['summary','selective','register']]
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD','M15',str(p),row))
 db.commit()
 print(db.execute('select count(*) from evidence').fetchone())
+db.execute("UPDATE evidence SET tf=coalesce(json_extract(record,'$.tf'),'unknown') WHERE source='dual/prior.csv'")
+db.execute("UPDATE evidence SET tf='metadata',market='mixed' WHERE source='dual/inventory.csv'")
+db.commit()
