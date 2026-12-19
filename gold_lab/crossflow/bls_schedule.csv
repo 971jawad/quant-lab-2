@@ -1,0 +1,682 @@
+date,release,label,time_ET,source,sha256
+2008-01-04,jobs,Employment Situation for December 2007,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-01-15,ppi,Producer Price Index for December 2007,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-01-16,cpi,Consumer Price Index for December 2007,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-02-01,jobs,Employment Situation for January 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-02-20,cpi,Consumer Price Index for January 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-02-26,ppi,Producer Price Index for January 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-03-07,jobs,Employment Situation for February 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-03-14,cpi,Consumer Price Index for February 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-03-18,ppi,Producer Price Index for February 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-04-04,jobs,Employment Situation for March 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-04-15,ppi,Producer Price Index for March 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-04-16,cpi,Consumer Price Index for March 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-05-02,jobs,Employment Situation for April 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-05-14,cpi,Consumer Price Index for April 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-05-20,ppi,Producer Price Index for April 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-06-06,jobs,Employment Situation for May 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-06-13,cpi,Consumer Price Index for May 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-06-17,ppi,Producer Price Index for May 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-07-03,jobs,Employment Situation for June 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-07-15,ppi,Producer Price Index for June 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-07-16,cpi,Consumer Price Index for June 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-08-01,jobs,Employment Situation for July 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-08-14,cpi,Consumer Price Index for July 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-08-19,ppi,Producer Price Index for July 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-09-05,jobs,Employment Situation for August 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-09-12,ppi,Producer Price Index for August 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-09-16,cpi,Consumer Price Index for August 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-10-03,jobs,Employment Situation for September 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-10-15,ppi,Producer Price Index for September 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-10-16,cpi,Consumer Price Index for September 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-11-07,jobs,Employment Situation for October 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-11-18,ppi,Producer Price Index for October 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-11-19,cpi,Consumer Price Index for October 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-12-05,jobs,Employment Situation for November 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-12-12,ppi,Producer Price Index for November 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2008-12-16,cpi,Consumer Price Index for November 2008,08:30 AM,https://www.bls.gov/schedule/2008/home.htm,93399879711d041f940b4736956d3aaed26dd9be735d7bc92a859aa77cb2287f
+2009-01-09,jobs,Employment Situation for December 2008,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-01-15,ppi,Producer Price Index for December 2008,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-01-16,cpi,Consumer Price Index for December 2008,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-02-06,jobs,Employment Situation for January 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-02-19,ppi,Producer Price Index for January 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-02-20,cpi,Consumer Price Index for January 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-03-06,jobs,Employment Situation for February 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-03-17,ppi,Producer Price Index for February 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-03-18,cpi,Consumer Price Index for February 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-04-03,jobs,Employment Situation for March 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-04-14,ppi,Producer Price Index for March 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-04-15,cpi,Consumer Price Index for March 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-05-08,jobs,Employment Situation for April 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-05-14,ppi,Producer Price Index for April 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-05-15,cpi,Consumer Price Index for April 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-06-05,jobs,Employment Situation for May 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-06-16,ppi,Producer Price Index for May 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-06-17,cpi,Consumer Price Index for May 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-07-02,jobs,Employment Situation for June 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-07-14,ppi,Producer Price Index for June 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-07-15,cpi,Consumer Price Index for June 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-08-07,jobs,Employment Situation for July 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-08-14,cpi,Consumer Price Index for July 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-08-18,ppi,Producer Price Index for July 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-09-04,jobs,Employment Situation for August 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-09-15,ppi,Producer Price Index for August 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-09-16,cpi,Consumer Price Index for August 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-10-02,jobs,Employment Situation for September 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-10-15,cpi,Consumer Price Index for September 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-10-20,ppi,Producer Price Index for September 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-11-06,jobs,Employment Situation for October 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-11-17,ppi,Producer Price Index for October 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-11-18,cpi,Consumer Price Index for October 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-12-04,jobs,Employment Situation for November 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-12-15,ppi,Producer Price Index for November 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2009-12-16,cpi,Consumer Price Index for November 2009,08:30 AM,https://www.bls.gov/schedule/2009/home.htm,c26b69465376deeed7c132c553c52c6f2f7f925591407b5e27d07bb7234ee304
+2010-01-08,jobs,Employment Situation for December 2009,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-01-15,cpi,Consumer Price Index for December 2009,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-01-20,ppi,Producer Price Index for December 2009,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-02-05,jobs,Employment Situation for January 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-02-18,ppi,Producer Price Index for January 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-02-19,cpi,Consumer Price Index for January 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-03-05,jobs,Employment Situation for February 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-03-17,ppi,Producer Price Index for February 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-03-18,cpi,Consumer Price Index for February 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-04-02,jobs,Employment Situation for March 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-04-14,cpi,Consumer Price Index for March 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-04-22,ppi,Producer Price Index for March 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-05-07,jobs,Employment Situation for April 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-05-18,ppi,Producer Price Index for April 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-05-19,cpi,Consumer Price Index for April 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-06-04,jobs,Employment Situation for May 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-06-16,ppi,Producer Price Index for May 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-06-17,cpi,Consumer Price Index for May 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-07-02,jobs,Employment Situation for June 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-07-15,ppi,Producer Price Index for June 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-07-16,cpi,Consumer Price Index for June 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-08-06,jobs,Employment Situation for July 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-08-13,cpi,Consumer Price Index for July 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-08-17,ppi,Producer Price Index for July 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-09-03,jobs,Employment Situation for August 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-09-16,ppi,Producer Price Index for August 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-09-17,cpi,Consumer Price Index for August 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-10-08,jobs,Employment Situation for September 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-10-14,ppi,Producer Price Index for September 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-10-15,cpi,Consumer Price Index for September 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-11-05,jobs,Employment Situation for October 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-11-16,ppi,Producer Price Index for October 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-11-17,cpi,Consumer Price Index for October 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-12-03,jobs,Employment Situation for November 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-12-14,ppi,Producer Price Index for November 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2010-12-15,cpi,Consumer Price Index for November 2010,08:30 AM,https://www.bls.gov/schedule/2010/home.htm,b26a92e55a6436acd4c2e5aa90bc3ae0b9e1ed124523d986b841a859a4b1bc89
+2011-01-07,jobs,Employment Situation for December 2010,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-01-13,ppi,Producer Price Index for December 2010,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-01-14,cpi,Consumer Price Index for December 2010,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-02-04,jobs,Employment Situation for January 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-02-16,ppi,Producer Price Index for January 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-02-17,cpi,Consumer Price Index for January 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-03-04,jobs,Employment Situation for February 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-03-16,ppi,Producer Price Index for February 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-03-17,cpi,Consumer Price Index for February 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-04-01,jobs,Employment Situation for March 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-04-14,ppi,Producer Price Index for March 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-04-15,cpi,Consumer Price Index for March 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-05-06,jobs,Employment Situation for April 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-05-12,ppi,Producer Price Index for April 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-05-13,cpi,Consumer Price Index for April 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-06-03,jobs,Employment Situation for May 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-06-14,ppi,Producer Price Index for May 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-06-15,cpi,Consumer Price Index for May 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-07-08,jobs,Employment Situation for June 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-07-14,ppi,Producer Price Index for June 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-07-15,cpi,Consumer Price Index for June 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-08-05,jobs,Employment Situation for July 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-08-17,ppi,Producer Price Index for July 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-08-18,cpi,Consumer Price Index for July 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-09-02,jobs,Employment Situation for August 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-09-14,ppi,Producer Price Index for August 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-09-15,cpi,Consumer Price Index for August 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-10-07,jobs,Employment Situation for September 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-10-18,ppi,Producer Price Index for September 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-10-19,cpi,Consumer Price Index for September 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-11-04,jobs,Employment Situation for October 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-11-15,ppi,Producer Price Index for October 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-11-16,cpi,Consumer Price Index for October 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-12-02,jobs,Employment Situation for November 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-12-15,ppi,Producer Price Index for November 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2011-12-16,cpi,Consumer Price Index for November 2011,08:30 AM,https://www.bls.gov/schedule/2011/home.htm,e6c1598f6821b975f6d47679469839eb90fc3e3a392f2a8b00f5763220be290d
+2012-01-06,jobs,Employment Situation for December 2011,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-01-18,ppi,Producer Price Index for December 2011,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-01-19,cpi,Consumer Price Index for December 2011,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-02-03,jobs,Employment Situation for January 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-02-16,ppi,Producer Price Index for January 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-02-17,cpi,Consumer Price Index for January 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-03-09,jobs,Employment Situation for February 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-03-15,ppi,Producer Price Index for February 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-03-16,cpi,Consumer Price Index for February 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-04-06,jobs,Employment Situation for March 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-04-12,ppi,Producer Price Index for March 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-04-13,cpi,Consumer Price Index for March 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-05-04,jobs,Employment Situation for April 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-05-11,ppi,Producer Price Index for April 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-05-15,cpi,Consumer Price Index for April 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-06-01,jobs,Employment Situation for May 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-06-13,ppi,Producer Price Index for May 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-06-14,cpi,Consumer Price Index for May 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-07-06,jobs,Employment Situation for June 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-07-13,ppi,Producer Price Index for June 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-07-17,cpi,Consumer Price Index for June 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-08-03,jobs,Employment Situation for July 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-08-14,ppi,Producer Price Index for July 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-08-15,cpi,Consumer Price Index for July 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-09-07,jobs,Employment Situation for August 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-09-13,ppi,Producer Price Index for August 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-09-14,cpi,Consumer Price Index for August 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-10-05,jobs,Employment Situation for September 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-10-12,ppi,Producer Price Index for September 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-10-16,cpi,Consumer Price Index for September 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-11-02,jobs,Employment Situation for October 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-11-14,ppi,Producer Price Index for October 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-11-15,cpi,Consumer Price Index for October 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-12-07,jobs,Employment Situation for November 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-12-13,ppi,Producer Price Index for November 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2012-12-14,cpi,Consumer Price Index for November 2012,08:30 AM,https://www.bls.gov/schedule/2012/home.htm,a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3
+2013-01-04,jobs,Employment Situation for December 2012,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-01-15,ppi,Producer Price Index for December 2012,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-01-16,cpi,Consumer Price Index for December 2012,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-02-01,jobs,Employment Situation for January 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-02-20,ppi,Producer Price Index for January 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-02-21,cpi,Consumer Price Index for January 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-03-08,jobs,Employment Situation for February 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-03-14,ppi,Producer Price Index for February 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-03-15,cpi,Consumer Price Index for February 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-04-05,jobs,Employment Situation for March 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-04-12,ppi,Producer Price Index for March 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-04-16,cpi,Consumer Price Index for March 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-05-03,jobs,Employment Situation for April 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-05-15,ppi,Producer Price Index for April 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-05-16,cpi,Consumer Price Index for April 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-06-07,jobs,Employment Situation for May 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-06-14,ppi,Producer Price Index for May 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-06-18,cpi,Consumer Price Index for May 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-07-05,jobs,Employment Situation for June 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-07-12,ppi,Producer Price Index for June 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-07-16,cpi,Consumer Price Index for June 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-08-02,jobs,Employment Situation for July 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-08-14,ppi,Producer Price Index for July 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-08-15,cpi,Consumer Price Index for July 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-09-06,jobs,Employment Situation for August 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-09-13,ppi,Producer Price Index for August 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-09-17,cpi,Consumer Price Index for August 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-10-22,jobs,Employment Situation for September 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-10-29,ppi,Producer Price Index for September 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-10-30,cpi,Consumer Price Index for September 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-11-08,jobs,Employment Situation for October 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-11-20,cpi,Consumer Price Index for October 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-11-21,ppi,Producer Price Index for October 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-12-06,jobs,Employment Situation for November 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-12-13,ppi,Producer Price Index for November 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2013-12-17,cpi,Consumer Price Index for November 2013,08:30 AM,https://www.bls.gov/schedule/2013/home.htm,4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3
+2014-01-10,jobs,Employment Situation for December 2013,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-01-15,ppi,Producer Price Index for December 2013,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-01-16,cpi,Consumer Price Index for December 2013,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-02-07,jobs,Employment Situation for January 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-02-19,ppi,Producer Price Index for January 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-02-20,cpi,Consumer Price Index for January 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-03-07,jobs,Employment Situation for February 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-03-14,ppi,Producer Price Index for February 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-03-18,cpi,Consumer Price Index for February 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-04-04,jobs,Employment Situation for March 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-04-11,ppi,Producer Price Index for March 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-04-15,cpi,Consumer Price Index for March 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-05-02,jobs,Employment Situation for April 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-05-14,ppi,Producer Price Index for April 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-05-15,cpi,Consumer Price Index for April 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-06-06,jobs,Employment Situation for May 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-06-13,ppi,Producer Price Index for May 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-06-17,cpi,Consumer Price Index for May 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-07-03,jobs,Employment Situation for June 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-07-16,ppi,Producer Price Index for June 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-07-22,cpi,Consumer Price Index for June 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-08-01,jobs,Employment Situation for July 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-08-15,ppi,Producer Price Index for July 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-08-19,cpi,Consumer Price Index for July 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-09-05,jobs,Employment Situation for August 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-09-16,ppi,Producer Price Index for August 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-09-17,cpi,Consumer Price Index for August 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-10-03,jobs,Employment Situation for September 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-10-15,ppi,Producer Price Index for September 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-10-22,cpi,Consumer Price Index for September 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-11-07,jobs,Employment Situation for October 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-11-18,ppi,Producer Price Index for October 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-11-20,cpi,Consumer Price Index for October 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-12-05,jobs,Employment Situation for November 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-12-12,ppi,Producer Price Index for November 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2014-12-17,cpi,Consumer Price Index for November 2014,08:30 AM,https://www.bls.gov/schedule/2014/home.htm,698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c
+2015-01-09,jobs,Employment Situation for December 2014,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-01-15,ppi,Producer Price Index for December 2014,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-01-16,cpi,Consumer Price Index for December 2014,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-02-06,jobs,Employment Situation for January 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-02-18,ppi,Producer Price Index for January 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-02-26,cpi,Consumer Price Index for January 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-03-06,jobs,Employment Situation for February 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-03-13,ppi,Producer Price Index for February 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-03-24,cpi,Consumer Price Index for February 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-04-03,jobs,Employment Situation for March 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-04-14,ppi,Producer Price Index for March 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-04-17,cpi,Consumer Price Index for March 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-05-08,jobs,Employment Situation for April 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-05-14,ppi,Producer Price Index for April 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-05-22,cpi,Consumer Price Index for April 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-06-05,jobs,Employment Situation for May 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-06-12,ppi,Producer Price Index for May 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-06-18,cpi,Consumer Price Index for May 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-07-02,jobs,Employment Situation for June 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-07-15,ppi,Producer Price Index for June 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-07-17,cpi,Consumer Price Index for June 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-08-07,jobs,Employment Situation for July 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-08-14,ppi,Producer Price Index for July 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-08-19,cpi,Consumer Price Index for July 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-09-04,jobs,Employment Situation for August 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-09-11,ppi,Producer Price Index for August 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-09-16,cpi,Consumer Price Index for August 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-10-02,jobs,Employment Situation for September 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-10-14,ppi,Producer Price Index for September 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-10-15,cpi,Consumer Price Index for September 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-11-06,jobs,Employment Situation for October 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-11-13,ppi,Producer Price Index for October 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-11-17,cpi,Consumer Price Index for October 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-12-04,jobs,Employment Situation for November 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-12-11,ppi,Producer Price Index for November 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2015-12-15,cpi,Consumer Price Index for November 2015,08:30 AM,https://www.bls.gov/schedule/2015/home.htm,33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074
+2016-01-08,jobs,Employment Situation for December 2015,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-01-15,ppi,Producer Price Index for December 2015,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-01-20,cpi,Consumer Price Index for December 2015,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-02-05,jobs,Employment Situation for January 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-02-17,ppi,Producer Price Index for January 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-02-19,cpi,Consumer Price Index for January 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-03-04,jobs,Employment Situation for February 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-03-15,ppi,Producer Price Index for February 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-03-16,cpi,Consumer Price Index for February 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-04-01,jobs,Employment Situation for March 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-04-13,ppi,Producer Price Index for March 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-04-14,cpi,Consumer Price Index for March 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-05-06,jobs,Employment Situation for April 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-05-13,ppi,Producer Price Index for April 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-05-17,cpi,Consumer Price Index for April 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-06-03,jobs,Employment Situation for May 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-06-15,ppi,Producer Price Index for May 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-06-16,cpi,Consumer Price Index for May 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-07-08,jobs,Employment Situation for June 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-07-14,ppi,Producer Price Index for June 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-07-15,cpi,Consumer Price Index for June 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-08-05,jobs,Employment Situation for July 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-08-12,ppi,Producer Price Index for July 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-08-16,cpi,Consumer Price Index for July 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-09-02,jobs,Employment Situation for August 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-09-15,ppi,Producer Price Index for August 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-09-16,cpi,Consumer Price Index for August 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-10-07,jobs,Employment Situation for September 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-10-14,ppi,Producer Price Index for September 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-10-18,cpi,Consumer Price Index for September 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-11-04,jobs,Employment Situation for October 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-11-16,ppi,Producer Price Index for October 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-11-17,cpi,Consumer Price Index for October 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-12-02,jobs,Employment Situation for November 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-12-14,ppi,Producer Price Index for November 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2016-12-15,cpi,Consumer Price Index for November 2016,08:30 AM,https://www.bls.gov/schedule/2016/home.htm,d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c
+2017-01-06,jobs,Employment Situation for December 2016,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-01-13,ppi,Producer Price Index for December 2016,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-01-18,cpi,Consumer Price Index for December 2016,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-02-03,jobs,Employment Situation for January 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-02-14,ppi,Producer Price Index for January 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-02-15,cpi,Consumer Price Index for January 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-03-10,jobs,Employment Situation for February 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-03-14,ppi,Producer Price Index for February 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-03-15,cpi,Consumer Price Index for February 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-04-07,jobs,Employment Situation for March 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-04-13,ppi,Producer Price Index for March 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-04-14,cpi,Consumer Price Index for March 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-05-05,jobs,Employment Situation for April 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-05-11,ppi,Producer Price Index for April 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-05-12,cpi,Consumer Price Index for April 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-06-02,jobs,Employment Situation for May 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-06-13,ppi,Producer Price Index for May 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-06-14,cpi,Consumer Price Index for May 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-07-07,jobs,Employment Situation for June 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-07-13,ppi,Producer Price Index for June 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-07-14,cpi,Consumer Price Index for June 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-08-04,jobs,Employment Situation for July 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-08-10,ppi,Producer Price Index for July 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-08-11,cpi,Consumer Price Index for July 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-09-01,jobs,Employment Situation for August 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-09-13,ppi,Producer Price Index for August 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-09-14,cpi,Consumer Price Index for August 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-10-06,jobs,Employment Situation for September 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-10-12,ppi,Producer Price Index for September 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-10-13,cpi,Consumer Price Index for September 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-11-03,jobs,Employment Situation for October 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-11-14,ppi,Producer Price Index for October 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-11-15,cpi,Consumer Price Index for October 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-12-08,jobs,Employment Situation for November 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-12-12,ppi,Producer Price Index for November 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2017-12-13,cpi,Consumer Price Index for November 2017,08:30 AM,https://www.bls.gov/schedule/2017/home.htm,ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9
+2018-01-05,jobs,Employment Situation for December 2017,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-01-11,ppi,Producer Price Index for December 2017,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-01-12,cpi,Consumer Price Index for December 2017,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-02-02,jobs,Employment Situation for January 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-02-14,cpi,Consumer Price Index for January 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-02-15,ppi,Producer Price Index for January 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-03-09,jobs,Employment Situation for February 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-03-13,cpi,Consumer Price Index for February 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-03-14,ppi,Producer Price Index for February 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-04-06,jobs,Employment Situation for March 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-04-10,ppi,Producer Price Index for March 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-04-11,cpi,Consumer Price Index for March 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-05-04,jobs,Employment Situation for April 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-05-09,ppi,Producer Price Index for April 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-05-10,cpi,Consumer Price Index for April 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-06-01,jobs,Employment Situation for May 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-06-12,cpi,Consumer Price Index for May 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-06-13,ppi,Producer Price Index for May 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-07-06,jobs,Employment Situation for June 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-07-11,ppi,Producer Price Index for June 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-07-12,cpi,Consumer Price Index for June 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-08-03,jobs,Employment Situation for July 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-08-09,ppi,Producer Price Index for July 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-08-10,cpi,Consumer Price Index for July 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-09-07,jobs,Employment Situation for August 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-09-12,ppi,Producer Price Index for August 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-09-13,cpi,Consumer Price Index for August 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-10-05,jobs,Employment Situation for September 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-10-10,ppi,Producer Price Index for September 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-10-11,cpi,Consumer Price Index for September 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-11-02,jobs,Employment Situation for October 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-11-09,ppi,Producer Price Index for October 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-11-14,cpi,Consumer Price Index for October 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-12-07,jobs,Employment Situation for November 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-12-11,ppi,Producer Price Index for November 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2018-12-12,cpi,Consumer Price Index for November 2018,08:30 AM,https://www.bls.gov/schedule/2018/home.htm,81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743
+2019-01-04,jobs,Employment Situation for December 2018,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-01-11,cpi,Consumer Price Index for December 2018,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-01-15,ppi,Producer Price Index for December 2018,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-02-01,jobs,Employment Situation for January 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-02-13,cpi,Consumer Price Index for January 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-02-14,ppi,Producer Price Index for January 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-03-08,jobs,Employment Situation for February 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-03-12,cpi,Consumer Price Index for February 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-03-13,ppi,Producer Price Index for February 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-04-05,jobs,Employment Situation for March 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-04-10,cpi,Consumer Price Index for March 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-04-11,ppi,Producer Price Index for March 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-05-03,jobs,Employment Situation for April 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-05-09,ppi,Producer Price Index for April 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-05-10,cpi,Consumer Price Index for April 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-06-07,jobs,Employment Situation for May 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-06-11,ppi,Producer Price Index for May 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-06-12,cpi,Consumer Price Index for May 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-07-05,jobs,Employment Situation for June 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-07-11,cpi,Consumer Price Index for June 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-07-12,ppi,Producer Price Index for June 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-08-02,jobs,Employment Situation for July 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-08-09,ppi,Producer Price Index for July 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-08-13,cpi,Consumer Price Index for July 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-09-06,jobs,Employment Situation for August 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-09-11,ppi,Producer Price Index for August 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-09-12,cpi,Consumer Price Index for August 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-10-04,jobs,Employment Situation for September 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-10-08,ppi,Producer Price Index for September 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-10-10,cpi,Consumer Price Index for September 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-11-01,jobs,Employment Situation for October 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-11-13,cpi,Consumer Price Index for October 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-11-14,ppi,Producer Price Index for October 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-12-06,jobs,Employment Situation for November 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-12-11,cpi,Consumer Price Index for November 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2019-12-12,ppi,Producer Price Index for November 2019,08:30 AM,https://www.bls.gov/schedule/2019/home.htm,777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0
+2020-01-10,jobs,Employment Situation for December 2019,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-01-14,cpi,Consumer Price Index for December 2019,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-01-15,ppi,Producer Price Index for December 2019,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-02-07,jobs,Employment Situation for January 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-02-13,cpi,Consumer Price Index for January 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-02-19,ppi,Producer Price Index for January 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-03-06,jobs,Employment Situation for February 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-03-11,cpi,Consumer Price Index for February 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-03-12,ppi,Producer Price Index for February 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-04-03,jobs,Employment Situation for March 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-04-09,ppi,Producer Price Index for March 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-04-10,cpi,Consumer Price Index for March 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-05-08,jobs,Employment Situation for April 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-05-12,cpi,Consumer Price Index for April 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-05-13,ppi,Producer Price Index for April 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-06-05,jobs,Employment Situation for May 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-06-10,cpi,Consumer Price Index for May 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-06-11,ppi,Producer Price Index for May 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-07-02,jobs,Employment Situation for June 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-07-10,ppi,Producer Price Index for June 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-07-14,cpi,Consumer Price Index for June 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-08-07,jobs,Employment Situation for July 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-08-11,ppi,Producer Price Index for July 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-08-12,cpi,Consumer Price Index for July 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-09-04,jobs,Employment Situation for August 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-09-10,ppi,Producer Price Index for August 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-09-11,cpi,Consumer Price Index for August 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-10-02,jobs,Employment Situation for September 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-10-13,cpi,Consumer Price Index for September 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-10-14,ppi,Producer Price Index for September 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-11-06,jobs,Employment Situation for October 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-11-12,cpi,Consumer Price Index for October 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-11-13,ppi,Producer Price Index for October 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-12-04,jobs,Employment Situation for November 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-12-10,cpi,Consumer Price Index for November 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2020-12-11,ppi,Producer Price Index for November 2020,08:30 AM,https://www.bls.gov/schedule/2020/home.htm,4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00
+2021-01-08,jobs,Employment Situation for December 2020,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-01-13,cpi,Consumer Price Index for December 2020,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-01-15,ppi,Producer Price Index for December 2020,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-02-05,jobs,Employment Situation for January 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-02-10,cpi,Consumer Price Index for January 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-02-17,ppi,Producer Price Index for January 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-03-05,jobs,Employment Situation for February 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-03-10,cpi,Consumer Price Index for February 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-03-12,ppi,Producer Price Index for February 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-04-02,jobs,Employment Situation for March 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-04-09,ppi,Producer Price Index for March 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-04-13,cpi,Consumer Price Index for March 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-05-07,jobs,Employment Situation for April 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-05-12,cpi,Consumer Price Index for April 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-05-13,ppi,Producer Price Index for April 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-06-04,jobs,Employment Situation for May 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-06-10,cpi,Consumer Price Index for May 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-06-15,ppi,Producer Price Index for May 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-07-02,jobs,Employment Situation for June 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-07-13,cpi,Consumer Price Index for June 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-07-14,ppi,Producer Price Index for June 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-08-06,jobs,Employment Situation for July 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-08-11,cpi,Consumer Price Index for July 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-08-12,ppi,Producer Price Index for July 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-09-03,jobs,Employment Situation for August 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-09-10,ppi,Producer Price Index for August 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-09-14,cpi,Consumer Price Index for August 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-10-08,jobs,Employment Situation for September 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-10-13,cpi,Consumer Price Index for September 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-10-14,ppi,Producer Price Index for September 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-11-05,jobs,Employment Situation for October 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-11-09,ppi,Producer Price Index for October 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-11-10,cpi,Consumer Price Index for October 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-12-03,jobs,Employment Situation for November 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-12-10,cpi,Consumer Price Index for November 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2021-12-14,ppi,Producer Price Index for November 2021,08:30 AM,https://www.bls.gov/schedule/2021/home.htm,bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e
+2022-01-07,jobs,Employment Situation for December 2021,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-01-12,cpi,Consumer Price Index for December 2021,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-01-13,ppi,Producer Price Index for December 2021,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-02-04,jobs,Employment Situation for January 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-02-10,cpi,Consumer Price Index for January 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-02-15,ppi,Producer Price Index for January 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-03-04,jobs,Employment Situation for February 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-03-10,cpi,Consumer Price Index for February 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-03-15,ppi,Producer Price Index for February 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-04-01,jobs,Employment Situation for March 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-04-12,cpi,Consumer Price Index for March 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-04-13,ppi,Producer Price Index for March 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-05-06,jobs,Employment Situation for April 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-05-11,cpi,Consumer Price Index for April 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-05-12,ppi,Producer Price Index for April 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-06-03,jobs,Employment Situation for May 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-06-10,cpi,Consumer Price Index for May 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-06-14,ppi,Producer Price Index for May 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-07-08,jobs,Employment Situation for June 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-07-13,cpi,Consumer Price Index for June 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-07-14,ppi,Producer Price Index for June 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-08-05,jobs,Employment Situation for July 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-08-10,cpi,Consumer Price Index for July 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-08-11,ppi,Producer Price Index for July 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-09-02,jobs,Employment Situation for August 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-09-13,cpi,Consumer Price Index for August 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-09-14,ppi,Producer Price Index for August 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-10-07,jobs,Employment Situation for September 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-10-12,ppi,Producer Price Index for September 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-10-13,cpi,Consumer Price Index for September 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-11-04,jobs,Employment Situation for October 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-11-10,cpi,Consumer Price Index for October 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-11-15,ppi,Producer Price Index for October 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-12-02,jobs,Employment Situation for November 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-12-09,ppi,Producer Price Index for November 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2022-12-13,cpi,Consumer Price Index for November 2022,08:30 AM,https://www.bls.gov/schedule/2022/home.htm,b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb
+2023-01-06,jobs,Employment Situation for December 2022,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-01-12,cpi,Consumer Price Index for December 2022,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-01-18,ppi,Producer Price Index for December 2022,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-02-03,jobs,Employment Situation for January 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-02-14,cpi,Consumer Price Index for January 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-02-16,ppi,Producer Price Index for January 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-03-10,jobs,Employment Situation for February 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-03-14,cpi,Consumer Price Index for February 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-03-15,ppi,Producer Price Index for February 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-04-07,jobs,Employment Situation for March 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-04-12,cpi,Consumer Price Index for March 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-04-13,ppi,Producer Price Index for March 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-05-05,jobs,Employment Situation for April 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-05-10,cpi,Consumer Price Index for April 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-05-11,ppi,Producer Price Index for April 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-06-02,jobs,Employment Situation for May 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-06-13,cpi,Consumer Price Index for May 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-06-14,ppi,Producer Price Index for May 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-07-07,jobs,Employment Situation for June 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-07-12,cpi,Consumer Price Index for June 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-07-13,ppi,Producer Price Index for June 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-08-04,jobs,Employment Situation for July 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-08-10,cpi,Consumer Price Index for July 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-08-11,ppi,Producer Price Index for July 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-09-01,jobs,Employment Situation for August 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-09-13,cpi,Consumer Price Index for August 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-09-14,ppi,Producer Price Index for August 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-10-06,jobs,Employment Situation for September 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-10-11,ppi,Producer Price Index for September 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-10-12,cpi,Consumer Price Index for September 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-11-03,jobs,Employment Situation for October 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-11-14,cpi,Consumer Price Index for October 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-11-15,ppi,Producer Price Index for October 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-12-08,jobs,Employment Situation for November 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-12-12,cpi,Consumer Price Index for November 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2023-12-13,ppi,Producer Price Index for November 2023,08:30 AM,https://www.bls.gov/schedule/2023/home.htm,2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa
+2024-01-05,jobs,Employment Situation for December 2023,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-01-11,cpi,Consumer Price Index for December 2023,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-01-12,ppi,Producer Price Index for December 2023,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-02-02,jobs,Employment Situation for January 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-02-13,cpi,Consumer Price Index for January 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-02-16,ppi,Producer Price Index for January 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-03-08,jobs,Employment Situation for February 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-03-12,cpi,Consumer Price Index for February 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-03-14,ppi,Producer Price Index for February 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-04-05,jobs,Employment Situation for March 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-04-10,cpi,Consumer Price Index for March 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-04-11,ppi,Producer Price Index for March 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-05-03,jobs,Employment Situation for April 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-05-14,ppi,Producer Price Index for April 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-05-15,cpi,Consumer Price Index for April 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-06-07,jobs,Employment Situation for May 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-06-12,cpi,Consumer Price Index for May 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-06-13,ppi,Producer Price Index for May 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-07-05,jobs,Employment Situation for June 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-07-11,cpi,Consumer Price Index for June 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-07-12,ppi,Producer Price Index for June 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-08-02,jobs,Employment Situation for July 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-08-13,ppi,Producer Price Index for July 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-08-14,cpi,Consumer Price Index for July 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-09-06,jobs,Employment Situation for August 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-09-11,cpi,Consumer Price Index for August 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-09-12,ppi,Producer Price Index for August 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-10-04,jobs,Employment Situation for September 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-10-10,cpi,Consumer Price Index for September 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-10-11,ppi,Producer Price Index for September 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-11-01,jobs,Employment Situation for October 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-11-13,cpi,Consumer Price Index for October 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-11-14,ppi,Producer Price Index for October 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-12-06,jobs,Employment Situation for November 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-12-11,cpi,Consumer Price Index for November 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2024-12-12,ppi,Producer Price Index for November 2024,08:30 AM,https://www.bls.gov/schedule/2024/home.htm,12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869
+2025-01-10,jobs,Employment Situation for December 2024,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-01-14,ppi,Producer Price Index for December 2024,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-01-15,cpi,Consumer Price Index for December 2024,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-02-07,jobs,Employment Situation for January 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-02-12,cpi,Consumer Price Index for January 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-02-13,ppi,Producer Price Index for January 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-03-07,jobs,Employment Situation for February 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-03-12,cpi,Consumer Price Index for February 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-03-13,ppi,Producer Price Index for February 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-04-04,jobs,Employment Situation for March 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-04-10,cpi,Consumer Price Index for March 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-04-11,ppi,Producer Price Index for March 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-05-02,jobs,Employment Situation for April 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-05-13,cpi,Consumer Price Index for April 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-05-15,ppi,Producer Price Index for April 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-06-06,jobs,Employment Situation for May 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-06-11,cpi,Consumer Price Index for May 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-06-12,ppi,Producer Price Index for May 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-07-03,jobs,Employment Situation for June 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-07-15,cpi,Consumer Price Index for June 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-07-16,ppi,Producer Price Index for June 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-08-01,jobs,Employment Situation for July 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-08-12,cpi,Consumer Price Index for July 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-08-14,ppi,Producer Price Index for July 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-09-05,jobs,Employment Situation for August 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-09-10,ppi,Producer Price Index for August 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-09-11,cpi,Consumer Price Index for August 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-10-24,cpi,Consumer Price Index for September 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-11-20,jobs,Employment Situation for September 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-11-25,ppi,Producer Price Index for September 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-12-16,jobs,Employment Situation for November 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2025-12-18,cpi,Consumer Price Index for November 2025,08:30 AM,https://www.bls.gov/schedule/2025/home.htm,06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1
+2026-01-09,jobs,Employment Situation for December 2025,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-01-13,cpi,Consumer Price Index for December 2025,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-01-14,ppi,Producer Price Index for November 2025,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-01-30,ppi,Producer Price Index for December 2025,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-02-11,jobs,Employment Situation for January 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-02-13,cpi,Consumer Price Index for January 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-02-27,ppi,Producer Price Index for January 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-03-06,jobs,Employment Situation for February 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-03-11,cpi,Consumer Price Index for February 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-03-18,ppi,Producer Price Index for February 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-04-03,jobs,Employment Situation for March 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-04-10,cpi,Consumer Price Index for March 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-04-14,ppi,Producer Price Index for March 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-05-08,jobs,Employment Situation for April 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-05-12,cpi,Consumer Price Index for April 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-05-13,ppi,Producer Price Index for April 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-06-05,jobs,Employment Situation for May 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-06-10,cpi,Consumer Price Index for May 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-06-11,ppi,Producer Price Index for May 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-07-02,jobs,Employment Situation for June 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-07-14,cpi,Consumer Price Index for June 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-07-15,ppi,Producer Price Index for June 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-08-07,jobs,Employment Situation for July 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-08-12,cpi,Consumer Price Index for July 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-08-13,ppi,Producer Price Index for July 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-09-04,jobs,Employment Situation for August 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-09-10,ppi,Producer Price Index for August 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-09-11,cpi,Consumer Price Index for August 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-10-02,jobs,Employment Situation for September 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-10-14,cpi,Consumer Price Index for September 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-10-15,ppi,Producer Price Index for September 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-11-06,jobs,Employment Situation for October 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-11-10,cpi,Consumer Price Index for October 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-11-13,ppi,Producer Price Index for October 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-12-04,jobs,Employment Situation for November 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-12-10,cpi,Consumer Price Index for November 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
+2026-12-15,ppi,Producer Price Index for November 2026,08:30 AM,https://www.bls.gov/schedule/2026/home.htm,1e1c700ec73ff073c990663942763dc8a3fd220eaf8f62f33a5d1ac00ccdf26c
