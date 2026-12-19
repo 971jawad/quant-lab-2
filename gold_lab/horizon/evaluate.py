@@ -53,6 +53,11 @@ def bootstrap(w, wts, family):
             w[f"local_120_minus_match_{short}"] = w.local_120-w[f"window_match_{short}"]
     if family in ("reference","grid"):
         w["120_minus_90_at_0845"] = w.v5_120-w.v5
+    if family == "timing":
+        w["yearly_minus_90"] = w.yearly-w.hold_90
+        w["240_minus_90"] = w.hold_240-w.hold_90
+    if family == "segments":
+        w["other_windows"] = w.all_windows-w.adaptive
     boot = wts@w.to_numpy()
     mean = w.mean().to_numpy()
     se = boot.std(axis=0).clip(1e-10)
@@ -72,13 +77,18 @@ def score(family, a, plans, periods):
         active = count.resample("W-FRI").sum().gt(0)
         wk_weights = weights(len(active))
         slots = [k for k in plans if k.startswith("slot_")]
-        for name in ["adaptive","v5_adaptive","approved","v5","v7","v5_120","local_120"]:
+        save = ["adaptive","v5_adaptive","approved","v5","v7","v5_120","local_120"]
+        if family=="timing":
+            save = list(subset)
+        elif family=="segments":
+            save += ["all_windows"]+[f"from_{m}" for m in range(0,240,30) if m!=90]
+        for name in save:
             if name not in subset:
                 continue
             t = subset[name].copy()
             t["period"],t["family"],t["policy"] = period,family,name
             ledger.append(t)
-            for h in H:
+            for h in sorted(set(H) | set(t.hold_min.unique())):
                 z = t[t.hold_min==h]
                 durations.append([family,period,name,h,len(z),z.net2.sum(),z.net2.mean()])
         for fee in FEES:

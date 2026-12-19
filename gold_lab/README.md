@@ -2,6 +2,8 @@
 
 This is a research simulator. It cannot submit orders or modify the DIV6, DIV8 or DIV9 accounts. The separate Pages repair is in commit 75b1080.
 
+[V8 gold research](horizon/README.md) covers attainable movement, timed exits, multiple windows and the weekly profit goal. The [offline report](horizon/weekly.html) includes weekly cash flows and cost comparisons.
+
 ## Reproduction
 
 Use Python 3.12, pandas, numpy and pyarrow. From gold_lab run

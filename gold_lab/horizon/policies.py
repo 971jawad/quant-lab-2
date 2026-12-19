@@ -108,7 +108,7 @@ def execute(a, req):
     t["entry"] = a.loc[t.index,"entry"]
     t["exitUTC"] = t.entryUTC
     t["exit"] = t.entry
-    for h in H:
+    for h in t.hold_min.unique():
         ids = t.index[t.hold_min == h]
         t.loc[ids,"exitUTC"] = a.loc[ids,f"x{h}"]
         t.loc[ids,"exit"] = a.loc[ids,f"px{h}"]

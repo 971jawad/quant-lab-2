@@ -18,27 +18,28 @@ PARAMS = dict(max_iter=45, learning_rate=.05, max_leaf_nodes=5, min_samples_leaf
               l2_regularization=2., early_stopping=False, random_state=810)
 
 
-def label(events, gold):
+def label(events, gold, horizons=H):
     """An unavailable entry cannot fill. An interruption liquidates at first observed open."""
     events = events.sort_values("entryUTC").reset_index(drop=True)
     clock = gold.index.as_unit("ns").asi8
     start = pd.DatetimeIndex(events.entryUTC).as_unit("ns").asi8
-    grid = start[:, None] + MINUTE * np.arange(H[-1]+1)
+    grid = start[:, None] + MINUTE * np.arange(horizons[-1]+1)
     loc = clock.searchsorted(grid)
     assert (loc < len(clock)).all()
     missing = clock[loc] != grid
-    first = np.where(missing.any(axis=1), missing.argmax(axis=1), H[-1])
+    first = np.where(missing.any(axis=1), missing.argmax(axis=1), horizons[-1])
     idx = np.flatnonzero(first > 0)
     a = events.iloc[idx].copy()
     a["entry"] = gold.values[loc[idx, 0]]
     a["first_gap"] = np.where(missing[idx].any(axis=1), first[idx], -1)
-    for h in H:
+    for h in horizons:
         j = loc[idx, np.minimum(first[idx], h)]
         a[f"x{h}"] = gold.index[j]
         a[f"px{h}"] = gold.values[j]
         a[f"r{h}"] = 10000 * (a[f"px{h}"] / a.entry - 1)
     assert a.entryUTC.is_monotonic_increasing and a.entryUTC.is_unique
-    assert (a.x120 >= a.x60).all()
+    if 120 in horizons and 60 in horizons:
+        assert (a.x120 >= a.x60).all()
     return a.reset_index(drop=True)
 
 

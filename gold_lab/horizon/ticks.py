@@ -4,6 +4,7 @@ from forecast import pd, np, ROOT, NY, Path
 from policies import clocks, breaks, reserve
 from grid import rules
 from extensions import ranks
+from timing import segments, requests as segment_requests, timed
 from evaluate import summary
 
 
@@ -20,6 +21,10 @@ def tape(root):
         decisions = method(pd.read_parquet(ROOT/f"{file}.parquet"))
         for key in keys:
             subset = decisions[key]
+            groups.append(subset[subset.date.isin(dates)].assign(family=family,policy=key))
+    full = pd.read_parquet(ROOT/"grid.parquet")
+    for family, chosen in [("timing",timed(pd.read_parquet(ROOT/"timing.parquet"))),("segments",segment_requests(segments(full)))]:
+        for key, subset in chosen.items():
             groups.append(subset[subset.date.isin(dates)].assign(family=family,policy=key))
     requests = pd.concat(groups,ignore_index=True)
     results = []
