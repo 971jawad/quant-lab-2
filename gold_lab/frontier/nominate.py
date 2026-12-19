@@ -15,6 +15,7 @@ def choose(t):
     a['paired_ex3']=score
     a['eligible']=a.index.isin(eligible)
     a['passes']=(a.eligible&(score>0)&(a.positive>=a.loc[BASE,'positive'])&(a.dd<=a.at[BASE,'dd']+.02))
+    a['secondary']=a.index.str.match(r'^split_(full|half)_(full|half)$')&(score>0)&(a.positive>=a.loc[BASE,'positive'])&(a.dd<=a.at[BASE,'dd']+.02)
     pick=a[a.passes].sort_values('paired_ex3',ascending=False,kind='stable')
     winner=pick.index[0] if len(pick) else BASE
     return winner,a.reset_index()
@@ -25,7 +26,8 @@ if __name__=='__main__':
     assert t.exitUTC.max()<pd.Timestamp('2026-01-01',tz='UTC')
     winner,r=choose(t)
     r.to_csv(ROOT/'review.csv',index=False)
-    lock=dict(through=REVIEW[1],choice=winner,passed=int(r.passes.sum()),latest_exit=str(t.exitUTC.max()))
+    extra=r[r.secondary].sort_values('paired_ex3',ascending=False,kind='stable')
+    lock=dict(followup=extra.iloc[0].policy if len(extra) else BASE,through=REVIEW[1],choice=winner,passed=int(r.passes.sum()),latest_exit=str(t.exitUTC.max()))
     (ROOT/'nomination.json').write_text(json.dumps(lock,indent=2)+'\n')
     print(lock)
     print(r[r.eligible|r.policy.eq(BASE)].nlargest(9,'paired_ex3')[['policy','mean','double_cost','paired_ex3','dd','positive','passes']].round(3).to_string(index=False))

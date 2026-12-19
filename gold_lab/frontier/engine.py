@@ -100,6 +100,7 @@ def orders(x):
         asia=np.where((~core)&(a*b>0)&(abs(correction)>8),np.sign(correction),0.)
         candidates['asia_'+tag]=asia
         candidates['add_'+tag]=v12+asia
+        selectable.append('add_'+tag)
         if j:
             candidates['tilt_'+tag]=new
             candidates['filter_'+tag]=new*(revised>4)
@@ -129,6 +130,11 @@ def orders(x):
             if key in ['premium','confirmed','reverse']:
                 candidates['plus_'+policy]=v12+d*mask
                 selectable.append('plus_'+policy)
+    for ny_part,asian_part in product([.5,1.],[.5,1.]):
+        key='split_'+('full' if ny_part==1 else 'half')+'_'+('full' if asian_part==1 else 'half')
+        candidates[key]=v12+ny_part*(candidates['tilt_options']-v12)+asian_part*candidates['asia_all']
+    candidates['split_am']=candidates['tilt_options']+candidates['asia_am']
+    candidates['split_pm']=candidates['tilt_options']+candidates['asia_pm']
     assert all(np.isfinite(v).all() and abs(v).max()<=2 for v in candidates.values())
     return pd.DataFrame(candidates),selectable
 
