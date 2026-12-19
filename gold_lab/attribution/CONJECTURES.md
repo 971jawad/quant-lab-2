@@ -1,0 +1,19 @@
+# Tests added after inspecting the V11 grid
+
+The 08:45 opportunity ceiling motivated these tests. They are exploratory. The windows and rejection criteria below are specified before measuring these new returns. This is my application to gold of the general claim, critique and reproduction process in [Anthropic's Claude Conjectures](https://www.anthropic.com/conjectures). Claude did not run the study or supply these hypotheses.
+
+## Claim A | Frequency and attainable movement impose a limit
+
+On the 966 observed expansion dates, even perfect hindsight about whether to skip, direction and which of the 16 tested exit configurations to take cannot average $100 a week on fixed $10,000 exposure. Recompute the upper bound independently by optimizing over simulated fills and then by a second implementation from the candles. Disprove it if either calculation reaches $100 or they disagree. This is a diagnostic, never a signal. Extension to other entry times, rules, leverage or future prices is invalid.
+
+## Claim B | A London gold impulse should persist only on cross-metal confirmation
+
+The LBMA gold benchmark has scheduled starts at 10:30 and 15:00 London time. The electronic auction launched on [20 March 2015](https://www.lbma.org.uk/articles/the-new-lbma-gold-price-successfully-launched-on-20th-march-2015). Use these [local clock anchors](https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices), without inferring an actual auction, its end, imbalance, holidays or participation from OHLC. The hypothesis is that shared shocks last longer, while temporary gold-specific moves reverse. Demand positive combined returns after double costs, positive after eliminating the largest three positive weeks, and superiority to adjacent clocks one hour earlier and later. Test both component legs, direction reversal, ungated controls and paired differences. Break out pre-electronic dates. Reject clock specificity if it fails the displaced controls.
+
+## Claim C | More clock windows can convert that distinction into scalable opportunity
+
+Predefine six non-overlapping windows in local time. Tokyo 09:00, London 08:00 and 10:30, New York 08:30, London 15:00, New York 13:30. Observe the first five completed one-minute candles, wait a minute, trade at the next open. Hold 350, 140, 110, 50, 140, 140 minutes respectively. Tokyo uses that local business date and may begin the previous evening in New York. No concurrent exposure. Exit at the next observed open on a missing minute. Skip incomplete signals, never filter by exit success. No scale-up. Include both directions and calendar weeks without trades.
+
+Use the upper quartile of absolute five-minute gold moves over the previous 60 calendar weekdays at the same clock, requiring 30 valid observations. Follow qualifying moves if silver agrees in sign, reverse if it disagrees, skip zero moves. Test sign, threshold and confirmation independently, their combination, the exact opposite, constant long, constant short and a fixed session direction of long Tokyo, short through London afternoon and long late New York. Include the six combined-rule windows individually. On the same observations, score a one-minute additional routing delay. Replay observed bid/ask with one second lag and extra 1 bp per side where the previously aligned quote sample allows. Require positive double-cost returns, positive ex-best-three, corrected evidence and $100 average separately. Time-shift, era and latency checks can reject a lead. Examine weekly median and hit rates before any practical claim.
+
+Use four-week paired resampling with centered maximum statistics within this separate family, including both signs and clock differences. No new independent holdout is available. Log all results even if they fail. Fixed notional for direct comparisons. A perfect direction choice across all six timed windows is another unattainable upper bound.
