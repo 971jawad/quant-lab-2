@@ -125798,10 +125798,15 @@
       "at": "2026-12-19T10:15:21.444Z",
       "status": "ERROR",
       "message": "TypeError: fetch failed"
+    },
+    {
+      "at": "2026-12-19T10:16:06.466Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1797631200000,
-  "status": "ERROR",
-  "updated": "2026-12-19T10:15:21.444Z",
+  "status": "STALE_QUOTE",
+  "updated": "2026-12-19T10:16:06.466Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
