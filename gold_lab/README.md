@@ -2,6 +2,8 @@
 
 This is a research simulator. It cannot submit orders or modify the DIV6, DIV8 or DIV9 accounts. The separate Pages repair is in commit 75b1080.
 
+[V11 gold research](attribution/README.md) tests whether earlier winners add up under one shared account limit. [Interactive report](attribution/report.html)
+
 [V10 gold research](crossflow/README.md) covers cross-market signals, official BLS release dates, quote bursts, and limit orders. [Offline report](crossflow/report.html)
 
 [V9 gold research](continuation/README.md) tests the next 30 minutes, new entry windows and the feasibility of the weekly target. Open the [offline dashboard](continuation/weekly.html) to compare results.

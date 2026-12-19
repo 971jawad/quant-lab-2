@@ -38,3 +38,22 @@ for p in sorted(Path('reaction').glob('*.csv')) + sorted(Path('horizon').glob('*
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))
 db.commit()
 print('Total evidence rows',db.execute('select count(*) from evidence').fetchone()[0])
+
+# Archive V11 comparisons once, without importing the original evidence a second time.
+# Dated strategy-level inputs for the selector are rebuilt by attribution/archive.py.
+for name in ('fits','choices','effects','accounts','sessions','quote_summary',
+             'quote_intervals','quarterly','portfolio','portfolio_weeks','incremental',
+             'families','survival','path_counts','archive_sources','grid'):
+    path = Path('attribution')/(name+('.csv.gz' if name=='grid' else '.csv'))
+    if not path.exists():
+        continue
+    tf = 'portfolio' if name in ('quarterly','portfolio','portfolio_weeks','incremental',
+                                 'families','survival','archive_sources') else 'M1/session'
+    if name.startswith('quote_'):
+        tf = 'tick'
+    for row in pd.read_csv(path).to_json(orient='records',lines=True,double_precision=15).splitlines():
+        uid=hashlib.sha256((str(path)+row).encode()).hexdigest()
+        db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(path),row))
+db.commit()
+print('Including attribution rows',db.execute('SELECT COUNT(*) FROM evidence').fetchone()[0])
+db.close()
