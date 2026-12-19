@@ -57,3 +57,9 @@ for name in ('fits','choices','effects','accounts','sessions','quote_summary',
 db.commit()
 print('Including attribution rows',db.execute('SELECT COUNT(*) FROM evidence').fetchone()[0])
 db.close()
+
+# V12 stores losing tests alongside their dated comparison records and decision audit.
+if Path('refinement/scores.csv').exists():
+    from refinement.archive_results import record as record_refinements
+    with sqlite3.connect('memory.sqlite') as research_db:
+        print('V12 evidence rows',record_refinements(research_db))
