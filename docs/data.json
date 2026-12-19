@@ -1,9 +1,9 @@
 {
   "project": "Quant Lab 2",
   "schema_version": 2,
-  "generated_utc": "2026-12-18T18:23:10.102673+00:00",
-  "data_as_of": "2026-12-17",
-  "input_and_engine_sha256": "d539e01a2a795324377a5d5f73f5c78cc5e3575c9c89a5b1f9e8fd07143e6603",
+  "generated_utc": "2026-12-19T12:09:44.492650+00:00",
+  "data_as_of": "2026-12-18",
+  "input_and_engine_sha256": "f28dfc02ed2c14593a056e4a35abe665d40c6cd9b3d3ec19288082708a9d94e4",
   "mode": "RESEARCH SIMULATION",
   "operational": "READY",
   "execution": "Decision at completed ET-day close; simulated fill at next available bar open. Not necessarily midnight and not a broker quote.",
@@ -28,107 +28,107 @@
       "DSR_prob_true_SR_gt_0": 0.0001
     },
     "reused_evaluation": {
-      "total_return_pct": 45.55,
-      "cagr_pct": 8.78,
+      "total_return_pct": 46.5,
+      "cagr_pct": 8.93,
       "max_dd_pct": -16.28,
-      "calmar": 0.54,
+      "calmar": 0.55,
       "ann_vol_pct": 9.01,
-      "sharpe": 0.98,
+      "sharpe": 0.99,
       "pct_time_underwater": 92.3,
-      "n_days": 1396,
-      "sortino": 1.39,
-      "max_recovery_days": 277,
+      "n_days": 1397,
+      "sortino": 1.41,
+      "max_recovery_days": 278,
       "rolling_sharpe_min": -0.36,
       "rolling_sharpe_frac_positive": 0.97,
       "sharpe_first_half": 0.84,
-      "sharpe_second_half": 1.11,
-      "t_stat_daily": 2.07,
-      "DSR_prob_true_SR_gt_0": 0.0572
+      "sharpe_second_half": 1.14,
+      "t_stat_daily": 2.1,
+      "DSR_prob_true_SR_gt_0": 0.0611
     },
     "full": {
-      "total_return_pct": 40.91,
-      "cagr_pct": 2.54,
+      "total_return_pct": 41.83,
+      "cagr_pct": 2.58,
       "max_dd_pct": -20.9,
       "calmar": 0.12,
       "ann_vol_pct": 7.7,
-      "sharpe": 0.36,
+      "sharpe": 0.37,
       "pct_time_underwater": 97.4,
-      "n_days": 4286,
-      "sortino": 0.49,
+      "n_days": 4287,
+      "sortino": 0.5,
       "max_recovery_days": 2950,
       "rolling_sharpe_min": -2.12,
       "rolling_sharpe_frac_positive": 0.62,
       "sharpe_first_half": -0.16,
-      "sharpe_second_half": 0.77,
-      "t_stat_daily": 1.35,
-      "DSR_prob_true_SR_gt_0": 0.0108
+      "sharpe_second_half": 0.78,
+      "t_stat_daily": 1.37,
+      "DSR_prob_true_SR_gt_0": 0.0115
     }
   },
   "positions": [
     {
       "market": "XAUUSD",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 160,
       "direction": -1.0,
-      "next_open_exposure": -0.3467634284322337,
+      "next_open_exposure": -0.3463563588671669,
       "side": "SHORT",
-      "last_close": 3715.3188481288,
+      "last_close": 3702.3330031242085,
       "status": "READY"
     },
     {
       "market": "MNQ",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 160,
       "direction": 0.0,
-      "next_open_exposure": 0.08908724562137406,
+      "next_open_exposure": 0.08748639538893253,
       "side": "LONG",
-      "last_close": 27322.801412262615,
+      "last_close": 28012.191269690655,
       "status": "READY"
     },
     {
       "market": "ES",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 240,
       "direction": 1.0,
-      "next_open_exposure": 0.04791905851776667,
+      "next_open_exposure": 0.046853892257686956,
       "side": "LONG",
-      "last_close": 7199.632719493711,
+      "last_close": 7339.259848322694,
       "status": "READY"
     },
     {
       "market": "EURUSD",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 240,
       "direction": -1.0,
-      "next_open_exposure": -0.28383151936331386,
+      "next_open_exposure": -0.2785841826367622,
       "side": "SHORT",
-      "last_close": 1.0729649190491717,
+      "last_close": 1.066781954250613,
       "status": "READY"
     },
     {
       "market": "USDJPY",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 80,
       "direction": 1.0,
-      "next_open_exposure": 0.13277116272745287,
+      "next_open_exposure": 0.12956015398016343,
       "side": "LONG",
-      "last_close": 161.0460077142775,
+      "last_close": 161.7790094344825,
       "status": "READY"
     },
     {
       "market": "WTIUSD",
       "as_of": "2023-12-01",
-      "age_days": 1113,
+      "age_days": 1114,
       "fresh": false,
       "lookback": 240,
       "direction": -1.0,
@@ -139,29 +139,29 @@
     },
     {
       "market": "JPXJPY",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 1,
       "fresh": true,
       "lookback": 240,
       "direction": 1.0,
-      "next_open_exposure": 0.05332961251821684,
+      "next_open_exposure": 0.05348782406151284,
       "side": "LONG",
-      "last_close": 60448.98249430234,
+      "last_close": 60372.90773519855,
       "status": "READY"
     }
   ],
   "activity": {
     "closed_cycle_profit_factor": 1.435,
-    "daily_profit_factor": 1.067,
+    "daily_profit_factor": 1.068,
     "closed_cycles": 783,
     "open_cycles": 7,
     "cross_window_cycles_excluded": 0,
     "median_hold_calendar_days": 4.0,
     "mean_hold_calendar_days": 32.6,
-    "fills_including_resizes": 22063,
-    "fill_days": 3619,
-    "fills_per_year": 1607.8,
-    "cycles_per_year": 57.1,
+    "fills_including_resizes": 22069,
+    "fill_days": 3620,
+    "fills_per_year": 1608.0,
+    "cycles_per_year": 57.0,
     "recent_closed_cycles": [
       {
         "market": "JPXJPY",
@@ -269,56 +269,56 @@
         "market": "ES",
         "entry_date": "2026-11-02",
         "side": "LONG",
-        "units": 8.322429751895651e-06,
-        "gross_cash_flow": -0.06940553077810101,
-        "fees_paid": 9.980772076614219e-05,
+        "units": 9.344889217766361e-06,
+        "gross_cash_flow": -0.07676864476043885,
+        "fees_paid": 0.00010044164563498204,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 45
+        "as_of": "2026-12-18",
+        "calendar_days_held": 46
       },
       {
         "market": "EURUSD",
         "entry_date": "2026-11-02",
         "side": "SHORT",
-        "units": -0.4496503255645773,
-        "gross_cash_flow": 0.4870997324974218,
-        "fees_paid": 0.00012879732224185144,
+        "units": -0.3715378382627305,
+        "gross_cash_flow": 0.40329677546057496,
+        "fees_paid": 0.00014285756995618387,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 45
+        "as_of": "2026-12-18",
+        "calendar_days_held": 46
       },
       {
         "market": "JPXJPY",
         "entry_date": "2026-12-14",
         "side": "LONG",
-        "units": 1.2035153305193236e-06,
-        "gross_cash_flow": -0.07059666933663378,
-        "fees_paid": 2.4070306610386476e-05,
+        "units": 1.2389339875763338e-06,
+        "gross_cash_flow": -0.0727377530874066,
+        "fees_paid": 2.477867975152668e-05,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 3
+        "as_of": "2026-12-18",
+        "calendar_days_held": 4
       },
       {
         "market": "MNQ",
         "entry_date": "2026-11-27",
         "side": "LONG",
-        "units": 4.683676342595199e-06,
-        "gross_cash_flow": -0.12393460258084013,
-        "fees_paid": 1.0365976741081343e-05,
+        "units": 4.578718035494056e-06,
+        "gross_cash_flow": -0.12106666461511907,
+        "fees_paid": 1.0536009198585194e-05,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 20
+        "as_of": "2026-12-18",
+        "calendar_days_held": 21
       },
       {
         "market": "USDJPY",
         "entry_date": "2026-12-02",
         "side": "LONG",
-        "units": 0.0009006423983606732,
-        "gross_cash_flow": -0.14468361032844926,
-        "fees_paid": 2.965077322064499e-05,
+        "units": 0.0011578113834087075,
+        "gross_cash_flow": -0.18609938968860237,
+        "fees_paid": 3.6079997846845846e-05,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 15
+        "as_of": "2026-12-18",
+        "calendar_days_held": 16
       },
       {
         "market": "WTIUSD",
@@ -328,76 +328,76 @@
         "gross_cash_flow": -0.011086620313283203,
         "fees_paid": 9.949145336974419e-06,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 1113
+        "as_of": "2026-12-18",
+        "calendar_days_held": 1114
       },
       {
         "market": "XAUUSD",
         "entry_date": "2026-11-02",
         "side": "SHORT",
-        "units": -0.0001344519654247196,
-        "gross_cash_flow": 0.5063933478652549,
-        "fees_paid": 0.0002221769416109559,
+        "units": -0.00013106748738011886,
+        "gross_cash_flow": 0.49381825156905135,
+        "fees_paid": 0.00022369995673102624,
         "carried_into_window": false,
-        "as_of": "2026-12-17",
-        "calendar_days_held": 45
+        "as_of": "2026-12-18",
+        "calendar_days_held": 46
       }
     ],
     "observed_start": "2013-03-29",
-    "observed_end_inclusive": "2026-12-17",
+    "observed_end_inclusive": "2026-12-18",
     "holding_time_precision": "ET session dates only; exact execution hours are unavailable"
   },
   "evidence": {
     "full": {
-      "observations": 4286,
+      "observations": 4287,
       "method": "circular block bootstrap, 20 sessions, 2000 draws",
       "sharpe_ci95": [
-        -0.196,
-        0.949
+        -0.201,
+        0.954
       ],
       "selection_adjusted": false,
       "interpretation": "Descriptive interval only; it does not correct strategy selection, repeated holdout use or data revisions.",
-      "annual_mean_excess_vs_momentum_pct": -1.053,
+      "annual_mean_excess_vs_momentum_pct": -1.085,
       "annual_mean_excess_ci95_pct": [
-        -5.487,
-        3.364
+        -5.402,
+        3.355
       ]
     },
     "reused_evaluation": {
-      "observations": 1396,
+      "observations": 1397,
       "method": "circular block bootstrap, 20 sessions, 2000 draws",
       "sharpe_ci95": [
-        0.099,
-        1.93
+        0.096,
+        1.98
       ],
       "selection_adjusted": false,
       "interpretation": "Descriptive interval only; it does not correct strategy selection, repeated holdout use or data revisions.",
-      "annual_mean_excess_vs_momentum_pct": 6.506,
+      "annual_mean_excess_vs_momentum_pct": 6.402,
       "annual_mean_excess_ci95_pct": [
-        -0.875,
-        14.255
+        -1.076,
+        13.966
       ]
     }
   },
   "benchmark": {
     "description": "Fixed 313-session momentum, both directions, seven markets, equal allocations, same cost model, volatility overlay, halt rules and 2x target cap; no parameter selection.",
     "full_metrics": {
-      "total_return_pct": 61.87,
-      "cagr_pct": 3.58,
+      "total_return_pct": 63.65,
+      "cagr_pct": 3.66,
       "max_dd_pct": -23.13,
-      "calmar": 0.15,
+      "calmar": 0.16,
       "ann_vol_pct": 8.2,
-      "sharpe": 0.47,
+      "sharpe": 0.48,
       "pct_time_underwater": 96.5,
-      "n_days": 4286,
-      "sortino": 0.64,
+      "n_days": 4287,
+      "sortino": 0.66,
       "max_recovery_days": 2470,
       "rolling_sharpe_min": -2.9,
       "rolling_sharpe_frac_positive": 0.61,
       "sharpe_first_half": 0.47,
-      "sharpe_second_half": 0.47,
-      "t_stat_daily": 1.74,
-      "DSR_prob_true_SR_gt_0": 0.9574
+      "sharpe_second_half": 0.49,
+      "t_stat_daily": 1.78,
+      "DSR_prob_true_SR_gt_0": 0.9604
     }
   },
   "allocations": {
@@ -3843,6 +3843,10 @@
     {
       "date": "2026-12-17",
       "equity": 1.4090935184055646
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 1.4183228312735705
     }
   ],
   "checks": [
@@ -3973,66 +3977,6 @@
     "count": 29
   },
   "fills": [
-    {
-      "date": "2026-12-06",
-      "market": "JPXJPY",
-      "price": 60395.25486654985,
-      "units_per_initial_equity": -4.610703170824105e-08,
-      "target_exposure": 0.040267191873533545,
-      "cost": 9.22140634164821e-07,
-      "units_after": 9.264022761746593e-07,
-      "kind": "SIMULATED"
-    },
-    {
-      "date": "2026-12-07",
-      "market": "XAUUSD",
-      "price": 3808.778135030096,
-      "units_per_initial_equity": -4.200064028845167e-06,
-      "target_exposure": -0.3282231903815916,
-      "cost": 1.8900288129803253e-06,
-      "units_after": -0.00011957671688401779,
-      "kind": "SIMULATED"
-    },
-    {
-      "date": "2026-12-07",
-      "market": "MNQ",
-      "price": 26758.764058954654,
-      "units_per_initial_equity": 1.2735561565028697e-07,
-      "target_exposure": 0.07259507505553998,
-      "cost": 2.063160973534649e-07,
-      "units_after": 3.7644726507291796e-06,
-      "kind": "SIMULATED"
-    },
-    {
-      "date": "2026-12-07",
-      "market": "ES",
-      "price": 7262.20104070353,
-      "units_per_initial_equity": 3.198089212816329e-07,
-      "target_exposure": 0.05067022435596665,
-      "cost": 1.982815311946124e-07,
-      "units_after": 9.681610304136141e-06,
-      "kind": "SIMULATED"
-    },
-    {
-      "date": "2026-12-07",
-      "market": "EURUSD",
-      "price": 1.0817891966437378,
-      "units_per_initial_equity": -0.005392026181271159,
-      "target_exposure": -0.14957159738279768,
-      "cost": 9.705647126288086e-07,
-      "units_after": -0.19185341309450954,
-      "kind": "SIMULATED"
-    },
-    {
-      "date": "2026-12-07",
-      "market": "USDJPY",
-      "price": 160.91600282947488,
-      "units_per_initial_equity": 2.9283003610615886e-05,
-      "target_exposure": 0.08305843473719703,
-      "cost": 7.320750902653972e-07,
-      "units_after": 0.0007162218141041058,
-      "kind": "SIMULATED"
-    },
     {
       "date": "2026-12-07",
       "market": "JPXJPY",
@@ -4571,6 +4515,66 @@
       "target_exposure": 0.05114255636267272,
       "cost": 1.5782003723014536e-06,
       "units_after": 1.2035153305193236e-06,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "XAUUSD",
+      "price": 3715.5201276204402,
+      "units_per_initial_equity": 3.3844780446007513e-06,
+      "target_exposure": -0.3467634284322337,
+      "cost": 1.5230151200703381e-06,
+      "units_after": -0.00013106748738011886,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "MNQ",
+      "price": 27324.54481146854,
+      "units_per_initial_equity": -1.0495830710114284e-07,
+      "target_exposure": 0.08908724562137406,
+      "cost": 1.700324575038514e-07,
+      "units_after": 4.578718035494056e-06,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "ES",
+      "price": 7201.3749474826645,
+      "units_per_initial_equity": 1.0224594658707098e-06,
+      "target_exposure": 0.04791905851776667,
+      "cost": 6.339248688398401e-07,
+      "units_after": 9.344889217766361e-06,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "EURUSD",
+      "price": 1.0728496803975864,
+      "units_per_initial_equity": 0.07811248730184678,
+      "target_exposure": -0.28383151936331386,
+      "cost": 1.406024771433242e-05,
+      "units_after": -0.3715378382627305,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "USDJPY",
+      "price": 161.04500063418396,
+      "units_per_initial_equity": 0.00025716898504803425,
+      "target_exposure": 0.13277116272745287,
+      "cost": 6.4292246262008565e-06,
+      "units_after": 0.0011578113834087073,
+      "kind": "SIMULATED"
+    },
+    {
+      "date": "2026-12-18",
+      "market": "JPXJPY",
+      "price": 60450.73214736864,
+      "units_per_initial_equity": 3.5418657057010116e-08,
+      "target_exposure": 0.05332961251821684,
+      "cost": 7.083731411402023e-07,
+      "units_after": 1.2389339875763338e-06,
       "kind": "SIMULATED"
     }
   ],
