@@ -120,6 +120,8 @@ def rules(a, log=True):
                   above=main[hi],below=main[~hi],above_0845=main[anchor & hi],
                   below_0845=main[anchor & ~hi],switch=signed,approved=main[t.gate>0],
                   fade=main.assign(side=-main.side))
+    for h in H:
+        result[f"v5_{h}"] = main[anchor].assign(hold_min=h)
     for m in SLOTS:
         result[f"slot_{m}"] = main[t.slot==m]
     return result

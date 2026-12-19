@@ -3,6 +3,7 @@ import sys
 from forecast import pd, np, ROOT, NY, Path
 from policies import clocks, breaks, reserve
 from grid import rules
+from extensions import ranks
 from evaluate import summary
 
 
@@ -12,6 +13,7 @@ def tape(root):
     assert info.correlation.min()>.8
     groups = []
     for family, file, method, keys in [
+        ("ranks","breaks",ranks,["adaptive","local_120","rank_90","rank_60"]),
         ("breaks","breaks",breaks,["adaptive","same_calls_60","v7","fixed_120"]),
         ("reference","reference",clocks,["adaptive","v5","v5_adaptive","v5_120","approved"]),
         ("grid","grid",rules,["adaptive","fixed_90","fixed_120","above","below","switch"])]:

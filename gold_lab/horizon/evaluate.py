@@ -48,6 +48,11 @@ def bootstrap(w, wts, family):
         w["timing_at_0845"] = w.v5_adaptive-w.v5
         w["adding_windows"] = w.adaptive-w.v5_adaptive
         w["approval_effect"] = w.approved-w.adaptive
+    if family == "ranks":
+        for short in [15,30,60,90]:
+            w[f"local_120_minus_match_{short}"] = w.local_120-w[f"window_match_{short}"]
+    if family in ("reference","grid"):
+        w["120_minus_90_at_0845"] = w.v5_120-w.v5
     boot = wts@w.to_numpy()
     mean = w.mean().to_numpy()
     se = boot.std(axis=0).clip(1e-10)
@@ -67,7 +72,7 @@ def score(family, a, plans, periods):
         active = count.resample("W-FRI").sum().gt(0)
         wk_weights = weights(len(active))
         slots = [k for k in plans if k.startswith("slot_")]
-        for name in ["adaptive","v5_adaptive","approved","v5","v7"]:
+        for name in ["adaptive","v5_adaptive","approved","v5","v7","v5_120","local_120"]:
             if name not in subset:
                 continue
             t = subset[name].copy()
@@ -93,10 +98,10 @@ def score(family, a, plans, periods):
                     both = active[x] & active[y]
                     pairs.append([family,period,x,y,both.sum(),weekly[x].corr(weekly[y]),
                        weekly.loc[both,x].corr(weekly.loc[both,y]) if both.sum()>=3 else np.nan])
-                names = (["adaptive","same_calls_60","v7","anchored"] if family=="breaks"
+                names = (["adaptive","same_calls_60","v7","anchored"] if family in ("breaks","ranks")
                          else ["adaptive","fixed_90","approved","v5","v5_adaptive"])
                 print(family,period)
-                print(table.loc[names+slots, ["trades","meanUSD","medianUSD","lost","idle","weekly100",
+                print(table.loc[[k for k in names+slots if k in table.index], ["trades","meanUSD","medianUSD","lost","idle","weekly100",
                                              "weekly1000","minus_best3","blocked"]].round(2).to_string())
     return dict(stats=pd.concat(stats).rename_axis("policy").reset_index(),
                 bootstrap=pd.concat(boot).rename_axis("comparison").reset_index(),
