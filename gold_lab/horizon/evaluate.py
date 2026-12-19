@@ -44,7 +44,7 @@ def bootstrap(w, wts, family):
     for col in list(w):
         if col != "adaptive":
             w["adaptive_minus_"+col] = w.adaptive-w[col]
-    if family == "reference":
+    if family in ("reference","grid"):
         w["timing_at_0845"] = w.v5_adaptive-w.v5
         w["adding_windows"] = w.adaptive-w.v5_adaptive
         w["approval_effect"] = w.approved-w.adaptive
