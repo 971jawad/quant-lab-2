@@ -30,8 +30,9 @@ for p in sorted(Path('expansion').glob('*.csv')):
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))
 db.commit()
 
-for p in sorted(Path('reaction').glob('*.csv')) + sorted(Path('horizon').glob('*.csv')) + sorted(Path('continuation').glob('*.csv')):
-    tf='tick' if 'tick' in p.name else ('M1/session' if p.parent.name=='continuation' else 'M1/M5')
+for p in sorted(Path('reaction').glob('*.csv')) + sorted(Path('horizon').glob('*.csv')) + sorted(Path('continuation').glob('*.csv')) + sorted(Path('crossflow').glob('*.csv')):
+    tf='tick' if 'tick' in p.name or 'burst' in p.name else ('M1/session' if p.parent.name=='continuation' else 'M1/M5')
+    if p.name in ('calendar_audit.csv','bls_schedule.csv'):tf='calendar'
     for row in pd.read_csv(p).to_json(orient='records',lines=True,double_precision=15).splitlines():
         uid=hashlib.sha256((str(p)+row).encode()).hexdigest()
         db.execute('INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)',(uid,'XAUUSD',tf,str(p),row))

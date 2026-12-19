@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold lab 10 · After costs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ee;color:#192f33;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:clamp(14px,4vw,46px)}
+h1{font:normal clamp(32px,4.7vw,52px)/1.08 Georgia,serif;letter-spacing:-1px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}p{margin:8px 0;max-width:85ch}
+small,label,th{font-size:12px;font-weight:650;color:#466065}
+header small{text-transform:uppercase;letter-spacing:2px;color:#876019}
+nav,#totals{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:14px;margin:20px 0}
+select,button{font:inherit;font-size:14px;display:block;margin-top:6px;border:1px solid #bec9c7;padding:10px;border-radius:6px;color:#173c42;background:white;width:100%}
+button{width:auto;cursor:pointer}#totals{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#386167;border-radius:10px;overflow:hidden}
+article{padding:14px;background:#153b41}article b{display:block;font-size:clamp(21px,2.6vw,31px);font-weight:540}article,article small{color:#f5f9f7}
+section{background:white;padding:18px;border:1px solid #d6dfdb;border-radius:10px;margin-top:15px}
+#note{background:#f1e6cb;border-left:3px solid #a47a2f;padding:10px 16px;font-size:15px}
+.scroll{overflow:auto}svg{min-width:680px;width:100%;display:block}
+table{font-size:14px;white-space:nowrap;width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #d6dfdb;padding:9px;text-align:right}td:first-child,th:first-child{text-align:left}
+.selected{font-weight:630;background:#e2f2eb}summary{cursor:pointer;font-weight:600}footer{margin-top:20px;font-size:14px}
+@media(max-width:760px){nav{grid-template-columns:1fr}#totals{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:12px}}
+</style><main>
+<header><small>XAU/USD &nbsp; · &nbsp; Research 10 &nbsp; · &nbsp; Historical simulation</small>
+<h1>What survived trading costs?</h1>
+<p>Compare seven rules over 828 weeks in 2008–09 and 2013 through November 6, 2026. The test starts with $10,000. An inactive week earns $0 and stays in the sample.</p></header>
+<nav><label>Trading rule<select id="rule"></select></label>
+<label>Exposure per trade<select id="basis"><option value="0">Up to $10,000, capped by equity</option><option value="1">Fixed $10,000 · diagnostic</option></select></label>
+<label>Modeled cost per side<select id="cost"><option value="0">0 bp · gross</option><option value="0.5">0.5 bp</option><option value="1">1 bp</option><option value="2" selected>2 bp · reference</option><option value="4">4 bp · double</option><option value="8">8 bp · quadruple</option></select></label></nav>
+<div id="totals" aria-live="polite"></div><div id="note"></div>
+<section><h2 id="heading">Account value by week</h2><div class="scroll" id="figure"></div><small id="caption"></small></section>
+<section><h2>Same weeks, same cost assumption</h2><div id="comparison" class="scroll"></div></section>
+<section><details><summary>Weekly ledger</summary><button id="download">Export selected rule as CSV</button><div id="list" class="scroll" style="max-height:360px"></div></details></section>
+<footer><p>The short rule takes original 08:45 New York short decisions from 08:46 to 12:46. The BLS filter removes scheduled US employment, CPI and producer-price dates. The cross-market rule acts when gold trails a basket of silver, currency and Treasury moves. The release rule uses the first five minutes after scheduled BLS announcements.</p>
+<p>Selection used historical outcomes. There is no live performance here. The fixed-notional diagnostic can show a loss beyond the starting balance and assumes continued funding. The capped replay cuts the next trade to available equity after losses. Prices use minute-bar opens with the selected fill cost. Actual quote checks are reported separately. Data gaps, fees, financing and market impact can change outcomes.</p></footer></main>
+<script>
+const {dates,rules,book}=__INPUT__, $=s=>document.getElementById(s);
+for(let [k,label] of Object.entries(rules)) $('rule').add(new Option(label,k));
+const money=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>sum(x)/x.length,median=x=>{let y=[...x].sort((a,b)=>a-b);return (y[413]+y[414])/2};
+const hit=(x,c)=>x.filter(v=>v>=c).length,trim=x=>{let z=[...x].sort((a,b)=>b-a);return avg(z.slice(Math.min(3,z.filter(v=>v>0).length)))};
+const tbl=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
+function plot(values,initial){
+const n=values.length,hi=Math.max(...values,initial)+100,lo=Math.min(...values,initial)-100,at=dates.findIndex(d=>d>='2013');
+let y=v=>18+(hi-v)*198/(hi-lo),x=i=>86+i*838/(n-1)+(i>=at?30:0),s='<svg viewBox="0 0 970 248" role="img" aria-label="Weekly path in US dollars, with an explicit break in sample">';
+for(let j=0;j<=4;j++){let a=lo+j*(hi-lo)/4;s+='<path d="M80 '+y(a)+'H960" stroke="#dae3e1"/><text x="72" y="'+(y(a)+4)+'" text-anchor="end" font-size="12" fill="#516b70">'+Math.round(a).toLocaleString('en-US')+'</text>'}
+s+='<path d="M80 '+y(initial)+'H960" stroke="#a57925" stroke-dasharray="6 4"/>';
+for(let i=0;i<n;i++){if(i>0&&i!=at)s+='<path d="M'+x(i-1)+' '+y(values[i-1])+'L'+x(i)+' '+y(values[i])+'" stroke="#18766f" stroke-width="1.8"/>';
+if(i===0||i===at||i===n-1||i>at&&(i-at)%110===0)s+='<text fill="#47666c" font-size="12" x="'+x(i)+'" y="238" text-anchor="middle">'+dates[i].slice(0,4)+'</text>'}
+$('figure').innerHTML=s+'</svg>'}
+function draw(){
+const key=$('rule').value,fee=$('cost').value,mode=Number($('basis').value),s=book[fee],a=s[key][mode],start=mode?0:10000;
+let v=start,path=a.map(d=>v+=d);
+$('totals').innerHTML=[['Mean per week',money(avg(a))],['Median per week',money(median(a))],['At least $100',hit(a,100)+' / 828'],[mode?'Total P&L':'Ending equity',money(v)]].map(([k,d])=>'<article><small>'+k+'</small><b>'+d+'</b></article>').join('');
+$('note').textContent=mode?'The 95% block-bootstrap interval for the fixed weekly mean is '+money(s[key][2])+' to '+money(s[key][3])+'. The interval does not adjust for choosing the rule after research.':'Without its three best positive weeks, the average was '+money(trim(a))+'. The worst week was '+money(Math.min(...a))+'.';
+$('heading').textContent=mode?'Cumulative fixed-notional P&L':'Account value by week';
+plot(path,start);
+$('caption').textContent=a.filter(v=>v>0).length+' profitable · '+a.filter(v=>v<0).length+' losing · '+a.filter(v=>v===0).length+' flat. The gap excludes 2010–12. The dashed line marks the start.';
+$('comparison').innerHTML=tbl(['Rule','Weekly mean','Median','Excluding best 3','Worst','≥ $100','≥ $1,000'],Object.entries(rules).map(([k,n])=>{let z=s[k][mode];return '<tr class="'+(key==k?'selected':'')+'"><td>'+n+'</td><td>'+money(avg(z))+'</td><td>'+money(median(z))+'</td><td>'+money(trim(z))+'</td><td>'+money(Math.min(...z))+'</td><td>'+hit(z,100)+'</td><td>'+hit(z,1000)+'</td></tr>'}).join(''));
+$('list').innerHTML=tbl(['Friday','Net USD',mode?'Cumulative':'Equity'],a.map((d,i)=>'<tr><td>'+dates[i]+'</td><td>'+money(d)+'</td><td>'+money(path[i])+'</td></tr>').join(''));
+$('download').onclick=()=>{let csv=['friday,rule,exposure,bp_per_side,net_usd,'+(mode?'cumulative':'equity'),...a.map((d,i)=>[dates[i],key,mode?'fixed':'capped',fee,d.toFixed(6),path[i].toFixed(6)].join(','))];let tag=document.createElement('a');tag.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));tag.download='gold-'+key+'-'+fee+'bp.csv';tag.click();setTimeout(()=>URL.revokeObjectURL(tag.href),2000)}
+}
+for(let id of ['rule','basis','cost'])$(id).onchange=draw;draw()
+</script></html>

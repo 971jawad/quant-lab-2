@@ -2,6 +2,8 @@
 
 This is a research simulator. It cannot submit orders or modify the DIV6, DIV8 or DIV9 accounts. The separate Pages repair is in commit 75b1080.
 
+[V10 gold research](crossflow/README.md) covers cross-market signals, official BLS release dates, quote bursts, and limit orders. [Offline report](crossflow/report.html)
+
 [V9 gold research](continuation/README.md) tests the next 30 minutes, new entry windows and the feasibility of the weekly target. Open the [offline dashboard](continuation/weekly.html) to compare results.
 
 [V8 gold research](horizon/README.md) covers attainable movement, timed exits, multiple windows and the weekly profit goal. The [offline report](horizon/weekly.html) includes weekly cash flows and cost comparisons.
