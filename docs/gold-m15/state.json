@@ -155523,10 +155523,15 @@
       "quoteAt": "2026-12-23T10:05:21.077Z",
       "bid": 3604.005,
       "ask": 3604.455
+    },
+    {
+      "at": "2026-12-23T10:10:39.515Z",
+      "status": "ERROR",
+      "message": "Error: Request failed with status 503 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798020000000"
     }
   ],
   "lastBoundary": 1798020000000,
-  "status": "MONITORING",
-  "updated": "2026-12-23T10:05:21.508Z",
+  "status": "ERROR",
+  "updated": "2026-12-23T10:10:39.515Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
