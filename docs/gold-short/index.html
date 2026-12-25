@@ -1,10 +1,74 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold short selective paper</title><style>body{font:16px system-ui;background:#0d1524;color:#edf1fa;max-width:1000px;margin:2rem auto;padding:0 1rem}h1{color:#f7ca69}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #35435b;text-align:right;padding:.65rem}th:first-child,td:first-child{text-align:left}a{color:#a9d6ff}small{color:#a5b3c8}#state{overflow-wrap:anywhere}</style><h1>Gold short selective</h1><p>Frozen prospective paper experiment. Three independent $10,000 reference books, each 0.03 lot (3 oz). No broker orders, no leverage escalation. Existing DIV6/8/9 remain separate controls.</p><p id="state">Awaiting first persisted observation.</p><div style="overflow-x:auto"><table><thead><tr><th>Book</th><th>Equity</th><th>Stress equity</th><th>Trades</th><th>Open</th><th>Observed DD</th><th>R</th><th>USD/day</th><th>+ / − / flat days</th></tr></thead><tbody id="rows"></tbody></table></div><p><small>Normal modeled fee 4bp/side; stress 8bp/side, observed spread included. Days are UTC dates with at least one valid quote, not calendar days. USD/day counts inactive dates; historical fills never created. Observed DD misses unknown between-quote extrema. No statistical validation or guaranteed daily return.</small></p><p><a href="state.json">Raw ledger</a> · <a href="../gold-m15/">Existing Gold M15</a></p><script>
-const fmt=x=>Number(x).toFixed(2);
-async function update(){try{
- const r=await fetch('state.json?'+Date.now());if(!r.ok)return;const s=await r.json();document.querySelector('#state').textContent=s.status+' • '+s.updated+' • last observed quote '+(s.lastQuote?new Date(s.lastQuote).toISOString():'none');
- const ds=[...new Set(Object.values(s.accounts)[0].marks.map(m=>new Date(m.t).toISOString().slice(0,10)))];
- const body=document.querySelector('#rows');body.replaceChildren();
- for(const [n,a] of Object.entries(s.accounts)){const totals=ds.map(d=>a.trades.filter(t=>new Date(t.exit).toISOString().slice(0,10)===d).reduce((x,t)=>x+t.net,0)),tr=document.createElement('tr');for(const v of [n,fmt(a.equity),fmt(a.stressEquity),a.trades.length,a.position?'SHORT':'flat',fmt(100*a.maxDD)+'%',fmt(a.trades.reduce((x,t)=>x+t.R,0)),ds.length?fmt((a.equity-10000)/ds.length):'—',[totals.filter(x=>x>0).length,totals.filter(x=>x<0).length,totals.filter(x=>x===0).length].join(' / ')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}
-}catch(e){document.querySelector('#state').textContent='Ledger not readable: '+e.message}}
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold short selective paper ledger</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{font:15px system-ui;background:#0d1524;color:#edf1fa;max-width:1200px;margin:1.5rem auto;padding:0 .8rem}h1{color:#f7ca69;margin-bottom:.3rem}h2{font-size:1.2rem;margin:1.9rem 0 .6rem}h3{font-size:1.05rem}p{line-height:1.5}a{color:#a9d6ff}small,.muted{color:#a5b3c8}.scroll{overflow-x:auto;border:1px solid #35435b;border-radius:8px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #35435b;text-align:right;padding:.6rem}th{background:#1a2940;color:#d8e6f8}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#152136}.pos{color:#7ee2ab}.neg{color:#ff9b9b}.state{background:#1a2940;border-left:4px solid #f7ca69;padding:.7rem;overflow-wrap:anywhere}.empty{padding:1rem;color:#a5b3c8}.select{padding:.5rem;color:#edf1fa;background:#1a2940;border:1px solid #586a82;border-radius:5px}section{margin-top:1.3rem}@media(max-width:600px){body{font-size:14px}h1{font-size:1.6rem}th,td{padding:.46rem}h2{font-size:1.15rem}}
+</style>
+<h1>Gold short selective</h1><p class="muted">Frozen prospective paper ledger • Three independent $10,000 reference books • 0.03 lot / 3 oz each • No brokerage orders</p>
+<p id="state" class="state">Awaiting first persisted observation.</p><p><a href="https://github.com/971jawad/quant-lab-2/blob/main/docs/gold-short/state.json">GitHub ledger</a> · <a href="state.json">Published raw ledger</a> · <a href="../gold-m15/">Existing DIV6/8/9 Gold M15</a></p>
+<h2>Cumulative performance</h2><div class="scroll"><table><thead><tr><th>Book</th><th>Closed trades</th><th>Wins</th><th>Losses</th><th>Realized P&L</th><th>Stress P&L</th><th>Closed equity</th><th>Stress closed equity</th><th>Open P&L</th><th>Marked equity</th><th>Open</th><th>Observed DD</th><th>R</th><th>USD/day</th><th>+ / − / flat days</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">Realized P&L excludes open positions. Normal modeled fee 4bp/side; stress 8bp/side; observed bid/ask spread included. Open P&L uses the latest post-entry observed mark; stress open P&L is not recorded.</p>
+<h2>Daily UTC ledger</h2><label for="book">Show book: </label><select id="book" class="select"><option value="">All books</option></select>
+<p class="muted">Observed dates only. No calendar or missing-data days are filled with zeros. A zero realized P&L on a quoted date can mean an inactive day or a still-open trade. Last-mark equity is not necessarily the session close.</p>
+<div id="daily"></div>
+<h2>Recent closed paper trades</h2><div class="scroll"><table><thead><tr><th>Book</th><th>Entry UTC</th><th>Exit UTC</th><th>Side</th><th>Entry bid</th><th>Exit ask</th><th>Qty (oz)</th><th>Reason</th><th>Net P&L</th><th>Stress P&L</th><th>R</th><th>Stress R</th></tr></thead><tbody id="recent"></tbody></table></div>
+<h2>Current open paper positions</h2><div class="scroll"><table><thead><tr><th>Book</th><th>Entry UTC</th><th>Entry bid</th><th>Current stop</th><th>Due UTC</th><th>Open P&L</th><th>Last mark UTC</th></tr></thead><tbody id="open"></tbody></table></div>
+<p><small>Daily close counts include actual simulated closes only. Observed drawdown misses unknown between-quote extrema. Stale feeds and gaps are not reconstructed. No statistically validated alpha or guaranteed profit.</small></p>
+<script>
+const day=t=>new Date(t).toISOString().slice(0,10);
+const valid=t=>Number.isFinite(t)&&t>0;
+const sum=(xs,key)=>xs.reduce((n,x)=>n+x[key],0);
+function model(a){
+ const trades=(a.trades??[]).filter(t=>valid(t.exit)&&valid(t.entered)&&Number.isFinite(t.net)&&Number.isFinite(t.stress)).sort((x,y)=>x.exit-y.exit);
+ const marks=(a.marks??[]).filter(m=>valid(m.t)&&Number.isFinite(m.equity)).sort((x,y)=>x.t-y.t);
+ const events=[...trades,...(a.position?[a.position]:[])],dates=[...new Set([...marks.map(m=>day(m.t)),...trades.flatMap(t=>[day(t.entered),day(t.exit)]),...(a.position&&valid(a.position.entered)?[day(a.position.entered)]:[])])].sort();
+ const rows=dates.map(d=>{
+  const ts=trades.filter(t=>day(t.exit)===d),ms=marks.filter(m=>day(m.t)===d),last=ms.at(-1);
+  const closedThrough=trades.filter(t=>day(t.exit)<=d),realized=10000+sum(closedThrough,'net');
+  const before=last?trades.filter(t=>t.exit<=last.t):[],eqAtMark=10000+sum(before,'net');
+  const openAtLast=last?events.find(t=>t.entered<=last.t&&(!valid(t.exit)||t.exit>last.t)):null;
+  // Entry occurs after its observed mark; that mark is not a post-entry valuation.
+  const comparable=last&&(!openAtLast||openAtLast.entered<last.t);
+  const dayEnd=Date.parse(d+'T23:59:59.999Z');
+  const openAtEnd=events.find(t=>t.entered<=dayEnd&&(!valid(t.exit)||t.exit>dayEnd));
+  const samePosition=(!openAtEnd&&!openAtLast)||(!!openAtEnd&&!!openAtLast&&openAtLast.entered===openAtEnd.entered);
+  const openPnl=comparable&&samePosition?last.equity-eqAtMark:null;
+  return {date:d,marks:ms.length,trades:ts.length,wins:ts.filter(t=>t.net>0).length,losses:ts.filter(t=>t.net<0).length,normal:sum(ts,'net'),stress:sum(ts,'stress'),realized,stressEquity:10000+sum(closedThrough,'stress'),lastMark:last?.t??null,markedEquity:comparable&&samePosition?last.equity:null,openPnl,open:openAtEnd?'SHORT':'flat'};
+ });
+ let last=marks.at(-1),p=a.position,openPnl=p?(last&&last.t>p.entered?last.equity-a.equity:null):0;
+ return {rows,trades,days:rows.length,positive:rows.filter(x=>x.normal>0).length,negative:rows.filter(x=>x.normal<0).length,flat:rows.filter(x=>x.normal===0).length,openPnl,markedEquity:p?(openPnl===null?null:a.equity+openPnl):a.equity,lastMark:last?.t??null};
+}
+const fmt=x=>Number.isFinite(x)?x.toFixed(2):'—',money=x=>Number.isFinite(x)?(x<0?'−$': '$')+Math.abs(x).toFixed(2):'—',pl=x=>Number.isFinite(x)?(x>0?'+$':x<0?'−$':'$')+Math.abs(x).toFixed(2):'—',stamp=t=>valid(t)?new Date(t).toISOString().replace('T',' ').slice(0,19):'—';
+const el=id=>document.getElementById(id);let ledger=null;
+function addRow(body,vals,profitIndices=[]){const tr=document.createElement('tr');vals.forEach((x,i)=>{let td=document.createElement('td');td.textContent=profitIndices.includes(i)?pl(x):x;if(profitIndices.includes(i)&&x>0)td.className='pos';if(profitIndices.includes(i)&&x<0)td.className='neg';tr.append(td)});body.append(tr)}
+function empty(body,n,msg){let tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=n;td.className='empty';td.textContent=msg;tr.append(td);body.append(tr)}
+function table(headers){const wrap=document.createElement('div'),t=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr'),body=document.createElement('tbody');wrap.className='scroll';headers.forEach(x=>{const th=document.createElement('th');th.textContent=x;tr.append(th)});thead.append(tr);t.append(thead,body);wrap.append(t);return [wrap,body]}
+function render(){if(!ledger)return;let s=ledger;const select=el('book'),choice=select.value,models=Object.entries(s.accounts).map(([n,a])=>[n,a,model(a)]);
+ if(select.options.length!==models.length+1){select.replaceChildren(new Option('All books',''));for(const [n] of models)select.append(new Option(n,n));select.value=choice}
+ for(const id of ['rows','daily','recent','open'])el(id).replaceChildren();
+ for(const [n,a,m] of models)addRow(el('rows'),[n,m.trades.length,m.trades.filter(t=>t.net>0).length,m.trades.filter(t=>t.net<0).length,a.equity-10000,a.stressEquity-10000,money(a.equity),money(a.stressEquity),m.openPnl,money(m.markedEquity),a.position?'SHORT':'flat',fmt(100*a.maxDD)+'%',fmt(sum(m.trades,'R')),m.days?money((a.equity-10000)/m.days):'—',[m.positive,m.negative,m.flat].join(' / ')],[4,5,8]);
+ for(const [n,a,m] of models.filter(([n])=>!choice||choice===n)){
+ const section=document.createElement('section'),h=document.createElement('h3');h.textContent=n;section.append(h);
+ const [wrap,body]=table(['UTC date','Marks','Closed trades','Wins','Losses','Realized P&L','Stress P&L','Closed equity','Stress closed equity','Open P&L at last mark','Last marked equity','Position at last observation','Last mark UTC']);
+ if(!m.rows.length)empty(body,13,'No observed dates yet. No realized or open P&L has been recorded.');
+ for(const d of [...m.rows].reverse())addRow(body,[d.date,d.marks,d.trades,d.wins,d.losses,d.normal,d.stress,money(d.realized),money(d.stressEquity),d.openPnl,money(d.markedEquity),d.open,stamp(d.lastMark)],[5,6,9]);
+ section.append(wrap);el('daily').append(section)}
+ const filtered=models.filter(([n])=>!choice||choice===n);
+ const closed=filtered.flatMap(([n,a,m])=>m.trades.map(t=>({n,t}))).sort((a,b)=>b.t.exit-a.t.exit).slice(0,100);
+ for(const {n,t} of closed)addRow(el('recent'),[n,stamp(t.entered),stamp(t.exit),'SHORT',fmt(t.entry),fmt(t.exitPrice),3,t.why,t.net,t.stress,fmt(t.R),fmt(t.stressR)],[8,9]);
+ if(!closed.length)empty(el('recent'),12,'No closed trades yet.');
+ const opened=filtered.filter(([n,a])=>a.position);
+ for(const [n,a,m] of opened)addRow(el('open'),[n,stamp(a.position.entered),fmt(a.position.entry),fmt(a.position.stop),stamp(a.position.due),m.openPnl,stamp(m.lastMark)],[5]);
+ if(!opened.length)empty(el('open'),7,'No open positions.');
+}
+el('book').addEventListener('change',render);
+let running=false;async function update(){if(running)return;running=true;try{
+ const results=await Promise.allSettled(['https://raw.githubusercontent.com/971jawad/quant-lab-2/main/docs/gold-short/state.json','state.json'].map(async(url)=>{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);const s=await r.json();if(!s.accounts||!s.updated)throw Error('invalid ledger');return {s,url}}));
+ const selected=results.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>Date.parse(b.s.updated)-Date.parse(a.s.updated))[0];
+ if(!selected)throw Error('ledger not accessible');
+ if(!ledger||Date.parse(selected.s.updated)>=Date.parse(ledger.updated))ledger=selected.s;
+ el('state').textContent=ledger.status+' • ledger updated '+ledger.updated+' • last observed quote '+(ledger.lastQuote?stamp(ledger.lastQuote)+' UTC':'none')+' • refresh checked '+stamp(Date.now())+' UTC';
+ render();
+ }catch(e){el('state').textContent='Refresh failed: '+e.message+(ledger?' • showing last retrieved ledger, '+ledger.updated:'')}finally{running=false}}
 update();setInterval(update,60000);
-</script>
+</script></html>
