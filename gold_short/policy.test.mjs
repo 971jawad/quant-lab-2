@@ -28,7 +28,7 @@ test('observed ask stop gap and both costs; duplicate quotes are ignored',()=>{
  let s=initial('fixture','fixture');enter(s,q(),[t,4001,4000],t);
  mark(s,[t+1000,4015,4014]);let a=s.accounts[names[0]],z=a.trades[0];
  assert.equal(z.exitPrice,4015);assert.equal(z.why,'STOP');assert.equal(a.position,null);
- assert.equal(z.net,3*(-15-.0004*8015));assert.equal(z.stress,3*(-15-.0008*8015));
+ assert.ok(Math.abs(z.net-3*(-15-.0004*8015))<1e-9);assert.ok(Math.abs(z.stress-3*(-15-.0008*8015))<1e-9);
  assert.equal(mark(s,[t+1000,4015,4014]),false);assert.equal(a.trades.length,1);
 });
 test('time exit uses actual fresh ask after due, not historical close',()=>{
