@@ -1,0 +1,75 @@
+name: Gold short selective prospective paper
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gold-short-paper.yml'
+      - 'gold_short/**'
+  workflow_run:
+    workflows: ['Gold M15 prospective paper']
+    types: [completed]
+  schedule:
+    - cron: '19 * * * *'
+    - cron: '49 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: gold-short-paper-v1
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 185
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned quote adapter
+        run: npm install --prefix gold_short --no-save --package-lock=false dukascopy-node@1.52.0
+      - name: Test frozen sidecar
+        run: node --check gold_short/observer.mjs && node --test gold_short/policy.test.mjs
+      - name: Observe and persist separate paper books
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'gold-short-paper[bot]'
+          git config user.email 'gold-short-paper@users.noreply.github.com'
+          deadline=$(( $(date +%s) + 10800 ))
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            synced=0
+            for attempt in 1 2 3; do
+              if git pull --ff-only origin main; then synced=1; break; fi
+              sleep 3
+            done
+            test "$synced" -eq 1
+            rc=0
+            timeout --kill-after=10s 140s node gold_short/observer.mjs || rc=$?
+            echo "Gold short observation $(date -u +%FT%TZ), exit $rc"
+            if [ "$rc" -ne 0 ]; then
+              echo "::warning::Observation degraded; no synthesized tick or backfill."
+            fi
+            if [ -f docs/gold-short/state.json ]; then
+              git add docs/gold-short/state.json
+              if ! git diff --cached --quiet; then
+                git commit -m 'Record short selective paper observation'
+                pushed=0
+                for attempt in 1 2 3; do
+                  if git pull --rebase origin main && git push origin HEAD:main; then pushed=1; break; fi
+                  sleep 3
+                done
+                test "$pushed" -eq 1
+              fi
+            fi
+            now=$(date +%s)
+            next=$(( ((now - 35) / 300 + 1) * 300 + 35 ))
+            if [ "$rc" -ne 0 ] && [ $(( now % 900 )) -lt 120 ]; then
+              retry=$(( (now / 60 + 1) * 60 + 10 ))
+              if [ "$retry" -lt "$next" ] && [ $(( retry % 900 )) -lt 150 ]; then next=$retry; fi
+            fi
+            if [ "$next" -ge "$deadline" ]; then break; fi
+            sleep "$(( next - now ))"
+          done
