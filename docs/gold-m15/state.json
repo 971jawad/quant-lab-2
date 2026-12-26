@@ -174534,10 +174534,15 @@
       "at": "2026-12-26T00:01:06.090Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-26T00:02:36.382Z",
+      "status": "ERROR",
+      "message": "TimeoutError: The operation was aborted due to timeout"
     }
   ],
   "lastBoundary": 1798137000000,
-  "status": "STALE_QUOTE",
-  "updated": "2026-12-26T00:01:06.090Z",
+  "status": "ERROR",
+  "updated": "2026-12-26T00:02:36.382Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
