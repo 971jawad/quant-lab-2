@@ -139,7 +139,7 @@ def orders(x):
     return pd.DataFrame(candidates),selectable
 
 
-def account(x,plan,fee=2,delay=False,quoted=False):
+def account(x,plan,fee=2,delay=False,quoted=False,brake=None):
     """One intraday account. Reuse only after closure. Realized losses reduce the next order."""
     start=x.entryUTC+pd.to_timedelta(int(delay),unit='min')
     entry=x.late_entry if delay else x.entry
@@ -148,6 +148,7 @@ def account(x,plan,fee=2,delay=False,quoted=False):
         shorts=x.bid
         long_pnl=1e4*(x.close_bid/longs-1)-fee*(1+x.close_bid/longs)
         short_pnl=1e4*(1-x.close_ask/shorts)-fee*(1+x.close_ask/shorts)
+        assert (x.close_ask>=x.close_bid).all() and x.ask.isna().equals(x.bid.isna())
         available=longs.notna().values
     else:
         ratio=x.exit/entry
@@ -159,6 +160,7 @@ def account(x,plan,fee=2,delay=False,quoted=False):
     blocked=np.zeros_like(P,dtype=bool)
     free=np.zeros(P.shape[1],dtype='int64')
     balance=np.full(P.shape[1],10000.)
+    peak=balance.copy()
     starts=pd.DatetimeIndex(start).as_unit('ns').asi8
     exits=pd.DatetimeIndex(x.exitUTC).as_unit('ns').asi8
     a,b=long_pnl.to_numpy(),short_pnl.to_numpy()
@@ -170,16 +172,20 @@ def account(x,plan,fee=2,delay=False,quoted=False):
         active=(row!=0.)&~blocked[i]
         free[active]=exits[i]
         exposure[i]=np.where(active,abs(row)*np.minimum(np.minimum(balance,opening),1e4).clip(0),0)
+        if brake is not None:
+            draw=1-balance/peak
+            exposure[i]*=np.where(brake,np.where(draw>=.10,.25,np.where(draw>=.05,.5,1.)),1.)
         dollars[i]=exposure[i]*np.where(row>0,a[i],b[i])/1e4
         balance+=dollars[i]
+        if brake is not None:peak=np.maximum(peak,balance)
     equity=1e4+dollars.cumsum(axis=0)
     dd=1-equity/np.maximum.accumulate(equity.clip(min=1e4),axis=0)
     assert np.isfinite(dollars).all() and exposure.max()<=2e4
     return dollars,exposure,dd,blocked
 
 
-def stats(x,plan,span,fee=2,delay=False,quoted=False):
-    d,exposure,dd,blocked=account(x,plan,fee,delay,quoted)
+def stats(x,plan,span,fee=2,delay=False,quoted=False,brake=None):
+    d,exposure,dd,blocked=account(x,plan,fee,delay,quoted,brake)
     cal=pd.bdate_range(*span)
     day=pd.DataFrame(d,index=x.date,columns=plan.columns).groupby(level=0).sum().reindex(cal,fill_value=0)
     week=day.resample('W-FRI').sum()

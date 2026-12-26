@@ -63,3 +63,9 @@ if Path('refinement/scores.csv').exists():
     from refinement.archive_results import record as record_refinements
     with sqlite3.connect('memory.sqlite') as research_db:
         print('V12 evidence rows',record_refinements(research_db))
+
+# V13 keeps quarterly inputs, losing branches and execution checks.
+if Path('frontier/scores.csv').exists():
+    from frontier.archive_results import record as record_frontier
+    with sqlite3.connect('memory.sqlite') as research_db:
+        print('V13 evidence rows',record_frontier(research_db))
