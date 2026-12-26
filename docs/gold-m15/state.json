@@ -174569,10 +174569,15 @@
       "at": "2026-12-26T00:20:21.456Z",
       "status": "ERROR",
       "message": "Error: Request failed with status 503 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798243200000"
+    },
+    {
+      "at": "2026-12-26T00:25:22.279Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1798137000000,
-  "status": "ERROR",
-  "updated": "2026-12-26T00:20:21.456Z",
+  "status": "STALE_QUOTE",
+  "updated": "2026-12-26T00:25:22.279Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
