@@ -87742,7 +87742,12 @@
       "at": "2026-12-26T00:17:11.389Z",
       "status": "ERROR",
       "message": "Error: Request failed with status 504 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798243200000"
+    },
+    {
+      "at": "2026-12-26T00:21:06.353Z",
+      "status": "ERROR",
+      "message": "TimeoutError: The operation was aborted due to timeout"
     }
   ],
-  "updated": "2026-12-26T00:17:11.389Z"
+  "updated": "2026-12-26T00:21:06.353Z"
 }
