@@ -87747,7 +87747,12 @@
       "at": "2026-12-26T00:21:06.353Z",
       "status": "ERROR",
       "message": "TimeoutError: The operation was aborted due to timeout"
+    },
+    {
+      "at": "2026-12-26T00:25:35.659Z",
+      "status": "ERROR",
+      "message": "Error: Request failed with status 503 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798243200000"
     }
   ],
-  "updated": "2026-12-26T00:21:06.353Z"
+  "updated": "2026-12-26T00:25:35.659Z"
 }
