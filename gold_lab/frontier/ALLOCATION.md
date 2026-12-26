@@ -1,0 +1,7 @@
+# Retrospective allocation comparison
+
+Use the options-adjusted New York signal and the two original Asian signals as three distinct, non-overlapping sleeves. Store weekly returns at 1× sleeve size for the reference and double cost, trade counts and latest settlement in SQLite. Query only fully settled weeks ending before a seven-day embargo, up to 156 weeks. Keep the July 2026 fit for the extension. Require 12 trades per sleeve for Kelly. Compare full sleeves, equal standalone volatility budgets, a common volatility target, an eligibility-only switch and 1/8 and 1/4 covariance Kelly. Include unbraked Kelly and apply the same prior-loss brake to other controls for comparison.
+
+Kelly uses a half-standard-error discount to the base mean from four-week blocks. Require positive net double-cost returns. Shrink correlations halfway toward zero, floor weekly volatility at 10 bp and constrain each multiplier to [0,1]. Equal standalone risk caps each sleeve at 50 bp weekly volatility divided by the square root of three. Common targeting caps projected portfolio volatility at 50 bp weekly. Halve new size from a 5% closed drawdown and quarter it from 10%. No extra leverage. Run block simulations with fixed historical forecasts. Include intratrade excursions in a separate drawdown check.
+
+This comparison uses the same market observations that motivated the study. It cannot promote a challenger. Record losing configurations as well as winners.
