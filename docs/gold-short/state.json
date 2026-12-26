@@ -4,7 +4,7 @@
   "started": "2026-12-25T16:47:05.917Z",
   "lastBoundary": 0,
   "lastQuote": 0,
-  "status": "STALE_QUOTE",
+  "status": "ERROR",
   "source": "Dukascopy synchronized finalized bid M15, finalized gold ask M15 for trailing close, observed bid/ask ticks only for fills; three troy ounces; 4bp/side plus observed spread; stress 8bp/side; no broker orders",
   "accounts": {
     "SHORT-D": {
@@ -87732,7 +87732,12 @@
       "at": "2026-12-26T00:10:36.523Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-26T00:16:05.272Z",
+      "status": "ERROR",
+      "message": "TimeoutError: The operation was aborted due to timeout"
     }
   ],
-  "updated": "2026-12-26T00:10:36.523Z"
+  "updated": "2026-12-26T00:16:05.272Z"
 }
