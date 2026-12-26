@@ -174564,10 +174564,15 @@
       "at": "2026-12-26T00:17:35.719Z",
       "status": "ERROR",
       "message": "TimeoutError: The operation was aborted due to timeout"
+    },
+    {
+      "at": "2026-12-26T00:20:21.456Z",
+      "status": "ERROR",
+      "message": "Error: Request failed with status 503 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798243200000"
     }
   ],
   "lastBoundary": 1798137000000,
   "status": "ERROR",
-  "updated": "2026-12-26T00:17:35.719Z",
+  "updated": "2026-12-26T00:20:21.456Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
