@@ -1,0 +1,3 @@
+# Additional Asian test after the common panel ends
+
+The V12 decision series ends on November 6, 2026. The XAU and USD/CNH sources cover the next five weeks through December 11. Before reading those Asian outcomes, fix the full local-plus-three-family model with the July fits and second-prior indicators. Evaluate AM alone, PM alone, both and both with the already defined volatility cap. Include the stricter agreement rule and its capped version for completeness. Use the same clocks and 2, 4, 8 bp costs per side. Show every trade. This small follow-on is unique to this study's Asian model and supplies no New York or portfolio evidence. The gold history was already accessible, so this does not qualify as live or independently sequestered data.
