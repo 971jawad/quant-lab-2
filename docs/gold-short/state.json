@@ -92072,7 +92072,12 @@
       "at": "2026-12-27T19:25:36.223Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-27T19:30:36.116Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2026-12-27T19:25:36.223Z"
+  "updated": "2026-12-27T19:30:36.116Z"
 }
