@@ -90702,7 +90702,12 @@
       "at": "2026-12-27T05:25:36.462Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-27T05:30:36.004Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2026-12-27T05:25:36.462Z"
+  "updated": "2026-12-27T05:30:36.004Z"
 }
