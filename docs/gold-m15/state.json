@@ -177364,10 +177364,15 @@
       "at": "2026-12-27T03:50:27.967Z",
       "status": "ERROR",
       "message": "Error: Request failed with status 504 for https://jetta.dukascopy.com/v1/ticks/XAU-USD?from=1798340400000"
+    },
+    {
+      "at": "2026-12-27T03:55:21.430Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1798137000000,
-  "status": "ERROR",
-  "updated": "2026-12-27T03:50:27.967Z",
+  "status": "STALE_QUOTE",
+  "updated": "2026-12-27T03:55:21.430Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
