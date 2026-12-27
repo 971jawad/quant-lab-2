@@ -178744,10 +178744,15 @@
       "at": "2026-12-27T17:25:20.659Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-27T17:30:21.271Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1798137000000,
   "status": "STALE_QUOTE",
-  "updated": "2026-12-27T17:25:20.659Z",
+  "updated": "2026-12-27T17:30:21.271Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
