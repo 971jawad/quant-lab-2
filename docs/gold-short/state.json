@@ -91522,7 +91522,12 @@
       "at": "2026-12-27T14:01:11.135Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-27T14:02:11.631Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2026-12-27T14:01:11.135Z"
+  "updated": "2026-12-27T14:02:11.631Z"
 }
