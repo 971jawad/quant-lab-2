@@ -90892,7 +90892,12 @@
       "at": "2026-12-27T07:17:11.260Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2026-12-27T07:20:36.612Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2026-12-27T07:17:11.260Z"
+  "updated": "2026-12-27T07:20:36.612Z"
 }
