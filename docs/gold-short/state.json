@@ -3,7 +3,7 @@
   "codeHash": "1a833a9ecc0c166d4a78133a011dcbe0b87a8aa6a011ad9549c90d8ff9265921",
   "started": "2026-12-25T16:47:05.917Z",
   "lastBoundary": 1798495200000,
-  "lastQuote": 1798498829656,
+  "lastQuote": 1798498870354,
   "status": "DATA_GAP",
   "source": "Dukascopy synchronized finalized bid M15, finalized gold ask M15 for trailing close, observed bid/ask ticks only for fills; three troy ounces; 4bp/side plus observed spread; stress 8bp/side; no broker orders",
   "accounts": {
@@ -1466,6 +1466,10 @@
         },
         {
           "t": 1798498829656,
+          "equity": 10000
+        },
+        {
+          "t": 1798498870354,
           "equity": 10000
         }
       ]
@@ -2930,6 +2934,10 @@
         {
           "t": 1798498829656,
           "equity": 10000
+        },
+        {
+          "t": 1798498870354,
+          "equity": 10000
         }
       ]
     },
@@ -4392,6 +4400,10 @@
         },
         {
           "t": 1798498829656,
+          "equity": 10000
+        },
+        {
+          "t": 1798498870354,
           "equity": 10000
         }
       ]
@@ -89294,10 +89306,10 @@
       [
         1798497900000,
         1.06694,
-        1.06702,
+        1.06707,
         1.0669,
-        1.06699,
-        78.3
+        1.06693,
+        109.32
       ]
     ],
     "xauusdAsk": [
@@ -105756,7 +105768,39 @@
       "matched": 3463,
       "lastMatched": "2026-12-28T21:45:00.000Z",
       "lastAsk": "2026-12-28T21:45:00.000Z"
+    },
+    {
+      "at": "2026-12-28T23:01:11.446Z",
+      "status": "CANDLE_REVISION_ACCEPTED",
+      "instrument": "eurusd",
+      "candle": "2026-12-28T22:45:00.000Z",
+      "previous": [
+        1798497900000,
+        1.06694,
+        1.06702,
+        1.0669,
+        1.06699,
+        78.3
+      ],
+      "revised": [
+        1798497900000,
+        1.06694,
+        1.06707,
+        1.0669,
+        1.06693,
+        109.32
+      ],
+      "confirmedAt": "2026-12-28T23:01:11.425Z",
+      "method": "two uncached observations of same provider"
+    },
+    {
+      "at": "2026-12-28T23:01:11.451Z",
+      "status": "DATA_GAP",
+      "boundary": "2026-12-28T23:00:00.000Z",
+      "matched": 3463,
+      "lastMatched": "2026-12-28T21:45:00.000Z",
+      "lastAsk": "2026-12-28T21:45:00.000Z"
     }
   ],
-  "updated": "2026-12-28T23:00:36.020Z"
+  "updated": "2026-12-28T23:01:11.451Z"
 }
