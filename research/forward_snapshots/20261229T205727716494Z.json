@@ -1,0 +1,92 @@
+{
+  "generated_utc": "2026-12-29T20:57:27.716494+00:00",
+  "data_as_of": "2026-12-28",
+  "input_and_engine_sha256": "2ef1da8156300a2e561ec0fa3d14051a69962813b1941b9d9d8e2b361aa7b43d",
+  "positions": [
+    {
+      "market": "XAUUSD",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 160,
+      "direction": -1.0,
+      "next_open_exposure": -0.35960372926584905,
+      "side": "SHORT",
+      "last_close": 3642.639256746434,
+      "status": "READY"
+    },
+    {
+      "market": "MNQ",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 160,
+      "direction": 0.0,
+      "next_open_exposure": 0.11024786273456444,
+      "side": "LONG",
+      "last_close": 28104.342370575185,
+      "status": "READY"
+    },
+    {
+      "market": "ES",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": 1.0,
+      "next_open_exposure": 0.06475809424764986,
+      "side": "LONG",
+      "last_close": 7447.5268733505145,
+      "status": "READY"
+    },
+    {
+      "market": "EURUSD",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": -1.0,
+      "next_open_exposure": -0.26883731881597767,
+      "side": "SHORT",
+      "last_close": 1.0665543370587536,
+      "status": "READY"
+    },
+    {
+      "market": "USDJPY",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 80,
+      "direction": 1.0,
+      "next_open_exposure": 0.12454139830617852,
+      "side": "LONG",
+      "last_close": 162.6360040765074,
+      "status": "READY"
+    },
+    {
+      "market": "WTIUSD",
+      "as_of": "2023-12-01",
+      "age_days": 1124,
+      "fresh": false,
+      "lookback": 240,
+      "direction": -1.0,
+      "next_open_exposure": 0.0,
+      "side": "FLAT",
+      "last_close": 74.362,
+      "status": "RETIRED LEGACY FEED"
+    },
+    {
+      "market": "JPXJPY",
+      "as_of": "2026-12-28",
+      "age_days": 1,
+      "fresh": true,
+      "lookback": 240,
+      "direction": 1.0,
+      "next_open_exposure": 0.07013649951477237,
+      "side": "LONG",
+      "last_close": 60465.0496208978,
+      "status": "READY"
+    }
+  ],
+  "operational": "READY"
+}
