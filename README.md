@@ -8,6 +8,8 @@ An independent audit and repair of [971jawad/quant-lab](https://github.com/971ja
 
 These are a new simulation, not a revalidation of the original ten-leg champion. The unverified event leg is excluded. The code places no orders and these figures do not include verified financing, borrow, futures rolls, real broker fills, or interest on cash. No pristine holdout remains in the existing data.
 
+[New York gold paper comparison](https://971jawad.github.io/quant-lab-2/gold-ny/) tracks V12 and GVZ sizing in isolated simulated accounts. [Forward test rules](gold_lab/NY_PAPER.md)
+
 ## Run locally
 
 Python 3.12 is the tested runtime. No credentials or network access are needed for an offline rebuild.

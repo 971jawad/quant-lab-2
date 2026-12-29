@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold · New York paper comparison</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f3ef;color:#182f30;margin:0;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:32px 4% 50px}header{border-top:4px solid #22544f;padding-top:18px}
+h1,h2{font:normal clamp(32px,5vw,51px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:14px 0}h2{font-size:26px}
+p{margin:7px 0 14px;max-width:78ch}small,.sub{color:#475d5e;font-size:14px}.kicker{text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:.13em;color:#356761}
+section,.card{background:#fffefa;border:1px solid #d7ded9;padding:clamp(15px,3vw,24px);border-radius:12px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{margin:0}.v13{border-top:4px solid #196459}.v12{border-top:4px solid #996929}
+.head{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.big{display:block;font-size:32px;letter-spacing:-.03em}dl{display:grid;grid-template-columns:auto 1fr;gap:5px;font-size:14px;margin-bottom:0}dd{text-align:right;margin:0;font-weight:600}
+a{color:#086254}button{border-radius:6px;padding:7px 16px;color:#134f45;background:white;border:1px solid #67928a;font:inherit;cursor:pointer}
+#status{font-size:20px;font-weight:600}.note{border-left:4px solid #b77928;padding:10px 14px;background:#fbf2e1;color:#624817;font-size:15px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:9px;border-bottom:1px solid #e2e5df}td:first-child,th:first-child{text-align:left;padding-left:0}
+[hidden]{display:none!important}@media(max-width:630px){.grid{grid-template-columns:1fr}main{padding:18px 4%}body{font-size:15px}}
+</style></head><body>
+<main>
+<header><div class="kicker">XAU/USD &nbsp; / &nbsp; Forward test &nbsp; / &nbsp; Paper only</div>
+<h1>New York gold</h1>
+<p>Does implied volatility improve position sizing? Two simulated $10,000 accounts use the same entries and exits. V13 adjusts exposure using the GVZ gold volatility index.</p>
+</header>
+<section aria-live="polite"><div class="head"><div id="status">Loading observations…</div><button id="refresh">Refresh</button></div>
+<div id="asof" class="sub"></div><p id="message"></p><div id="feed" class="sub"></div></section>
+<div id="results" hidden>
+<div class="grid" id="cards"></div>
+<section><div class="kicker">Paired results</div><h2 id="difference"></h2>
+<p id="sample"></p>
+<div class="scroll"><table id="trades" hidden><thead><tr><th>New York date</th><th>Side</th><th>V12 net</th><th>V13 net</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+<p class="note">No capital is connected. Each trade pays the observed spread and 1 basis point per fill. Stress P&amp;L uses the same quantities with twice the spread and 2 basis points per fill. A profitable start can reflect chance.</p>
+</section>
+<section><div class="kicker">Audit trail</div><h2>Latest observations</h2>
+<div class="scroll"><table id="events"><thead><tr><th>Time · UTC</th><th>Event</th><th>Bid</th><th>Ask</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">The ledger updates at decisions and periodically while a position is open. Publication can lag the observer. A feed check is never a trade.</p>
+</section></div>
+<section><div class="kicker">Frozen rules</div><p>Weekdays at 08:45 New York time, the model checks completed gold and silver minutes for volatility expansion and a directional forecast above 8 basis points in magnitude. It can enter at 08:46 or skip the day. Winners are reassessed from 90 minutes. The scheduled holding limit is four hours.</p>
+<p class="sub">Actual paper exits can be late when data or automation is unavailable. Drawdown is measured at observed marks. There is no guaranteed stop. The New York test excludes the Asian models and Kelly allocation.</p>
+<a href="state.json">Ledger</a> &nbsp;·&nbsp; <a href="https://github.com/971jawad/quant-lab-2/actions/workflows/gold-ny-paper.yml">Runs</a> &nbsp;·&nbsp; <a href="https://github.com/971jawad/quant-lab-2/tree/main/gold_ny">Rules</a> &nbsp;·&nbsp; <a href="../gold-m15/">Other gold accounts</a></section>
+</main>
+<script>
+const id=s=>document.getElementById(s), money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}), stamp=d=>new Date(d).toISOString().slice(0,19).replace('T',' '),friendly=s=>s.toLowerCase().replaceAll('_',' ');
+function table(key,rows){
+ const tb=id(key).querySelector('tbody');tb.replaceChildren();
+ for(let row of rows){let tr=tb.insertRow();for(let value of row)tr.insertCell().textContent=value}
+}
+function show(s){
+ const a=s.books.V12,b=s.books.V13,n=b.trades.length,p=s.position;
+ if(n!==a.trades.length||b.trades.some((t,i)=>t.entry!==a.trades[i].entry||t.exit!==a.trades[i].exit))throw Error('Unmatched ledger');
+ id('results').hidden=false;
+ id('status').textContent=(p?'Open '+(p.side>0?'long':'short'):'Flat')+' · '+friendly(s.status);
+ id('asof').textContent='Last update '+stamp(s.updated)+' UTC';
+ id('message').textContent=p?'Observed entry '+stamp(p.entryAt)+' UTC at '+money(p.entryPrice)+'. Scheduled holding limit '+stamp(p.scheduled+240*60000)+' UTC.':n?'Both accounts are flat.':'No paper trades have closed. Both accounts are flat.';
+ const recent=s.observations.slice().reverse(),q=recent.find(o=>o.quote)?.quote||p?.lastMark;
+ id('feed').textContent=q?'Last displayed quote at '+stamp(q.ms)+' UTC · Bid '+q.bid.toFixed(3)+' / Ask '+q.ask.toFixed(3):'';
+ id('cards').replaceChildren();
+ for(const [name,book] of Object.entries(s.books)){
+  const box=document.createElement('div');box.className='card '+name.toLowerCase();
+  const caption=document.createElement('div');caption.className='kicker';caption.textContent=name=='V12'?'V12 · Control':'V13 · GVZ sizing';box.append(caption);
+  const big=document.createElement('b');big.className='big';big.textContent=money(book.equity);box.append(big);
+  const dl=document.createElement('dl');
+  for(const [label,val] of [['Realized net',money(book.balance-10000)],['Open P&L',money(book.equity-book.balance)],['Entry notional',money(p?.fills[name].notional||0)],['Closed trades',n],['Stress net · closed',money(book.trades.reduce((u,v)=>u+v.stressPnl,0))],['Observed drawdown',(100*book.maxObservedDD).toFixed(2)+'%']]){
+    let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=val;dl.append(dt,dd)
+  }box.append(dl);id('cards').append(box);
+ }
+ id('difference').textContent=n?money(b.balance-a.balance)+' · V13 minus V12':'Waiting for the first paired close';
+ const changes=b.trades.filter((v,i)=>v.tier!==a.trades[i].tier).length;
+ id('sample').textContent='Closed pairs · '+n+'   /   Different size tiers · '+changes+'   /   Missed entries · '+recent.filter(o=>o.event==='MISSED_ENTRY').length;
+ id('trades').hidden=!n;
+ table('trades',b.trades.map((v,i)=>[v.day,v.side>0?'Long':'Short',money(a.trades[i].pnl),money(v.pnl),money(v.pnl-a.trades[i].pnl)]).reverse());
+ table('events',recent.slice(0,12).map(o=>[stamp(o.at),friendly(o.event),o.quote?.bid.toFixed(3)||'—',o.quote?.ask.toFixed(3)||'—']));
+}
+async function update(){
+ try{const r=await fetch('state.json',{cache:'no-store'});if(!r.ok)throw Error('Ledger unavailable');show(await r.json())}
+ catch(e){id('status').textContent='Unable to verify the ledger';id('results').hidden=true;for(let k of ['asof','message','feed'])id(k).textContent=''}
+}
+id('refresh').onclick=update;update();
+</script></body></html>

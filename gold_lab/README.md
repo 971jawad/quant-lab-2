@@ -2,6 +2,8 @@
 
 This is a research simulator. It cannot submit orders or modify the DIV6, DIV8 or DIV9 accounts. The separate Pages repair is in commit 75b1080.
 
+[New York paper comparison](NY_PAPER.md) tracks two separate simulated accounts on live quotes. [Paper dashboard](https://971jawad.github.io/quant-lab-2/gold-ny/)
+
 [V13 gold research](frontier/README.md) tests volatility-based sizing, two Shanghai windows, tick execution and quarterly portfolio weights. [Interactive report](frontier/report.html)
 
 [V12 gold research](refinement/README.md) measures the separate and combined effects of entry selection and variable exposure. [Interactive report](refinement/report.html)
