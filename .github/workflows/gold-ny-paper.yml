@@ -1,0 +1,46 @@
+name: Gold New York paired paper
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gold-ny-paper.yml'
+      - 'gold_ny/**'
+  schedule:
+    # The observer waits for 08:45 in America/New_York. Extra launches recover interruptions.
+    - cron: '12 12,13 * * 1-5'
+    - cron: '19 15,17,18,20 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: gold-ny-paired-paper-v1
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned data and numerical libraries
+        run: |
+          python -m pip install -q -r gold_ny/requirements.txt
+          npm ci --prefix gold_ny --ignore-scripts --no-audit --no-fund
+      - name: Test isolated paper accounts
+        run: python gold_ny/checks.py
+      - name: Observe live prices and persist the paired ledger
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          git config user.name 'gold-new-york-paper[bot]'
+          git config user.email 'gold-new-york-paper@users.noreply.github.com'
+          args=(--publish)
+          if [[ "$EVENT" == "push" ]]; then args+=(--probe); fi
+          python -u gold_ny/observer.py "${args[@]}"
