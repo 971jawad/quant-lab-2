@@ -3,7 +3,7 @@
   "started": "2026-12-29T14:47:02.787Z",
   "registeredMs": 1798555622787,
   "fingerprint": "93f0aeb936f8cb1928c745e98ebe07f2f2b3c8565e8bd8b6939ce1d737d39385",
-  "status": "FEED_CHECK",
+  "status": "MISSED_ENTRY",
   "data": "Dukascopy M1 bid/ask midpoints and observed ticks, FRED, Cboe and GLD",
   "execution": "Paper only. Observed spread plus 1 bp per fill. Stress doubles the spread and the extra fee.",
   "volatility": {
@@ -67,7 +67,8 @@
     "2026-12-24": 0.000379270285681519,
     "2026-12-25": null,
     "2026-12-28": 0.0004251955571823807,
-    "2026-12-29": 0.0003908844803391727
+    "2026-12-29": 0.0003908844803391727,
+    "2026-12-30": 0.00042862360107863597
   },
   "observations": [
     {
@@ -107,6 +108,25 @@
       "through": "2026-12-29T13:45:00.000Z",
       "gold": 120,
       "silver": 120
+    },
+    {
+      "at": "2026-12-30T19:26:28.619Z",
+      "event": "MISSED_ENTRY",
+      "day": "2026-12-30",
+      "quote": {
+        "ms": 1798658788194,
+        "bid": 3529.195,
+        "ask": 3529.585
+      },
+      "asof": {
+        "yield": "2026-12-23",
+        "dollar": "2026-12-23",
+        "gvz": "2026-12-28",
+        "gld": "2026-12-28"
+      },
+      "through": "2026-12-30T13:45:00.000Z",
+      "gold": 120,
+      "silver": 120
     }
   ],
   "position": null,
@@ -126,6 +146,6 @@
       "trades": []
     }
   },
-  "updated": "2026-12-29T14:48:33.737Z",
-  "lastSession": "2026-12-29"
+  "updated": "2026-12-30T19:26:28.619Z",
+  "lastSession": "2026-12-30"
 }
