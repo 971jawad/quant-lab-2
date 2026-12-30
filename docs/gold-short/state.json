@@ -3,7 +3,7 @@
   "codeHash": "1a833a9ecc0c166d4a78133a011dcbe0b87a8aa6a011ad9549c90d8ff9265921",
   "started": "2026-12-25T16:47:05.917Z",
   "lastBoundary": 1798642800000,
-  "lastQuote": 1798642836077,
+  "lastQuote": 1798643135352,
   "status": "MONITORING",
   "source": "Dukascopy synchronized finalized bid M15, finalized gold ask M15 for trailing close, observed bid/ask ticks only for fills; three troy ounces; 4bp/side plus observed spread; stress 8bp/side; no broker orders",
   "accounts": {
@@ -11,7 +11,7 @@
       "equity": 10000,
       "stressEquity": 10000,
       "peak": 10000,
-      "maxDD": 0,
+      "maxDD": 0.0007726848000000341,
       "position": {
         "entry": 3557.155,
         "entered": 1798642836077,
@@ -3985,6 +3985,10 @@
         {
           "t": 1798642836077,
           "equity": 10000
+        },
+        {
+          "t": 1798643135352,
+          "equity": 9992.273152
         }
       ]
     },
@@ -3992,7 +3996,7 @@
       "equity": 10000,
       "stressEquity": 10000,
       "peak": 10000,
-      "maxDD": 0,
+      "maxDD": 0.0007726848000000341,
       "position": {
         "entry": 3557.155,
         "entered": 1798642836077,
@@ -7966,6 +7970,10 @@
         {
           "t": 1798642836077,
           "equity": 10000
+        },
+        {
+          "t": 1798643135352,
+          "equity": 9992.273152
         }
       ]
     },
@@ -7973,7 +7981,7 @@
       "equity": 10000,
       "stressEquity": 10000,
       "peak": 10000,
-      "maxDD": 0,
+      "maxDD": 0.0007726848000000341,
       "position": {
         "entry": 3557.155,
         "entered": 1798642836077,
@@ -11947,6 +11955,10 @@
         {
           "t": 1798642836077,
           "equity": 10000
+        },
+        {
+          "t": 1798643135352,
+          "equity": 9992.273152
         }
       ]
     }
@@ -131174,7 +131186,14 @@
         "SHORT-EARLY-OR",
         "SHORT-STRENGTH-15"
       ]
+    },
+    {
+      "at": "2026-12-30T15:05:35.960Z",
+      "status": "MONITORING",
+      "quoteAt": "2026-12-30T15:05:35.352Z",
+      "ask": 3556.885,
+      "bid": 3556.445
     }
   ],
-  "updated": "2026-12-30T15:00:36.329Z"
+  "updated": "2026-12-30T15:05:35.960Z"
 }
