@@ -15,6 +15,19 @@ a{color:#086254}button{border-radius:6px;padding:7px 16px;color:#134f45;backgrou
 #status{font-size:20px;font-weight:600}.note{border-left:4px solid #b77928;padding:10px 14px;background:#fbf2e1;color:#624817;font-size:15px}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:9px;border-bottom:1px solid #e2e5df}td:first-child,th:first-child{text-align:left;padding-left:0}
 [hidden]{display:none!important}@media(max-width:630px){.grid{grid-template-columns:1fr}main{padding:18px 4%}body{font-size:15px}}
+@media(max-width:630px){
+#sessions,#sessions tbody{display:block;white-space:normal}
+#sessions thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#sessions tr{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;border-top:1px solid #dae0da}
+#sessions td{padding:1px 0;border:none;text-align:left}
+#sessions td:nth-child(-n+2){grid-column:1/-1}
+#sessions td:first-child{font-size:13px;color:#48645c}
+#sessions td:nth-child(2){font-weight:600;margin-bottom:7px}
+#sessions td::before{display:block;font-size:12px;color:#48645c}
+#sessions td:nth-child(3)::before{content:"Volatility"}
+#sessions td:nth-child(4)::before{content:"Required"}
+#sessions td:nth-child(5)::before{content:"Forecast"}
+}
 </style></head><body>
 <main>
 <header><div class="kicker">XAU/USD &nbsp; / &nbsp; Forward test &nbsp; / &nbsp; Paper only</div>
@@ -24,6 +37,11 @@ a{color:#086254}button{border-radius:6px;padding:7px 16px;color:#134f45;backgrou
 <section aria-live="polite"><div class="head"><div id="status">Loading observations…</div><button id="refresh">Refresh</button></div>
 <div id="asof" class="sub"></div><p id="message"></p><div id="feed" class="sub"></div></section>
 <div id="results" hidden>
+<section><div class="kicker">New York session log</div>
+<h2>What happened at the entry window?</h2>
+<p id="session" class="sub"></p>
+<div class="scroll"><table id="sessions"><thead><tr><th>Date</th><th>Outcome</th><th>Volatility</th><th>Required</th><th>Forecast</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">Volatility is the standard deviation of the last 60 one-minute returns in basis points. It must exceed the prior 75th percentile before the model tests direction. A dash means the forecast was unavailable or unnecessary. A missed check counts as a coverage failure, even if a later review rules out a trade.</p></section>
 <div class="grid" id="cards"></div>
 <section><div class="kicker">Paired results</div><h2 id="difference"></h2>
 <p id="sample"></p>
@@ -44,13 +62,63 @@ function table(key,rows){
  const tb=id(key).querySelector('tbody');tb.replaceChildren();
  for(let row of rows){let tr=tb.insertRow();for(let value of row)tr.insertCell().textContent=value}
 }
+const bp=x=>Number.isFinite(x)?x.toFixed(2)+' bp':'—';
+function threshold(s,day){
+ const values=[],cursor=new Date(day+'T00:00:00Z');
+ for(let i=0;i<60;){
+   cursor.setUTCDate(cursor.getUTCDate()-1);
+   if([0,6].includes(cursor.getUTCDay()))continue;
+   i++;
+   const v=s.volatility[cursor.toISOString().slice(0,10)];
+   if(Number.isFinite(v)&&v>0)values.push(v);
+ }
+ if(values.length<30)return undefined;
+ values.sort((a,b)=>a-b);
+ const x=(values.length-1)*.75,j=Math.floor(x);
+ return values[j]+(x-j)*(values[Math.ceil(x)]-values[j]);
+}
+function sessions(s){
+ const days=new Map();
+ for(const o of s.observations){
+   if(!o.day||o.event==='FEED_CHECK')continue;
+   const item=days.get(o.day)||{day:o.day};
+   if(o.event==='DECISION')item.signal=o;
+   item.event=o.event;
+   days.set(o.day,item);
+ }
+ for (const t of s.books.V12.trades)days.set(t.day,{...days.get(t.day),day:t.day,event:'CLOSED'});
+ if(s.position)days.set(s.position.day,{...days.get(s.position.day),day:s.position.day,event:'OPEN'});
+ const rows=[...days.values()].reverse().map(r=>{
+  const z=r.signal,vol=z?.inputs.vol??s.volatility[r.day],cut=z?.volThreshold??threshold(s,r.day);
+  const quiet=Number.isFinite(vol)&&Number.isFinite(cut)&&vol<=cut;
+  const label={ARMED:'Waiting for decision',INPUTS_READY:'Daily inputs ready',
+     MISSED_ENTRY:!z&&quiet?'Missed · below threshold on replay':z?.decision.side?'Missed · signal without a fill':'Missed decision',
+     NO_SIGNAL:quiet?'Skipped · low volatility':'Skipped · forecast ≤ 8 bp',
+     DATA_UNAVAILABLE:'Data unavailable',CLOSED:'Closed',OPEN:'Open',DECISION:'Decision recorded'}[r.event];
+  return [r.day,label||friendly(r.event),bp(Number.isFinite(vol)?vol*10000:null),bp(cut*10000),bp(z?.decision.directionBP)];
+ });
+ id('session').textContent=rows.length?'The daily decision is at 08:45 New York time. A qualifying signal can enter from 08:46 for up to 60 seconds.':'No decision windows have been observed yet.';
+ table('sessions',rows.slice(0,12));
+}
 function show(s){
  const a=s.books.V12,b=s.books.V13,n=b.trades.length,p=s.position;
  if(n!==a.trades.length||b.trades.some((t,i)=>t.entry!==a.trades[i].entry||t.exit!==a.trades[i].exit))throw Error('Unmatched ledger');
  id('results').hidden=false;
- id('status').textContent=(p?'Open '+(p.side>0?'long':'short'):'Flat')+' · '+friendly(s.status);
+ const last=s.observations.at(-1),waiting=['ARMED','INPUTS_READY'].includes(s.status);
+ const overdue=waiting && Date.now()>Date.parse(last.decisionAt)+180000;
+ id('status').textContent=waiting?(overdue?'Decision update overdue':'Waiting for 08:45 New York'):(p?'Open '+(p.side>0?'long':'short'):'Flat')+' · '+friendly(s.status);
  id('asof').textContent='Last update '+stamp(s.updated)+' UTC';
  id('message').textContent=p?'Observed entry '+stamp(p.entryAt)+' UTC at '+money(p.entryPrice)+'. Scheduled holding limit '+stamp(p.scheduled+240*60000)+' UTC.':n?'Both accounts are flat.':'No paper trades have closed. Both accounts are flat.';
+ if(waiting){
+   id('message').textContent=overdue?'No decision has reached this ledger. Check the workflow before assuming the session was skipped.':(s.status==='INPUTS_READY'?'The daily inputs have arrived. ':last.warning?'The preflight check reported a data problem. The observer will retry at decision time. ':'The observer started. ')+ 'Scheduled decision '+stamp(last.decisionAt)+' UTC.';
+ }else if(s.status==='MISSED_ENTRY'){
+   id('message').textContent='The observer missed the execution window. No backdated order was added.'+(last.detail?' '+last.detail:'');
+ }else if(s.status==='NO_SIGNAL'){
+   id('message').textContent='The entry rules were checked. See the session log for the reason both accounts stayed flat.';
+ }else if(s.status==='DATA_UNAVAILABLE'){
+   id('message').textContent='The market inputs could not be verified. Check the workflow log.';
+ }
+ sessions(s);
  const recent=s.observations.slice().reverse(),q=recent.find(o=>o.quote)?.quote||p?.lastMark;
  id('feed').textContent=q?'Last displayed quote at '+stamp(q.ms)+' UTC · Bid '+q.bid.toFixed(3)+' / Ask '+q.ask.toFixed(3):'';
  id('cards').replaceChildren();
@@ -65,14 +133,30 @@ function show(s){
  }
  id('difference').textContent=n?money(b.balance-a.balance)+' · V13 minus V12':'Waiting for the first paired close';
  const changes=b.trades.filter((v,i)=>v.tier!==a.trades[i].tier).length;
- id('sample').textContent='Closed pairs · '+n+'   /   Different size tiers · '+changes+'   /   Missed entries · '+recent.filter(o=>o.event==='MISSED_ENTRY').length;
+ id('sample').textContent='Closed pairs · '+n+'   /   Different size tiers · '+changes+'   /   Missed windows · '+recent.filter(o=>o.event==='MISSED_ENTRY').length;
  id('trades').hidden=!n;
  table('trades',b.trades.map((v,i)=>[v.day,v.side>0?'Long':'Short',money(a.trades[i].pnl),money(v.pnl),money(v.pnl-a.trades[i].pnl)]).reverse());
  table('events',recent.slice(0,12).map(o=>[stamp(o.at),friendly(o.event),o.quote?.bid.toFixed(3)||'—',o.quote?.ask.toFixed(3)||'—']));
 }
+async function readLedger(url){
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(7000)});
+ if(!r.ok)throw Error('Ledger unavailable');
+ const s=await r.json();
+ if(s.version!=='gold-ny-1'||!s.books?.V12||!s.books?.V13||!Number.isFinite(Date.parse(s.updated)))throw Error('Unexpected ledger');
+ return s;
+}
 async function update(){
- try{const r=await fetch('state.json',{cache:'no-store'});if(!r.ok)throw Error('Ledger unavailable');show(await r.json())}
+ id('refresh').disabled=true;
+ try{
+  const urls=['state.json','https://raw.githubusercontent.com/971jawad/quant-lab-2/main/docs/gold-ny/state.json'];
+  const copies=await Promise.allSettled(urls.map(readLedger));
+  const latest=copies.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>Date.parse(b.updated)-Date.parse(a.updated))[0];
+  if(!latest)throw Error('Ledger unavailable');
+  show(latest);
+ }
  catch(e){id('status').textContent='Unable to verify the ledger';id('results').hidden=true;for(let k of ['asof','message','feed'])id(k).textContent=''}
+ finally{id('refresh').disabled=false}
 }
 id('refresh').onclick=update;update();
+setInterval(()=>{if(!document.hidden&&!id('refresh').disabled)update()},120000);
 </script></body></html>
