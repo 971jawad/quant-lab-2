@@ -3,7 +3,7 @@
   "codeHash": "1a833a9ecc0c166d4a78133a011dcbe0b87a8aa6a011ad9549c90d8ff9265921",
   "started": "2026-12-25T16:47:05.917Z",
   "lastBoundary": 1798685100000,
-  "lastQuote": 1798685136717,
+  "lastQuote": 1798685435467,
   "status": "MONITORING",
   "source": "Dukascopy synchronized finalized bid M15, finalized gold ask M15 for trailing close, observed bid/ask ticks only for fills; three troy ounces; 4bp/side plus observed spread; stress 8bp/side; no broker orders",
   "accounts": {
@@ -4662,6 +4662,10 @@
         },
         {
           "t": 1798685136717,
+          "equity": 10088.041444
+        },
+        {
+          "t": 1798685435467,
           "equity": 10088.041444
         }
       ]
@@ -9322,6 +9326,10 @@
         {
           "t": 1798685136717,
           "equity": 10088.041444
+        },
+        {
+          "t": 1798685435467,
+          "equity": 10088.041444
         }
       ]
     },
@@ -13980,6 +13988,10 @@
         },
         {
           "t": 1798685136717,
+          "equity": 10088.041444
+        },
+        {
+          "t": 1798685435467,
           "equity": 10088.041444
         }
       ]
@@ -138332,7 +138344,14 @@
       "ask": 3547.625,
       "eligible": [],
       "entries": []
+    },
+    {
+      "at": "2026-12-31T02:50:36.096Z",
+      "status": "MONITORING",
+      "quoteAt": "2026-12-31T02:50:35.467Z",
+      "ask": 3553.405,
+      "bid": 3552.648
     }
   ],
-  "updated": "2026-12-31T02:45:37.054Z"
+  "updated": "2026-12-31T02:50:36.096Z"
 }
