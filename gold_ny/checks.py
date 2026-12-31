@@ -1,6 +1,7 @@
 """Local deterministic tests. Nothing in this file opens or writes the paper ledger."""
 import unittest
-from datetime import date
+from datetime import date,datetime,timezone
+from window import plan
 from unittest.mock import patch
 from account import MIN,initial,valid,enter,mark,close,digest,ROOT,json
 from seed import clock
@@ -90,5 +91,67 @@ class Rules(unittest.TestCase):
         with patch.object(observer,'fetch',side_effect=AssertionError('duplicate')):
             observer.observe(self.s,self.d,False)
         self.assertFalse(self.s['observations'])
+
+
+    def test_launch_window(self):
+        def run(iso):
+            return plan(self.s,datetime.fromisoformat(iso).replace(tzinfo=timezone.utc))
+        # The December 30 M15 handoff at 11:15 UTC would have staged for one hour.
+        self.assertEqual(run('2026-12-30T11:15:00'),(True,3600))
+        self.assertEqual(run('2026-07-01T11:15:00'),(True,0))
+        self.assertEqual(run('2026-12-30T13:40:00'),(True,0))
+        self.assertEqual(run('2026-12-30T19:25:00'),(True,0))
+        self.assertEqual(run('2026-12-30T09:10:00'),(True,185*60))
+        self.assertFalse(run('2026-12-30T09:09:59')[0])
+        self.assertFalse(run('2027-01-02T12:00:00')[0])
+        self.s['lastSession']=str(self.d)
+        self.assertFalse(run('2026-12-30T13:40:00')[0])
+        self.s['position']={'day':str(self.d)}
+        self.assertEqual(run('2027-01-02T12:00:00'),(True,0))
+
+    def test_missed_session_is_visible_and_fails(self):
+        rows=[[i*MIN,1.,1.,1.,1.] for i in range(120)]
+        with (patch.object(observer,'now',return_value=self.due+3600000),
+              patch.object(observer,'save') as commit,
+              patch.object(observer,'fetch',return_value={'asof':{}}),
+              patch.object(observer,'bars',return_value=(rows,rows,{})),
+              patch.object(observer,'quote',return_value=self.q),
+              patch.object(observer,'enter') as enter_order):
+            with self.assertRaisesRegex(RuntimeError,'missed'):
+                observer.observe(self.s,self.d,False)
+            self.assertEqual(self.s['status'],'MISSED_ENTRY')
+            self.assertEqual(self.s['lastSession'],str(self.d))
+            self.assertIsNone(self.s['position'])
+            commit.assert_called_once()
+            enter_order.assert_not_called()
+
+    def test_preflight_does_not_set_the_day_or_feed_the_model(self):
+        # Even an unusually volatile preflight cannot trigger a quiet 08:45 entry.
+        time_now=[self.due-15*MIN]
+        def wait(t):time_now[0]=max(time_now[0],t)
+        def log_commit(s):
+            if s['status'] in ('ARMED','INPUTS_READY'):
+                self.assertFalse(s.get('lastSession'))
+                self.assertNotIn(str(self.d),s['volatility'])
+        checks=[]
+        def candles(t,*args):
+            checks.append(t)
+            change=0. if t==self.due-MIN else .1
+            a=[[t-(120-i)*MIN,1.,1.+change,1.,1.+change*(i%2)] for i in range(120)]
+            return a,a,dict(gold=2,silver=2)
+        with (patch.object(observer,'now',side_effect=lambda:time_now[0]),
+              patch.object(observer,'wait',side_effect=wait),
+              patch.object(observer,'save',side_effect=log_commit),
+              patch.object(observer,'fetch',return_value={'asof':{},'values':{}}),
+              patch.object(observer,'bars',side_effect=candles),
+              patch.object(observer,'quote',return_value=self.q),
+              patch.object(observer,'enter') as enter_order):
+            observer.observe(self.s,self.d,False)
+            self.assertEqual(len(checks),2)
+            self.assertEqual(checks[-1],self.due-MIN)
+            self.assertEqual([a['event'] for a in self.s['observations']],
+                             ['ARMED','INPUTS_READY','DECISION','NO_SIGNAL'])
+            self.assertEqual(self.s['volatility'][str(self.d)],0.)
+            enter_order.assert_not_called()
 
 if __name__=='__main__':unittest.main()

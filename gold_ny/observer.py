@@ -47,7 +47,7 @@ def bars(end,count,silver_count=60):
         if len(rows)!=n or any(r[0]!=end-(n-i)*MIN for i,r in enumerate(rows)):
             raise ValueError('Minute gap in '+key)
         return rows
-    return take('gold',count),take('silver',silver_count)
+    return take('gold',count),take('silver',silver_count),z['finalMinuteTicks']
 
 def boundary(s,d):
     values=[]
@@ -69,25 +69,48 @@ def observe(s,d,probe):
         try:
             ds=fetch(d)
             end=min(t,now()//MIN*MIN-MIN)
-            g,silver=retry(lambda:bars(end,120,120),now()+30000)
+            g,silver,ticks=retry(lambda:bars(end,120,120),now()+30000)
             if late:s['volatility'].setdefault(today,volatility(g))
             q=quote(now(),now()+30000)
             kind='FEED_CHECK' if probe else 'MISSED_ENTRY'
-            log(s,now(),kind,day=today,quote=q,asof=ds['asof'],through=iso(end),gold=len(g),silver=len(silver))
+            log(s,now(),kind,day=today,quote=q,asof=ds['asof'],through=iso(end),gold=len(g),silver=len(silver),finalMinuteTicks=ticks)
         except ERRORS as exc:
             log(s,now(),'DATA_UNAVAILABLE',day=today,detail=str(exc)[:160])
             save(s)
             raise
-        if late:s['lastSession']=today
+        if late and not probe:s['lastSession']=today
         save(s)
+        if not probe:raise RuntimeError('The observer missed the New York decision window')
         return
     if d.weekday()>=5:return
     if t-now()>100*MIN:return
+    if t-now()>4*MIN:
+        # This readiness check never supplies a model input or an execution price.
+        # Even a failed preflight must leave enough time for the scheduled live retry.
+        health={}
+        try:
+            end=now()//MIN*MIN
+            gold,silver,counts=retry(lambda:bars(end,120,120),now()+26000)
+            health.update(through=iso(end),gold=len(gold),silver=len(silver),finalMinuteTicks=counts)
+            health['quote']=quote(now(),now()+15000)
+        except ERRORS as exc:
+            health['warning']=str(exc)[:140]
+        log(s,now(),'ARMED',day=today,decisionAt=iso(t),run=os.getenv('GITHUB_RUN_ID'),**health)
+        save(s)
     wait(t-8*MIN)
     try:
         ds=retry(lambda:fetch(d),t+15000,20)
+    except ERRORS as exc:
+        log(s,now(),'MISSED_ENTRY',day=today,detail='Daily data: '+str(exc)[:160])
+        s['lastSession']=today
+        save(s)
+        raise
+    if t-now()>3*MIN:
+        log(s,now(),'INPUTS_READY',day=today,decisionAt=iso(t),asof=ds['asof'],run=os.getenv('GITHUB_RUN_ID'))
+        save(s)
+    try:
         wait(t+1300)
-        g,sv=retry(lambda:bars(t,120,120),t+48000,2)
+        g,sv,ticks=retry(lambda:bars(t,120,120),t+48000,2)
         row,scale,prior=features(d,g,sv,ds['values'])
         threshold=boundary(s,d)
         s['volatility'][today]=row['vol']
@@ -95,7 +118,7 @@ def observe(s,d,probe):
         decided=now()
         if decided>=t+MIN:raise TimeoutError('Signal computed too late')
         log(s,decided,'DECISION',day=today,inputs=row,asof=ds['asof'],volThreshold=threshold,
-            scale=scale,decision=decision,through=iso(t))
+            scale=scale,decision=decision,through=iso(t),finalMinuteTicks=ticks)
         if not decision['side']:
             log(s,now(),'NO_SIGNAL',day=today)
         else:
@@ -116,8 +139,9 @@ def checkpoint(s,m):
     cutoff=due-MIN
     wait(cutoff+1300)
     try:
-        g,sv=retry(lambda:bars(cutoff,max(120,h-1)),due-10000,3)
+        g,sv,ticks=retry(lambda:bars(cutoff,max(120,h-1)),due-10000,3)
         result=recheck(m,date.fromisoformat(p['day']),g,sv,p['initial'],p['entryMid'],h,p['side'])
+        result['finalMinuteTicks']=ticks
         if now()>=due:raise TimeoutError('Late checkpoint')
     except ERRORS as exc:
         result=dict(close=True,detail=str(exc)[:160])

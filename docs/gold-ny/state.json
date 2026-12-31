@@ -2,7 +2,7 @@
   "version": "gold-ny-1",
   "started": "2026-12-29T14:47:02.787Z",
   "registeredMs": 1798555622787,
-  "fingerprint": "93f0aeb936f8cb1928c745e98ebe07f2f2b3c8565e8bd8b6939ce1d737d39385",
+  "fingerprint": "e501b11f531e50b13a51f4dfe0ac64f30e6fe7c07e604c2c2dd14edde33d7b0e",
   "status": "MISSED_ENTRY",
   "data": "Dukascopy M1 bid/ask midpoints and observed ticks, FRED, Cboe and GLD",
   "execution": "Paper only. Observed spread plus 1 bp per fill. Stress doubles the spread and the extra fee.",
@@ -147,5 +147,14 @@
     }
   },
   "updated": "2026-12-30T19:26:28.619Z",
-  "lastSession": "2026-12-30"
+  "lastSession": "2026-12-30",
+  "transportRevisions": [
+    {
+      "at": "2026-12-31T12:28:47.157Z",
+      "previous": "93f0aeb936f8cb1928c745e98ebe07f2f2b3c8565e8bd8b6939ce1d737d39385",
+      "current": "e501b11f531e50b13a51f4dfe0ac64f30e6fe7c07e604c2c2dd14edde33d7b0e",
+      "modelSha256": "4961067bcff810335de284d290d6de4e78bdf0217b4fb695f6286d59a1587f9f",
+      "reason": "Start before the session, record readiness and recover a delayed final minute from same-feed ticks. Signal and account rules unchanged."
+    }
+  ]
 }

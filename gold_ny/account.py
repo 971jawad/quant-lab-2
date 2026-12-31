@@ -11,7 +11,7 @@ def iso(ms):
 
 def digest():
     h=hashlib.sha256()
-    for name in ('account.py','model.py','daily.py','seed.py','feed.mjs','frozen.json','warmup.json','observer.py','requirements.txt','package-lock.json'):
+    for name in ('account.py','model.py','daily.py','seed.py','feed.mjs','candles.mjs','frozen.json','warmup.json','observer.py','requirements.txt','package-lock.json'):
         h.update(name.encode()+b'\0'+(ROOT/name).read_bytes())
     return h.hexdigest()
 

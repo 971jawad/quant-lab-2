@@ -6,19 +6,46 @@ on:
     paths:
       - '.github/workflows/gold-ny-paper.yml'
       - 'gold_ny/**'
+  # Existing gold observers already finish about every three hours. Either can
+  # wake this workflow even when GitHub drops or substantially delays a cron.
+  workflow_run:
+    workflows: ['Gold M15 prospective paper', 'Gold short selective prospective paper']
+    branches: [main]
+    types: [completed]
   schedule:
-    # The observer waits for 08:45 in America/New_York. Extra launches recover interruptions.
-    - cron: '12 12,13 * * 1-5'
+    - cron: '17 9,10,11,12,13 * * 1-5'
+    - cron: '37 11,12,13 * * 1-5'
     - cron: '19 15,17,18,20 * * 1-5'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: gold-ny-paired-paper-v1
   cancel-in-progress: false
 jobs:
+  stage:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 195
+    outputs:
+      start: ${{ steps.window.outputs.start }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            docs/gold-ny
+            gold_ny
+      - id: window
+        name: Check the New York session and wait for the launch window
+        run: python3 -u gold_ny/window.py
   observe:
+    needs: stage
+    if: needs.stage.outputs.start == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,14 +60,12 @@ jobs:
         run: |
           python -m pip install -q -r gold_ny/requirements.txt
           npm ci --prefix gold_ny --ignore-scripts --no-audit --no-fund
-      - name: Test isolated paper accounts
-        run: python gold_ny/checks.py
+      - name: Verify quote boundaries, clock and paired accounting
+        run: |
+          node --test gold_ny/candles.test.mjs
+          python gold_ny/checks.py
       - name: Observe live prices and persist the paired ledger
-        env:
-          EVENT: ${{ github.event_name }}
         run: |
           git config user.name 'gold-new-york-paper[bot]'
           git config user.email 'gold-new-york-paper@users.noreply.github.com'
-          args=(--publish)
-          if [[ "$EVENT" == "push" ]]; then args+=(--probe); fi
-          python -u gold_ny/observer.py "${args[@]}"
+          python -u gold_ny/observer.py --publish

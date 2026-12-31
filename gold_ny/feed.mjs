@@ -1,5 +1,6 @@
 // Read-only Dukascopy market data. Zero prices and unpaired minute bars stay missing.
 import {getRealTimeRates,getHistoricalRates} from 'dukascopy-node';
+import {complete,minute} from './candles.mjs';
 const [mode,from,to]=process.argv.slice(2);
 async function minutes(instrument) {
   const dates={from:new Date(+from),to:new Date(+to)};
@@ -18,14 +19,23 @@ async function minutes(instrument) {
     return [[x[0],...[1,2,3,4].map(i=>(x[i]+y[i])/2)]];
   });
 }
+async function liveBars(instrument) {
+  const rows = await minutes(instrument);
+  const end = Number(to);
+  return complete(rows,end,Date.now(),()=>getHistoricalRates({
+    instrument,timeframe:'tick',format:'array',useCache:false,
+    dates:{from:new Date(end-2*minute),to:new Date()},retryCount:1,rateLimitRetryCount:1
+  }));
+}
 if(mode==='quote'){
   const rows=await getRealTimeRates({instrument:'xauusd',timeframe:'tick',format:'array',last:10});
   const r=rows.filter(x=>x[2]>0 && x[1]>=x[2] && x[0]<=Date.now()).sort((a,b)=>b[0]-a[0])[0];
   if(!r)throw Error('No valid gold quote');
   console.log(JSON.stringify({ms:r[0],bid:r[2],ask:r[1]}));
 }else if(mode==='bars'){
-  const [gold,silver]=await Promise.all(['xauusd','xagusd'].map(minutes));
-  console.log(JSON.stringify({gold,silver}));
+  const [gold,silver]=await Promise.all(['xauusd','xagusd'].map(liveBars));
+  console.log(JSON.stringify({gold:gold.rows,silver:silver.rows,
+    finalMinuteTicks:{gold:gold.count,silver:silver.count}}));
 }else if(mode==='seed'){
   console.log(JSON.stringify(await minutes('xauusd')));
 }else throw Error('Read-only adapter requires quote, bars or seed');
