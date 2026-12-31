@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-29T20:57:36.448723+00:00",
+  "generated_utc": "2026-12-31T14:33:52.890325+00:00",
   "protocol_sha256": "fe630c201243d541542415e90bee3295290fd11279805d0f67f1f0602be5ae96",
   "policies": {
     "kelly_brake": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -22,23 +22,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "kelly_brake",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -156,10 +139,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "kelly_brake",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "kelly_brake",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -169,34 +169,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -717,6 +717,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -727,9 +781,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -738,10 +792,10 @@
     },
     "half_kelly": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -756,23 +810,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "half_kelly",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -890,10 +927,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "half_kelly",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "half_kelly",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -903,34 +957,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -1451,6 +1505,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -1461,9 +1569,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -1472,10 +1580,10 @@
     },
     "equity_cap": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -1490,23 +1598,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "equity_cap",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -1624,10 +1715,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "equity_cap",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "equity_cap",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -1637,34 +1745,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -2185,6 +2293,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -2195,9 +2357,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -2206,40 +2368,23 @@
     },
     "slow_trend": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
-          "MNQ": 0.08706264905046868,
-          "ES": 0.119862674465887,
+          "MNQ": 0.04365319130959172,
+          "ES": 0.0598255242795869,
           "EURUSD": 0.0,
           "USDJPY": 0.35,
-          "JPXJPY": 0.043688365856411226
+          "JPXJPY": 0.04372237698475776
         },
         "missing_or_stale_targets": [],
         "candidate_policy": "slow_trend",
         "halted": false
       },
       "recent_orders": [
-        {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.04153208396744021,
-            "ES": 0.05877629103076506,
-            "EURUSD": 0.0,
-            "USDJPY": 0.30654553095995923,
-            "JPXJPY": 0.03937047412362608
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "slow_trend",
-          "halted": false
-        },
         {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
@@ -2358,10 +2503,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "slow_trend",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.04365319130959172,
+            "ES": 0.0598255242795869,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.04372237698475776
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "slow_trend",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.538926,
+        "total_return_pct": 0.598564,
         "max_dd_pct": -0.465966,
         "sharpe": null,
         "sortino": null,
@@ -2371,34 +2533,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.60341,
+        "daily_profit_factor": 1.596311,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 116.2,
+        "fills_per_year": 106.5,
         "fill_days": 3,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 538.9262386398623,
+        "net_pnl": 598.5635259246628,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 538.9262386398534,
-        "equity": 100538.92623863986,
-        "direction_correct": 39,
-        "direction_total": 74,
-        "direction_accuracy_pct": 52.7027027027027,
-        "win_day_pct": 52.63157894736842,
-        "average_profit_day": 143.44228089814433,
-        "average_loss_day": -99.49961892684343,
+        "open_marked_pnl": 598.5635259246535,
+        "equity": 100598.56352592466,
+        "direction_correct": 44,
+        "direction_total": 82,
+        "direction_accuracy_pct": 53.65853658536585,
+        "win_day_pct": 52.38095238095238,
+        "average_profit_day": 145.9348661071953,
+        "average_loss_day": -100.67200012544926,
         "worst_day": -346.6874629670135,
         "max_consecutive_losing_days": 3,
-        "average_daily_fills": 0.3684210526315789,
+        "average_daily_fills": 0.3333333333333333,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -3744,6 +3906,150 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100538.92623863986,
+          "equity": 100709.78695683756,
+          "net_pnl": 170.86071819770504,
+          "return": 0.001699448408591006,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 7470.5,
+              "close": 7480.75,
+              "units_change": 0.0,
+              "units": 1.5893702615468892,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 16.291045180855615,
+              "net_pnl": 16.291045180855615,
+              "direction_correct": true
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 60035.94921875,
+              "close": 60477.0390625,
+              "units_change": 0.0,
+              "units": 0.06548606511999644,
+              "fees": 0.0,
+              "overnight_pnl": -0.1800866790799902,
+              "session_pnl": 28.885238231581553,
+              "net_pnl": 28.70515155250156,
+              "direction_correct": true
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 28089.25,
+              "close": 28210.75,
+              "units_change": 0.0,
+              "units": 0.3033842106366527,
+              "fees": 0.0,
+              "overnight_pnl": 0.5309223686141422,
+              "session_pnl": 36.861181592353304,
+              "net_pnl": 37.39210396096745,
+              "direction_correct": true
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 206.22900065806647,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 88.47241750338041,
+              "net_pnl": 88.47241750338041,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100709.78695683756,
+          "equity": 100598.56352592466,
+          "net_pnl": -111.22343091290176,
+          "return": -0.0011043954542428946,
+          "drawdown": -0.0011043954542429013,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 7482.25,
+              "close": 7458.75,
+              "units_change": 0.0,
+              "units": 1.5893702615468892,
+              "fees": 0.0,
+              "overnight_pnl": 2.3840553923203336,
+              "session_pnl": -37.3502011463519,
+              "net_pnl": -34.966145754031565,
+              "direction_correct": false
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 60478.66015625,
+              "close": 60938.30078125,
+              "units_change": 0.0,
+              "units": 0.06548606511999644,
+              "fees": 0.0,
+              "overnight_pnl": 0.10615905087811922,
+              "session_pnl": 30.100055900545865,
+              "net_pnl": 30.206214951423984,
+              "direction_correct": true
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 28225.25,
+              "close": 28059.0,
+              "units_change": 0.0,
+              "units": 0.3033842106366527,
+              "fees": 0.0,
+              "overnight_pnl": 4.399071054231465,
+              "session_pnl": -50.43762501834352,
+              "net_pnl": -46.038553964112054,
+              "direction_correct": false
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 206.22900065806647,
+              "fees": 0.0,
+              "overnight_pnl": 0.4122314313691209,
+              "session_pnl": -60.83717757755125,
+              "net_pnl": -60.42494614618213,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -3754,9 +4060,9 @@
           "units": 1.5893702615468892,
           "gross_cash_flow": -11742.879085265162,
           "fees_paid": 0.9854095621590713,
-          "last_close": 7470.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 129.52604405871574
+          "last_close": 7458.75,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 110.85094348553906
         },
         {
           "market": "JPXJPY",
@@ -3765,9 +4071,9 @@
           "units": 0.06548606511999644,
           "gross_cash_flow": -3955.8318281951956,
           "fees_paid": 1.3097213023999288,
-          "last_close": 60038.69921875,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": -25.44338273865346
+          "last_close": 60938.30078125,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 33.4679837652719
         },
         {
           "market": "MNQ",
@@ -3776,9 +4082,9 @@
           "units": 0.3033842106366527,
           "gross_cash_flow": -8362.901254661621,
           "fees_paid": 0.4914824212313774,
-          "last_close": 28087.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 157.9112791741305
+          "last_close": 28059.0,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 149.26482917098528
         },
         {
           "market": "USDJPY",
@@ -3787,9 +4093,9 @@
           "units": 206.22900065806647,
           "gross_cash_flow": -33169.699637627506,
           "fees_paid": 5.155725016451662,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 276.9322981456606
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 304.9797695028572
         }
       ],
       "closed_cycles": [],
@@ -3798,40 +4104,23 @@
     },
     "trend_hybrid": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
-          "MNQ": 0.04353132452523434,
-          "ES": 0.0599313372329435,
+          "MNQ": 0.02182659565479586,
+          "ES": 0.02991276213979345,
           "EURUSD": 0.0,
           "USDJPY": 0.35,
-          "JPXJPY": 0.021844182928205613
+          "JPXJPY": 0.02186118849237888
         },
         "missing_or_stale_targets": [],
         "candidate_policy": "trend_hybrid",
         "halted": false
       },
       "recent_orders": [
-        {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.020766041983720104,
-            "ES": 0.02938814551538253,
-            "EURUSD": 0.0,
-            "USDJPY": 0.32827276547997963,
-            "JPXJPY": 0.01968523706181304
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "trend_hybrid",
-          "halted": false
-        },
         {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
@@ -3950,10 +4239,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "trend_hybrid",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.02182659565479586,
+            "ES": 0.02991276213979345,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.02186118849237888
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "trend_hybrid",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.438018,
+        "total_return_pct": 0.489358,
         "max_dd_pct": -0.138676,
         "sharpe": null,
         "sortino": null,
@@ -3963,34 +4269,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.972186,
+        "daily_profit_factor": 1.938771,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 83.0,
+        "fills_per_year": 76.1,
         "fill_days": 2,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 438.0179615176021,
+        "net_pnl": 489.35765304659435,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 438.0179615175707,
-        "equity": 100438.0179615176,
-        "direction_correct": 39,
-        "direction_total": 74,
-        "direction_accuracy_pct": 52.7027027027027,
-        "win_day_pct": 52.63157894736842,
-        "average_profit_day": 88.89581555395196,
-        "average_loss_day": -50.10446600243856,
+        "open_marked_pnl": 489.3576530465632,
+        "equity": 100489.3576530466,
+        "direction_correct": 44,
+        "direction_total": 82,
+        "direction_accuracy_pct": 53.65853658536585,
+        "win_day_pct": 52.38095238095238,
+        "average_profit_day": 91.93324405035963,
+        "average_loss_day": -52.19080315073895,
         "worst_day": -112.48206248991471,
         "max_consecutive_losing_days": 2,
-        "average_daily_fills": 0.2631578947368421,
+        "average_daily_fills": 0.23809523809523808,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -5336,6 +5642,150 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100438.0179615176,
+          "equity": 100560.32549053204,
+          "net_pnl": 122.30752901443628,
+          "return": 0.001217741364244144,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 7470.5,
+              "close": 7480.75,
+              "units_change": 0.0,
+              "units": 0.4473799826067527,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 4.585644821719216,
+              "net_pnl": 4.585644821719216,
+              "direction_correct": true
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 60035.94921875,
+              "close": 60477.0390625,
+              "units_change": 0.0,
+              "units": 0.03274303255999822,
+              "fees": 0.0,
+              "overnight_pnl": -0.0900433395399951,
+              "session_pnl": 14.442619115790777,
+              "net_pnl": 14.35257577625078,
+              "direction_correct": true
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 28089.25,
+              "close": 28210.75,
+              "units_change": 0.0,
+              "units": 0.08330814876008506,
+              "fees": 0.0,
+              "overnight_pnl": 0.14578926033014886,
+              "session_pnl": 10.121940074350334,
+              "net_pnl": 10.267729334680483,
+              "direction_correct": true
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.0195655950174,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.1015790817858,
+              "net_pnl": 93.1015790817858,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100560.32549053204,
+          "equity": 100489.3576530466,
+          "net_pnl": -70.96783748544243,
+          "return": -0.0007057240232592943,
+          "drawdown": -0.0007057240232593021,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 7482.25,
+              "close": 7458.75,
+              "units_change": 0.0,
+              "units": 0.4473799826067527,
+              "fees": 0.0,
+              "overnight_pnl": 0.6710699739101291,
+              "session_pnl": -10.513429591258689,
+              "net_pnl": -9.84235961734856,
+              "direction_correct": false
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 60478.66015625,
+              "close": 60938.30078125,
+              "units_change": 0.0,
+              "units": 0.03274303255999822,
+              "fees": 0.0,
+              "overnight_pnl": 0.05307952543905961,
+              "session_pnl": 15.050027950272932,
+              "net_pnl": 15.103107475711992,
+              "direction_correct": true
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 28225.25,
+              "close": 28059.0,
+              "units_change": 0.0,
+              "units": 0.08330814876008506,
+              "fees": 0.0,
+              "overnight_pnl": 1.2079681570212335,
+              "session_pnl": -13.849979731364142,
+              "net_pnl": -12.64201157434291,
+              "direction_correct": false
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.0195655950174,
+              "fees": 0.0,
+              "overnight_pnl": 0.43380070637431767,
+              "session_pnl": -64.02037447583727,
+              "net_pnl": -63.58657376946295,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -5346,9 +5796,9 @@
           "units": 0.4473799826067527,
           "gross_cash_flow": -3270.123982864059,
           "fees_paid": 0.27737558921618666,
-          "last_close": 7470.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 71.75080161047079
+          "last_close": 7458.75,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 66.49408681484154
         },
         {
           "market": "JPXJPY",
@@ -5357,9 +5807,9 @@
           "units": 0.03274303255999822,
           "gross_cash_flow": -1977.9159140975978,
           "fees_paid": 0.6548606511999644,
-          "last_close": 60038.69921875,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": -12.72169136932673
+          "last_close": 60938.30078125,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 16.73399188263595
         },
         {
           "market": "MNQ",
@@ -5368,9 +5818,9 @@
           "units": 0.08330814876008506,
           "gross_cash_flow": -2250.2364061586577,
           "fees_paid": 0.13495920099133782,
-          "last_close": 28087.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 89.54626293924018
+          "last_close": 28059.0,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 87.17198069957765
         },
         {
           "market": "USDJPY",
@@ -5379,9 +5829,9 @@
           "units": 217.0195655950174,
           "gross_cash_flow": -34907.224757943804,
           "fees_paid": 5.4254891398754355,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 289.44258833718646
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 318.95759364950806
         }
       ],
       "closed_cycles": [],
@@ -5390,10 +5840,10 @@
     },
     "annual_selector": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -5407,23 +5857,6 @@
         "halted": false
       },
       "recent_orders": [
-        {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "kelly_brake",
-          "halted": false
-        },
         {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
@@ -5542,10 +5975,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "kelly_brake",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "kelly_brake",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -5555,34 +6005,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -6103,6 +6553,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -6113,9 +6617,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -6124,10 +6628,10 @@
     },
     "investor": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -6142,23 +6646,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "investor",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -6276,10 +6763,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "investor",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "investor",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -6289,34 +6793,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -6837,6 +7341,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -6847,9 +7405,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -6858,10 +7416,10 @@
     },
     "fixed_125": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -6876,23 +7434,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "fixed_125",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -7010,10 +7551,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "fixed_125",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "fixed_125",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -7023,34 +7581,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -7571,6 +8129,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -7581,9 +8193,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -7592,10 +8204,10 @@
     },
     "long_only_75_25": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -7610,23 +8222,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "long_only_75_25",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -7744,10 +8339,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "long_only_75_25",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "long_only_75_25",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -7757,34 +8369,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -8305,6 +8917,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -8315,9 +8981,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -8326,10 +8992,10 @@
     },
     "blend_brake": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -8344,23 +9010,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "blend_brake",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -8478,10 +9127,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "blend_brake",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "blend_brake",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -8491,34 +9157,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -9039,6 +9705,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -9049,9 +9769,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -9060,40 +9780,23 @@
     },
     "blend_half_kelly": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
-          "XAUUSD": -0.0320432912364567,
-          "MNQ": -0.014510441508411446,
-          "ES": -0.019977112410981164,
-          "EURUSD": -0.15481015750286248,
+          "XAUUSD": -0.03186880712139721,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": -0.15394461536244874,
           "USDJPY": 0.35,
-          "JPXJPY": -0.029125577237607482
+          "JPXJPY": -0.02914825132317184
         },
         "missing_or_stale_targets": [],
         "candidate_policy": "blend_half_kelly",
         "halted": false
       },
       "recent_orders": [
-        {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": -0.016296422567068786,
-            "MNQ": -0.013844027989146735,
-            "ES": -0.03918419402051004,
-            "EURUSD": -0.152682651806796,
-            "USDJPY": 0.35,
-            "JPXJPY": -0.02624698274908405
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "blend_half_kelly",
-          "halted": false
-        },
         {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
@@ -9212,10 +9915,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "blend_half_kelly",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": -0.03186880712139721,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": -0.15394461536244874,
+            "USDJPY": 0.35,
+            "JPXJPY": -0.02914825132317184
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "blend_half_kelly",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.554916,
+        "total_return_pct": 0.716653,
         "max_dd_pct": -0.552855,
         "sharpe": null,
         "sortino": null,
@@ -9225,34 +9945,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.441634,
+        "daily_profit_factor": 1.568555,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 166.0,
+        "fills_per_year": 152.2,
         "fill_days": 5,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 554.9159427047271,
+        "net_pnl": 716.6532748685568,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 554.9159427046876,
-        "equity": 100554.91594270473,
-        "direction_correct": 61,
-        "direction_total": 110,
-        "direction_accuracy_pct": 55.45454545454545,
-        "win_day_pct": 47.36842105263158,
-        "average_profit_day": 203.41678223313295,
+        "open_marked_pnl": 716.6532748685274,
+        "equity": 100716.65327486856,
+        "direction_correct": 68,
+        "direction_total": 122,
+        "direction_accuracy_pct": 55.73770491803279,
+        "win_day_pct": 52.38095238095238,
+        "average_profit_day": 181.13530656927568,
         "average_loss_day": -127.58350973935134,
         "worst_day": -505.49033262490826,
         "max_consecutive_losing_days": 3,
-        "average_daily_fills": 0.5263157894736842,
+        "average_daily_fills": 0.47619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -11153,6 +11873,210 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100554.91594270473,
+          "equity": 100660.93137468386,
+          "net_pnl": 106.01543197913749,
+          "return": 0.0010543038198107004,
+          "drawdown": -0.0027671095224856,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 7470.5,
+              "close": 7480.75,
+              "units_change": 0.0,
+              "units": -0.5965066434756703,
+              "fees": 0.0,
+              "overnight_pnl": -0.0,
+              "session_pnl": -6.1141930956256205,
+              "net_pnl": -6.1141930956256205,
+              "direction_correct": false
+            },
+            {
+              "market": "EURUSD",
+              "symbol": "EURUSD=X",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 1.0689470767974854,
+              "close": 1.066894292831421,
+              "units_change": 0.0,
+              "units": -21751.078491460772,
+              "fees": 0.0,
+              "overnight_pnl": 2.4866204587591745,
+              "session_pnl": 44.650265171880065,
+              "net_pnl": 47.13688563063924,
+              "direction_correct": true
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 60035.94921875,
+              "close": 60477.0390625,
+              "units_change": 0.0,
+              "units": -0.04365737674666429,
+              "fees": 0.0,
+              "overnight_pnl": 0.1200577860533268,
+              "session_pnl": -19.256825487721034,
+              "net_pnl": -19.136767701667708,
+              "direction_correct": false
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 28089.25,
+              "close": 28210.75,
+              "units_change": 0.0,
+              "units": -0.11107753168011342,
+              "fees": 0.0,
+              "overnight_pnl": -0.1943856804401985,
+              "session_pnl": -13.49592009913378,
+              "net_pnl": -13.690305779573979,
+              "direction_correct": false
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            },
+            {
+              "market": "XAUUSD",
+              "symbol": "GC=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 3629.60009765625,
+              "close": 3618.60009765625,
+              "units_change": 0.0,
+              "units": -0.4405000655413855,
+              "fees": 0.0,
+              "overnight_pnl": -0.4405000655413855,
+              "session_pnl": 4.845500720955241,
+              "net_pnl": 4.405000655413855,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100660.93137468386,
+          "equity": 100716.65327486856,
+          "net_pnl": 55.72190018469834,
+          "return": 0.0005535603478303634,
+          "drawdown": -0.002215080936765035,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "ES",
+              "symbol": "ES=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 7482.25,
+              "close": 7458.75,
+              "units_change": 0.0,
+              "units": -0.5965066434756703,
+              "fees": 0.0,
+              "overnight_pnl": -0.8947599652135054,
+              "session_pnl": 14.017906121678251,
+              "net_pnl": 13.123146156464745,
+              "direction_correct": true
+            },
+            {
+              "market": "EURUSD",
+              "symbol": "EURUSD=X",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 1.066894292831421,
+              "close": 1.062925100326538,
+              "units_change": 0.0,
+              "units": -21751.078491460772,
+              "fees": 0.0,
+              "overnight_pnl": -0.0,
+              "session_pnl": 86.33421772142385,
+              "net_pnl": 86.33421772142385,
+              "direction_correct": true
+            },
+            {
+              "market": "JPXJPY",
+              "symbol": "^N225",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 60478.66015625,
+              "close": 60938.30078125,
+              "units_change": 0.0,
+              "units": -0.04365737674666429,
+              "fees": 0.0,
+              "overnight_pnl": -0.07077270058541281,
+              "session_pnl": -20.06670393369724,
+              "net_pnl": -20.137476634282653,
+              "direction_correct": false
+            },
+            {
+              "market": "MNQ",
+              "symbol": "NQ=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 28225.25,
+              "close": 28059.0,
+              "units_change": 0.0,
+              "units": -0.11107753168011342,
+              "fees": 0.0,
+              "overnight_pnl": -1.6106242093616445,
+              "session_pnl": 18.466639641818855,
+              "net_pnl": 16.85601543245721,
+              "direction_correct": true
+            },
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            },
+            {
+              "market": "XAUUSD",
+              "symbol": "GC=F",
+              "direction": "SHORT",
+              "action": "HOLD",
+              "open": 3618.5,
+              "close": 3565.60009765625,
+              "units_change": 0.0,
+              "units": -0.4405000655413855,
+              "fees": 0.0,
+              "overnight_pnl": 0.044093024138664075,
+              "session_pnl": 23.302410449554767,
+              "net_pnl": 23.34650347369343,
+              "direction_correct": true
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -11163,9 +12087,9 @@
           "units": -0.5965066434756703,
           "gross_cash_flow": 4360.165310485412,
           "fees_paid": 0.3698341189549156,
-          "last_close": 7470.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": -96.40740371853755
+          "last_close": 7458.75,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": -89.39845065769825
         },
         {
           "market": "EURUSD",
@@ -11174,9 +12098,9 @@
           "units": -21751.078491460772,
           "gross_cash_flow": 23515.74041872543,
           "fees_paid": 6.798573394032942,
-          "last_close": 1.0690613985061646,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 255.7034542329859
+          "last_close": 1.062925100326538,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 389.17455758505116
         },
         {
           "market": "JPXJPY",
@@ -11185,9 +12109,9 @@
           "units": -0.04365737674666429,
           "gross_cash_flow": 2637.221218796797,
           "fees_paid": 0.8731475349332858,
-          "last_close": 60038.69921875,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 15.215960089235887
+          "last_close": 60938.30078125,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": -24.058284246714354
         },
         {
           "market": "MNQ",
@@ -11196,9 +12120,9 @@
           "units": -0.11107753168011342,
           "gross_cash_flow": 3000.3152082115434,
           "fees_paid": 0.17994560132178375,
-          "last_close": 28087.5,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": -119.75490845496411
+          "last_close": 28059.0,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": -116.58919880208073
         },
         {
           "market": "USDJPY",
@@ -11207,9 +12131,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         },
         {
           "market": "XAUUSD",
@@ -11218,9 +12142,9 @@
           "units": -0.4405000655413855,
           "gross_cash_flow": 1784.502003665053,
           "fees_paid": 1.0284412915755459,
-          "last_close": 3628.60009765625,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 185.07498153242156
+          "last_close": 3565.60009765625,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 212.82648566152895
         }
       ],
       "closed_cycles": [],
@@ -11229,10 +12153,10 @@
     },
     "mix": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -11247,23 +12171,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "mix",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -11381,10 +12288,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "mix",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "mix",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -11394,34 +12318,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -11942,6 +12866,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -11952,9 +12930,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -11963,10 +12941,10 @@
     },
     "equity_cap_35": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -11981,23 +12959,6 @@
       },
       "recent_orders": [
         {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "equity_cap_35",
-          "halted": false
-        },
-        {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
           "eligible_date": "2026-12-24",
@@ -12115,10 +13076,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "equity_cap_35",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.0,
+            "ES": 0.0,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "equity_cap_35",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.315084,
+        "total_return_pct": 0.344698,
         "max_dd_pct": -0.227538,
         "sharpe": null,
         "sortino": null,
@@ -12128,34 +13106,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.715509,
+        "daily_profit_factor": 1.684005,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 0,
         "median_hold_calendar_days": null,
         "cycles_per_year": 0.0,
-        "fills_per_year": 16.6,
+        "fills_per_year": 15.2,
         "fill_days": 1,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": null,
-        "net_pnl": 315.08385902352165,
+        "net_pnl": 344.6981653284165,
         "realized_closed_cycles_pnl": 0,
-        "open_marked_pnl": 315.08385902354587,
-        "equity": 100315.08385902352,
-        "direction_correct": 13,
-        "direction_total": 19,
-        "direction_accuracy_pct": 68.42105263157895,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 54.04835175934829,
-        "average_loss_day": -88.31861312146683,
+        "open_marked_pnl": 344.6981653284407,
+        "equity": 100344.69816532842,
+        "direction_correct": 14,
+        "direction_total": 21,
+        "direction_accuracy_pct": 66.66666666666667,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.67278246005518,
+        "average_loss_day": -84.23226192873206,
         "worst_day": -228.19927873066166,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.05263157894736842,
+        "average_daily_fills": 0.047619047619047616,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -12676,6 +13654,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100315.08385902352,
+          "equity": 100408.49867129348,
+          "net_pnl": 93.4148122699517,
+          "return": 0.0009312140176369784,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.4148122699517,
+              "net_pnl": 93.4148122699517,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100408.49867129348,
+          "equity": 100344.69816532842,
+          "net_pnl": -63.80050596505825,
+          "return": -0.0006354094206101166,
+          "drawdown": -0.0006354094206101335,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.74971143245793,
+              "fees": 0.0,
+              "overnight_pnl": 0.43526019588702375,
+              "session_pnl": -64.23576616094527,
+              "net_pnl": -63.80050596505825,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -12686,9 +13718,9 @@
           "units": 217.74971143245793,
           "gross_cash_flow": -35000.0,
           "fees_paid": 5.443742785811448,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 315.08385902354587
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 344.6981653284407
         }
       ],
       "closed_cycles": [],
@@ -12697,14 +13729,14 @@
     },
     "team_agreement": {
       "latest_order": {
-        "recorded_utc": "2026-12-29T15:02:09.911395+00:00",
-        "model_data_as_of": "2026-12-28",
-        "eligible_date": "2026-12-31",
-        "price_input_sha256": "0261068edcfa599ff5b0eb6abd8d6b588d8981f71f1042d3f8c876fc6465288f",
+        "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+        "model_data_as_of": "2026-12-30",
+        "eligible_date": "2027-01-02",
+        "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
         "targets": {
           "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
+          "MNQ": 0.009353900875922966,
+          "ES": 0.011845339147842785,
           "EURUSD": 0.0,
           "USDJPY": 0.35,
           "JPXJPY": 0.0
@@ -12714,23 +13746,6 @@
         "halted": false
       },
       "recent_orders": [
-        {
-          "recorded_utc": "2026-12-21T15:23:56.853752+00:00",
-          "model_data_as_of": "2026-12-20",
-          "eligible_date": "2026-12-23",
-          "price_input_sha256": "6e9ee8d9e20a8bf50e55a8332d63349008d51737a8d05b538748411d9d81b729",
-          "targets": {
-            "XAUUSD": 0.0,
-            "MNQ": 0.0,
-            "ES": 0.0,
-            "EURUSD": 0.0,
-            "USDJPY": 0.35,
-            "JPXJPY": 0.0
-          },
-          "missing_or_stale_targets": [],
-          "candidate_policy": "team_agreement",
-          "halted": false
-        },
         {
           "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
           "model_data_as_of": "2026-12-21",
@@ -12849,10 +13864,27 @@
           "missing_or_stale_targets": [],
           "candidate_policy": "team_agreement",
           "halted": false
+        },
+        {
+          "recorded_utc": "2026-12-31T14:33:52.890325+00:00",
+          "model_data_as_of": "2026-12-30",
+          "eligible_date": "2027-01-02",
+          "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+          "targets": {
+            "XAUUSD": 0.0,
+            "MNQ": 0.009353900875922966,
+            "ES": 0.011845339147842785,
+            "EURUSD": 0.0,
+            "USDJPY": 0.35,
+            "JPXJPY": 0.0
+          },
+          "missing_or_stale_targets": [],
+          "candidate_policy": "team_agreement",
+          "halted": false
         }
       ],
       "metrics": {
-        "total_return_pct": 0.322089,
+        "total_return_pct": 0.351658,
         "max_dd_pct": -0.227202,
         "sharpe": null,
         "sortino": null,
@@ -12862,34 +13894,34 @@
         "t_iid": null,
         "dsr_approx": null,
         "dsr_4572": null,
-        "daily_profit_factor": 1.745757,
+        "daily_profit_factor": 1.709885,
         "beta_es": null,
         "treynor_es": null,
         "closed_cycle_profit_factor": null,
-        "days": 19,
+        "days": 21,
         "start": "2026-12-06",
-        "end": "2026-12-27",
+        "end": "2026-12-29",
         "dsr_trials": 1,
         "closed_cycles": 1,
         "median_hold_calendar_days": 2.0,
-        "cycles_per_year": 16.6,
-        "fills_per_year": 66.4,
+        "cycles_per_year": 15.2,
+        "fills_per_year": 60.9,
         "fill_days": 4,
         "cross_window_cycles_excluded": 0,
         "winning_cycles_pct": 100.0,
-        "net_pnl": 322.0891080775036,
+        "net_pnl": 351.6575108277175,
         "realized_closed_cycles_pnl": 14.418201104697063,
-        "open_marked_pnl": 307.67090697281225,
-        "equity": 100322.0891080775,
-        "direction_correct": 14,
-        "direction_total": 20,
-        "direction_accuracy_pct": 70.0,
-        "win_day_pct": 73.6842105263158,
-        "average_profit_day": 53.9395594129583,
-        "average_loss_day": -86.61294474078188,
+        "open_marked_pnl": 337.23930972301883,
+        "equity": 100351.65751082772,
+        "direction_correct": 15,
+        "direction_total": 22,
+        "direction_accuracy_pct": 68.18181818181819,
+        "win_day_pct": 71.42857142857143,
+        "average_profit_day": 56.56158978263948,
+        "average_loss_day": -82.7943893186455,
         "worst_day": -227.84555921545396,
         "max_consecutive_losing_days": 1,
-        "average_daily_fills": 0.21052631578947367,
+        "average_daily_fills": 0.19047619047619047,
         "daily_sharpe": null,
         "daily_sortino": null
       },
@@ -13440,6 +14472,60 @@
               "direction_correct": true
             }
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "order_utc": "2026-12-26T18:21:40.602252+00:00",
+          "start_equity": 100322.0891080775,
+          "equity": 100415.35912303568,
+          "net_pnl": 93.27001495817603,
+          "return": 0.0009297056688851023,
+          "drawdown": 0.0,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.20700073242188,
+              "close": 162.63600158691406,
+              "units_change": 0.0,
+              "units": 217.41218923347054,
+              "fees": 0.0,
+              "overnight_pnl": 0.0,
+              "session_pnl": 93.27001495817603,
+              "net_pnl": 93.27001495817603,
+              "direction_correct": true
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "order_utc": "2026-12-27T13:18:56.871238+00:00",
+          "start_equity": 100415.35912303568,
+          "equity": 100351.65751082772,
+          "net_pnl": -63.70161220796358,
+          "return": -0.0006343811620482486,
+          "drawdown": -0.0006343811620482809,
+          "markets_missing": [],
+          "markets": [
+            {
+              "market": "USDJPY",
+              "symbol": "USDJPY=X",
+              "direction": "LONG",
+              "action": "HOLD",
+              "open": 162.63800048828125,
+              "close": 162.34300231933594,
+              "units_change": 0.0,
+              "units": 217.41218923347054,
+              "fees": 0.0,
+              "overnight_pnl": 0.43458552230201175,
+              "session_pnl": -64.1361977302656,
+              "net_pnl": -63.70161220796358,
+              "direction_correct": false
+            }
+          ]
         }
       ],
       "open_inventory": [
@@ -13450,9 +14536,9 @@
           "units": 217.41218923347054,
           "gross_cash_flow": -34952.67292652735,
           "fees_paid": 5.435304730836764,
-          "last_close": 162.20700073242188,
-          "mark_date": "2026-12-27",
-          "net_marked_pnl": 307.67090697281225
+          "last_close": 162.34300231933594,
+          "mark_date": "2026-12-29",
+          "net_marked_pnl": 337.23930972301883
         }
       ],
       "closed_cycles": [
