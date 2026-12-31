@@ -224777,10 +224777,15 @@
       "quoteAt": "2026-12-31T21:55:20.142Z",
       "bid": 3578.487,
       "ask": 3579.175
+    },
+    {
+      "at": "2026-12-31T22:00:21.165Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1798753500000,
-  "status": "MONITORING",
-  "updated": "2026-12-31T21:55:21.160Z",
+  "status": "STALE_QUOTE",
+  "updated": "2026-12-31T22:00:21.165Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
