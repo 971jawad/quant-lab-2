@@ -4,7 +4,7 @@
   "started": "2026-12-25T16:47:05.917Z",
   "lastBoundary": 1798753500000,
   "lastQuote": 1798754136180,
-  "status": "MONITORING",
+  "status": "STALE_QUOTE",
   "source": "Dukascopy synchronized finalized bid M15, finalized gold ask M15 for trailing close, observed bid/ask ticks only for fills; three troy ounces; 4bp/side plus observed spread; stress 8bp/side; no broker orders",
   "accounts": {
     "SHORT-D": {
@@ -151118,7 +151118,12 @@
       "quoteAt": "2026-12-31T21:55:36.180Z",
       "ask": 3579.401,
       "bid": 3578.597
+    },
+    {
+      "at": "2026-12-31T22:00:36.412Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2026-12-31T21:55:36.755Z"
+  "updated": "2026-12-31T22:00:36.412Z"
 }
