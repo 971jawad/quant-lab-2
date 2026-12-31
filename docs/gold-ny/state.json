@@ -3,7 +3,7 @@
   "started": "2026-12-29T14:47:02.787Z",
   "registeredMs": 1798555622787,
   "fingerprint": "e501b11f531e50b13a51f4dfe0ac64f30e6fe7c07e604c2c2dd14edde33d7b0e",
-  "status": "INPUTS_READY",
+  "status": "NO_SIGNAL",
   "data": "Dukascopy M1 bid/ask midpoints and observed ticks, FRED, Cboe and GLD",
   "execution": "Paper only. Observed spread plus 1 bp per fill. Stress doubles the spread and the extra fee.",
   "volatility": {
@@ -68,7 +68,8 @@
     "2026-12-25": null,
     "2026-12-28": 0.0004251955571823807,
     "2026-12-29": 0.0003908844803391727,
-    "2026-12-30": 0.00042862360107863597
+    "2026-12-30": 0.00042862360107863597,
+    "2026-12-31": 0.00031574349785276905
   },
   "observations": [
     {
@@ -159,6 +160,45 @@
         "gld": "2026-12-29"
       },
       "run": "52964775385"
+    },
+    {
+      "at": "2026-12-31T13:45:02.106Z",
+      "event": "DECISION",
+      "day": "2026-12-31",
+      "inputs": {
+        "yield": 0.009999999999999787,
+        "dollar": -0.3334000000000117,
+        "iv_level": 0.5,
+        "iv_change": 0.5,
+        "iv_spread": 1.0,
+        "fast": 0.0030455815853736024,
+        "slow": 0.001321584665685327,
+        "silver": -0.003185270498221815,
+        "vol": 0.00031574349785276905,
+        "speed": 2.490500545160189,
+        "accel": 0.0028803835021629365
+      },
+      "asof": {
+        "yield": "2026-12-24",
+        "dollar": "2026-12-24",
+        "gvz": "2026-12-29",
+        "gld": "2026-12-29"
+      },
+      "volThreshold": 0.000608192092368737,
+      "scale": 44.71047271801767,
+      "decision": {
+        "side": 0
+      },
+      "through": "2026-12-31T13:45:00.000Z",
+      "finalMinuteTicks": {
+        "gold": 387,
+        "silver": 186
+      }
+    },
+    {
+      "at": "2026-12-31T13:45:02.106Z",
+      "event": "NO_SIGNAL",
+      "day": "2026-12-31"
     }
   ],
   "position": null,
@@ -178,8 +218,8 @@
       "trades": []
     }
   },
-  "updated": "2026-12-31T13:37:03.434Z",
-  "lastSession": "2026-12-30",
+  "updated": "2026-12-31T13:45:02.106Z",
+  "lastSession": "2026-12-31",
   "transportRevisions": [
     {
       "at": "2026-12-31T12:28:47.157Z",
