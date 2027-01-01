@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T14:33:52.890325+00:00",
+  "generated_utc": "2027-01-01T14:58:40.706798+00:00",
   "names": {
     "kelly_brake": "Half Kelly with volatility brake",
     "half_kelly": "Investor half Kelly",
@@ -19,23 +19,6 @@
   "policies": {
     "kelly_brake": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "kelly_brake",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -142,6 +125,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "kelly_brake",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -157,23 +157,6 @@
     ],
     "half_kelly": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "half_kelly",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -280,6 +263,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "half_kelly",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -295,23 +295,6 @@
     ],
     "equity_cap": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "equity_cap",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -429,26 +412,26 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "equity_cap",
         "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "equity_cap",
+        "halted": false
       }
     ],
     "slow_trend": [
-      {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.041531343222228616,
-          "ES": 0.058797501992649194,
-          "EURUSD": 0.0,
-          "USDJPY": 0.3053090031819161,
-          "JPXJPY": 0.0393732263449199
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "slow_trend",
-        "halted": false
-      },
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -567,26 +550,26 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "slow_trend",
         "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.04358317276166177,
+          "ES": 0.059670818101680144,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.04372237698475776
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "slow_trend",
+        "halted": false
       }
     ],
     "trend_hybrid": [
-      {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.020765671611114308,
-          "ES": 0.029398750996324597,
-          "EURUSD": 0.0,
-          "USDJPY": 0.32765450159095805,
-          "JPXJPY": 0.01968661317245995
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "trend_hybrid",
-        "halted": false
-      },
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -705,26 +688,26 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "trend_hybrid",
         "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.021791586380830886,
+          "ES": 0.029835409050840072,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.02186118849237888
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "trend_hybrid",
+        "halted": false
       }
     ],
     "annual_selector": [
-      {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "kelly_brake",
-        "halted": false
-      },
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -832,6 +815,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "kelly_brake",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -847,23 +847,6 @@
     ],
     "investor": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "investor",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -970,6 +953,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "investor",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -985,23 +985,6 @@
     ],
     "fixed_125": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "fixed_125",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -1108,6 +1091,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "fixed_125",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -1123,23 +1123,6 @@
     ],
     "long_only_75_25": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "long_only_75_25",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -1246,6 +1229,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "long_only_75_25",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -1261,23 +1261,6 @@
     ],
     "blend_brake": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "blend_brake",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -1395,26 +1378,26 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "blend_brake",
         "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "blend_brake",
+        "halted": false
       }
     ],
     "blend_half_kelly": [
-      {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": -0.03227074624675767,
-          "MNQ": -0.013843781074076205,
-          "ES": -0.03919833466176613,
-          "EURUSD": -0.1530469415841297,
-          "USDJPY": 0.35,
-          "JPXJPY": -0.026248817563279934
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "blend_half_kelly",
-        "halted": false
-      },
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -1533,26 +1516,26 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "blend_half_kelly",
         "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": -0.031890307770117865,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": -0.1529093160351242,
+          "USDJPY": 0.35,
+          "JPXJPY": -0.02914825132317184
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "blend_half_kelly",
+        "halted": false
       }
     ],
     "mix": [
-      {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "mix",
-        "halted": false
-      },
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -1660,6 +1643,23 @@
         "model_data_as_of": "2026-12-30",
         "eligible_date": "2027-01-02",
         "price_input_sha256": "c6aa0e3872fa1703dda492bb69a3352da87936a51ad2d48707c754def10ec80a",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.0,
+          "ES": 0.0,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "mix",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -1675,23 +1675,6 @@
     ],
     "equity_cap_35": [
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
-        "targets": {
-          "XAUUSD": 0.0,
-          "MNQ": 0.0,
-          "ES": 0.0,
-          "EURUSD": 0.0,
-          "USDJPY": 0.35,
-          "JPXJPY": 0.0
-        },
-        "missing_or_stale_targets": [],
-        "candidate_policy": "equity_cap_35",
-        "halted": false
-      },
-      {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
         "eligible_date": "2026-12-25",
@@ -1809,14 +1792,12 @@
         "missing_or_stale_targets": [],
         "candidate_policy": "equity_cap_35",
         "halted": false
-      }
-    ],
-    "team_agreement": [
+      },
       {
-        "recorded_utc": "2026-12-22T14:02:39.306484+00:00",
-        "model_data_as_of": "2026-12-21",
-        "eligible_date": "2026-12-24",
-        "price_input_sha256": "02b81658a8c1ea74d6e037f113016b00f57cf707d42124c7f46d1123f1f2f488",
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
         "targets": {
           "XAUUSD": 0.0,
           "MNQ": 0.0,
@@ -1826,9 +1807,11 @@
           "JPXJPY": 0.0
         },
         "missing_or_stale_targets": [],
-        "candidate_policy": "team_agreement",
+        "candidate_policy": "equity_cap_35",
         "halted": false
-      },
+      }
+    ],
+    "team_agreement": [
       {
         "recorded_utc": "2026-12-23T19:42:27.612271+00:00",
         "model_data_as_of": "2026-12-22",
@@ -1940,6 +1923,23 @@
           "XAUUSD": 0.0,
           "MNQ": 0.009353900875922966,
           "ES": 0.011845339147842785,
+          "EURUSD": 0.0,
+          "USDJPY": 0.35,
+          "JPXJPY": 0.0
+        },
+        "missing_or_stale_targets": [],
+        "candidate_policy": "team_agreement",
+        "halted": false
+      },
+      {
+        "recorded_utc": "2027-01-01T14:58:40.706798+00:00",
+        "model_data_as_of": "2026-12-31",
+        "eligible_date": "2027-01-03",
+        "price_input_sha256": "4d9863a018ffc6b97d6e6106bfc71184b2dc1377762e0cab5be794abc74e9378",
+        "targets": {
+          "XAUUSD": 0.0,
+          "MNQ": 0.01138832786092253,
+          "ES": 0.016929097815364485,
           "EURUSD": 0.0,
           "USDJPY": 0.35,
           "JPXJPY": 0.0
