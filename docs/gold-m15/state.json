@@ -226017,10 +226017,15 @@
       "at": "2027-01-01T10:05:21.206Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2027-01-01T10:10:20.855Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
   "lastBoundary": 1798753500000,
   "status": "STALE_QUOTE",
-  "updated": "2027-01-01T10:05:21.206Z",
+  "updated": "2027-01-01T10:10:20.855Z",
   "implementationHash": "cc28c44c79d18711ba73ff357ca0d677d1eeccc10d5f29cfb04dc9e6de434434"
 }
