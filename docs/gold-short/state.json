@@ -152178,7 +152178,12 @@
       "at": "2027-01-01T08:17:11.131Z",
       "status": "STALE_QUOTE",
       "lastTick": null
+    },
+    {
+      "at": "2027-01-01T08:20:36.670Z",
+      "status": "STALE_QUOTE",
+      "lastTick": null
     }
   ],
-  "updated": "2027-01-01T08:17:11.131Z"
+  "updated": "2027-01-01T08:20:36.670Z"
 }
