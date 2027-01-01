@@ -3,7 +3,7 @@
   "started": "2026-12-29T14:47:02.787Z",
   "registeredMs": 1798555622787,
   "fingerprint": "e501b11f531e50b13a51f4dfe0ac64f30e6fe7c07e604c2c2dd14edde33d7b0e",
-  "status": "NO_SIGNAL",
+  "status": "ARMED",
   "data": "Dukascopy M1 bid/ask midpoints and observed ticks, FRED, Cboe and GLD",
   "execution": "Paper only. Observed spread plus 1 bp per fill. Stress doubles the spread and the extra fee.",
   "volatility": {
@@ -199,6 +199,14 @@
       "at": "2026-12-31T13:45:02.106Z",
       "event": "NO_SIGNAL",
       "day": "2026-12-31"
+    },
+    {
+      "at": "2027-01-01T12:15:43.205Z",
+      "event": "ARMED",
+      "day": "2027-01-01",
+      "decisionAt": "2027-01-01T13:45:00.000Z",
+      "run": "53130738094",
+      "warning": "ValueError Minute gap in gold"
     }
   ],
   "position": null,
@@ -218,7 +226,7 @@
       "trades": []
     }
   },
-  "updated": "2026-12-31T13:45:02.106Z",
+  "updated": "2027-01-01T12:15:43.205Z",
   "lastSession": "2026-12-31",
   "transportRevisions": [
     {
